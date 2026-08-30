@@ -1,0 +1,45 @@
+name: Deliver to Discord
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'outbox/**'
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch: {}
+
+jobs:
+  deliver:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Post pending items to Discord
+        env:
+          DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1543753167576236116/0mLZMoHgYPyFZ7TuqOb9_jPFQsQXBYzzJmPqK3fNVqLEaVhMqZa3C2vc0hdCliTCOZHT"
+        run: |
+          set -e
+          shopt -s nullglob
+          for f in outbox/*.json; do
+            echo "Posting $f"
+            code=$(curl -sS -o /tmp/resp.txt -w "%{http_code}" -X POST -H "Content-Type: application/json" --data-binary "@$f" "$DISCORD_WEBHOOK")
+            echo "HTTP $code"
+            cat /tmp/resp.txt
+            if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+              echo "::error::Failed to deliver $f (HTTP $code)"
+              exit 1
+            fi
+            rm "$f"
+            sleep 1
+          done
+
+      - name: Commit cleanup
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "chore: mark outbox items delivered [skip ci]"
+          git push
