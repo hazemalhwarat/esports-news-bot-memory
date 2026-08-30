@@ -1,4 +1,17 @@
 {
-  "sent_items": [],
-  "last_news_run": "2026-08-30T22:59:17.600417+00:00"
+  "sent_items": [
+    {
+      "normalized_title": "karmine corp completes stunning turnaround to win vct emea stage 2, beating team liquid 3-1",
+      "title": "Karmine Corp completes stunning turnaround to win VCT EMEA Stage 2, beating Team Liquid 3-1",
+      "url": "https://www.hotspawn.com/valorant/news/karmine-corp-wins-vct-emea-stage-2",
+      "sent_at": "2026-08-30T23:10:42.837Z"
+    },
+    {
+      "normalized_title": "g2 eliminate struggling natus vincere from blast open porto; aurora also knock out m80",
+      "title": "G2 eliminate struggling Natus Vincere from BLAST Open Porto; Aurora also knock out M80",
+      "url": "https://www.hltv.org/news/45417/g2-beat-struggling-navi-to-survive-at-blast-open",
+      "sent_at": "2026-08-30T23:10:42.837Z"
+    }
+  ],
+  "last_news_run": "2026-08-30T23:10:42.837Z"
 }
