@@ -1,0 +1,31 @@
+{
+  "embeds": [
+    {
+      "title": "🏆 G2 slam Aurora in 13-round Mirage decider to reach BLAST Open Porto playoffs",
+      "description": "G2 overcame a shaky start to beat Aurora 2-1 in the Group A lower bracket final, sealing their spot in the BLAST Open Porto arena playoffs and eliminating Aurora from the event.\n\n[Source](https://www.hltv.org/news/45426/g2-slam-aurora-in-13-round-run-on-mirage-decider-to-make-porto)",
+      "color": 15844367,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-08-31T18:18:48Z"
+    },
+    {
+      "title": "🏆 G2 Esports eliminate Leviatán 2-1 in VCT Americas Stage 2 lower bracket",
+      "description": "G2 kept their VCT Americas Stage 2 playoff run alive with a 2-1 win over Leviatán, moving on in the lower bracket.\n\n[Source](https://www.vlr.gg/734311/leviat-n-vs-g2-esports-vct-2026-americas-stage-2-lr2)",
+      "color": 15844367,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-08-31T18:18:48Z"
+    },
+    {
+      "title": "🏆 LOUD sweep MIBR 2-0 in VCT Americas Stage 2 lower bracket",
+      "description": "LOUD swept MIBR 2-0 in the VCT Americas Stage 2 playoffs lower bracket, pushing MIBR to the brink of elimination.\n\n[Source](https://www.vlr.gg/734312/loud-vs-mibr-vct-2026-americas-stage-2-lr2)",
+      "color": 15844367,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-08-31T18:18:48Z"
+    }
+  ]
+}

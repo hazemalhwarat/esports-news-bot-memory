@@ -41,8 +41,26 @@
       "title": "BBL Esports enters CS2, signs former Echo Danish lineup",
       "url": "https://www.fpshub.com/1095667/bbl-esports-cs2-roster-revealed-with-former-echo-lineup/",
       "sent_at": "2026-08-31T12:22:54Z"
+    },
+    {
+      "normalized_title": "g2 slam aurora in 13-round mirage decider to reach blast open porto playoffs",
+      "title": "G2 slam Aurora in 13-round Mirage decider to reach BLAST Open Porto playoffs",
+      "url": "https://www.hltv.org/news/45426/g2-slam-aurora-in-13-round-run-on-mirage-decider-to-make-porto",
+      "sent_at": "2026-08-31T18:18:48Z"
+    },
+    {
+      "normalized_title": "g2 esports eliminate leviatán 2-1 in vct americas stage 2 lower bracket",
+      "title": "G2 Esports eliminate Leviatán 2-1 in VCT Americas Stage 2 lower bracket",
+      "url": "https://www.vlr.gg/734311/leviat-n-vs-g2-esports-vct-2026-americas-stage-2-lr2",
+      "sent_at": "2026-08-31T18:18:48Z"
+    },
+    {
+      "normalized_title": "loud sweep mibr 2-0 in vct americas stage 2 lower bracket",
+      "title": "LOUD sweep MIBR 2-0 in VCT Americas Stage 2 lower bracket",
+      "url": "https://www.vlr.gg/734312/loud-vs-mibr-vct-2026-americas-stage-2-lr2",
+      "sent_at": "2026-08-31T18:18:48Z"
     }
   ],
-  "last_news_run": "2026-08-31T12:22:54Z",
+  "last_news_run": "2026-08-31T18:18:48Z",
   "last_deep_analysis": "2026-08-31T05:13:34Z"
 }
