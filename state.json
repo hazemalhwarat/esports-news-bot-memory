@@ -49,8 +49,8 @@
       "sent_at": "2026-08-31T18:18:48Z"
     },
     {
-      "normalized_title": "g2 esports eliminate leviat\u00e1n 2-1 in vct americas stage 2 lower bracket",
-      "title": "G2 Esports eliminate Leviat\u00e1n 2-1 in VCT Americas Stage 2 lower bracket",
+      "normalized_title": "g2 esports eliminate leviatán 2-1 in vct americas stage 2 lower bracket",
+      "title": "G2 Esports eliminate Leviatán 2-1 in VCT Americas Stage 2 lower bracket",
       "url": "https://www.vlr.gg/734311/leviat-n-vs-g2-esports-vct-2026-americas-stage-2-lr2",
       "sent_at": "2026-08-31T18:18:48Z"
     },
@@ -71,8 +71,20 @@
       "title": "BLAST Open Porto 2026 playoff bracket set: Vitality claim last spot",
       "url": "https://www.hltv.org/news/45431/blast-open-porto-playoff-bracket-set",
       "sent_at": "2026-09-01T00:19:10Z"
+    },
+    {
+      "normalized_title": "maden steps in for gamerlegion in iem beijing closed qualifier",
+      "title": "Maden steps in for GamerLegion in IEM Beijing closed qualifier",
+      "url": "https://www.hltv.org/news/45433/maden-steps-in-for-gamerlegion-in-iem-beijing-closed-qualifier",
+      "sent_at": "2026-09-01T12:25:51Z"
+    },
+    {
+      "normalized_title": "south korea's 'called by army' wins first-ever yu-gi-oh! wcs 2026 team master duel title",
+      "title": "South Korea's 'Called By Army' wins first-ever Yu-Gi-Oh! WCS 2026 team Master Duel title",
+      "url": "https://www.invenglobal.com/articles/25404/korean-team-called-by-army-wins-first-ever-yu-gi-oh-wcs-2026-master-duel-title",
+      "sent_at": "2026-09-01T12:25:51Z"
     }
   ],
-  "last_news_run": "2026-09-01T09:17:45Z",
+  "last_news_run": "2026-09-01T12:25:51Z",
   "last_deep_analysis": "2026-09-01T05:13:09Z"
 }
