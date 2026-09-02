@@ -107,8 +107,14 @@
       "title": "Xipto Esports reveals newly formed Dota 2 roster featuring 23savage",
       "url": "https://dltv.org/news/xipto-announced-dota-2-roster-with-23savage",
       "sent_at": "2026-09-02T03:17:26Z"
+    },
+    {
+      "normalized_title": "hadji announces his retirement as player",
+      "title": "hAdji announces his retirement as player",
+      "url": "https://www.hltv.org/news/45435/hadji-announces-his-retirement-as-player",
+      "sent_at": "2026-09-02T06:18:10Z"
     }
   ],
-  "last_news_run": "2026-09-02T03:17:26Z",
+  "last_news_run": "2026-09-02T06:18:10Z",
   "last_deep_analysis": "2026-09-02T05:13:44Z"
 }
