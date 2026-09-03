@@ -1,0 +1,38 @@
+{
+  "embeds": [
+    {
+      "title": "🧠 Daily Esports Briefing",
+      "description": "Analyst note for September 03, 2026. Deeper look at the money side of esports today — ownership, sponsorship and league business — plus a MENA/Gulf pass, on top of what the 3-hourly watch already flagged (BLAST Open Porto results, Fnatic's Worlds miss headline, NIP/BBL roster moves).",
+      "color": 6689010,
+      "fields": [
+        {
+          "name": "1. Savvy Games Group CEO exit — possible pivot away from esports",
+          "value": "Brian Ward stepped down Sept 1 as CEO of Savvy Games Group, the ~$38B Saudi PIF gaming vehicle behind ESL FACEIT Group and the Esports World Cup; PIF deputy governor Turqi Alnowaiser is interim acting CEO. Bloomberg reports Savvy has been signaling a shift toward mobile publishing (Scopely's Monopoly GO profits) over esports spend. Timing is notable: it lands weeks after the PIF-led consortium closed its record $55B buyout of Electronic Arts (Aug 4) — Saudi Arabia now managing leadership transition across two giant gaming arms at once.\n**Why it matters:** Savvy/PIF is esports' single biggest external funder — any pullback reshapes prize pools, team investment and event budgets industry-wide.\n[GamesBeat](https://gamesbeat.com/brian-ward-leaves-role-as-savvy-games-group-ceo/) | [Kotaku](https://kotaku.com/ceo-steps-down-at-saudi-arabias-38-billion-gaming-fund-that-owns-pokemon-go-2000730210)"
+        },
+        {
+          "name": "2. Esports Nations Cup pushed back a full year, to Nov 2027",
+          "value": "The Esports Foundation postponed its inaugural Riyadh-based Esports Nations Cup from November 2026 to November 2027, citing an ongoing assessment of \"the wider regional situation.\"\n**Why it matters:** a public schedule setback for one of Saudi Arabia's flagship esports properties, arriving in the same week as the Savvy leadership shake-up — two signals worth watching together rather than in isolation.\n[SportsVideo.org](https://www.sportsvideo.org/2026/08/18/esports-foundation-postpones-inaugural-esports-nations-cup-to-november-2027/)"
+        },
+        {
+          "name": "3. MENA watch: FIA MENA Esports Championship qualifiers land Sept 18",
+          "value": "The 2026 FIA MENA Esports Championship (Gran Turismo 7) holds its Regional Qualifiers on September 18, sending the top 24 drivers to the FIA Final. Separately, Arab News reports MENA participation at this year's Esports World Cup nearly doubled since 2024 — ~145 players from 16 MENA countries across 40+ orgs, led by Saudi Arabia (40+ players) alongside Team Falcons, Twisted Minds and Geekay Esports.\n**Why it matters:** steady on-the-ground growth in regional player pipelines even as the funding picture above gets less certain.\n[FIA](https://api.fia.com/news/fia-mena-esports-championship-returns-2026-and-2027-editions) | [Arab News](https://www.arabnews.com/node/2653198/e-sport)"
+        },
+        {
+          "name": "4. Fnatic's 10-year Worlds streak ends",
+          "value": "GIANTX eliminated Fnatic from LEC Summer playoffs, ending a run of Worlds qualification in every LEC season since the league's 2013 founding.\n**Why it matters:** beyond the competitive hit, it's a rare gap in international exposure for one of Europe's most commercially valuable esports brands heading into sponsorship renewal season.\n[Dot Esports](https://dotesports.com/league-of-legends/news/lec-fnatic-miss-worlds-2026)"
+        },
+        {
+          "name": "5. CS2 playoffs set at BLAST Open Porto; Worlds 2026 six weeks out",
+          "value": "BLAST Open Porto's semifinals are locked in (Spirit, MOUZ, G2, Vitality) with the grand final due by Sept 6. Looking ahead, the League of Legends World Championship runs Oct 15–Nov 14 in the US (Allen, TX through the semis; NYC for the final) with defending champs T1 among 19 qualified teams.\n[HLTV](https://www.hltv.org/events/8249/blast-open-porto-2026) | [Liquipedia](https://liquipedia.net/leagueoflegends/World_Championship/2026)"
+        },
+        {
+          "name": "📈 Trend of the Day",
+          "value": "**Saudi Arabia's gaming empire is mid-transition.** In the same stretch it closed history's largest leveraged buyout (EA, $55B) it's also seeing CEO churn at Savvy Games Group and a year-long delay to its marquee Nations Cup. Individually minor; together they read as a recalibration moment at the industry's biggest bankroller — worth tracking closely over the coming weeks for signs of where PIF money goes next (esports vs. mobile publishing)."
+        }
+      ],
+      "footer": {
+        "text": "GG Esports Daily Briefing • 2026-09-03"
+      }
+    }
+  ]
+}
