@@ -1,0 +1,40 @@
+{
+  "embeds": [
+    {
+      "title": "👥 ENCE part ways with Cliqq",
+      "description": "The Finnish org cuts ties with 17-year-old Niki \"Cliqq\" Kinnunen after benching him from the CS2 main roster in August.\n\n[Source](https://www.hltv.org/news/45434/short-news-week-35)",
+      "color": 3447003,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-03T21:15:54Z"
+    },
+    {
+      "title": "👥 Drama reveal revamped CS2 roster with Frip, DEPRESHN and Chill",
+      "description": "Drama add Roberts \"Frip\" Poļakovs from Endless Journey plus Filip \"DEPRESHN\" Jarkić and Artem \"Chill\" Mankevich from Atreides as part of a roster rebuild.\n\n[Source](https://www.hltv.org/news/45434/short-news-week-35)",
+      "color": 3447003,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-03T21:15:54Z"
+    },
+    {
+      "title": "🎮 JACKZ stands in for OG as adamb sits out qualifier",
+      "description": "Audric \"JACKZ\" Jug plays his first match for OG as a stand-in against Phantom in the Logitech G Play Connect Closed Qualifier playoff.\n\n[Source](https://www.hltv.org/news/45434/short-news-week-35)",
+      "color": 3066993,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-03T21:15:54Z"
+    },
+    {
+      "title": "📢 Riot Games and TJ Sports unveil 2026 World Star Challengers Invitational",
+      "description": "The first-ever global Tier 2 League of Legends tournament brings 16 teams from five regions to South Korea, Sept 20-Oct 2, to spotlight rising talent.\n\n[Source](https://dotesports.com/league-of-legends/news/world-star-challengers-invitatioal-2026-tier-2-event)",
+      "color": 15158332,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-03T21:15:54Z"
+    }
+  ]
+}
