@@ -1,0 +1,22 @@
+{
+  "embeds": [
+    {
+      "title": "👥 NRG announces end of NRG Academy program",
+      "description": "NRG cites Riot's upcoming VCT partnership changes as the reason; NRG joins KRÜ Esports and Gen.G in dropping their academy rosters.\n\n[Source](https://www.vlr.gg/746906/nrg-announces-end-of-nrg-academy-program)",
+      "color": 15105570,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-03T09:16:08Z"
+    },
+    {
+      "title": "🏆 NRG and 100 Thieves advance to São Paulo, eliminating LOUD and LEVIATÁN in VCT Americas Stage 2 Playoffs",
+      "description": "100 Thieves swept LEVIATÁN 2-0 and NRG beat LOUD in the upper bracket; NRG and 100 Thieves now meet in the upper final for a spot in the grand final.\n\n[Source](https://www.vlr.gg/746225/nrg-and-100-thieves-book-places-in-upper-final)",
+      "color": 15844367,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-03T09:16:08Z"
+    }
+  ]
+}
