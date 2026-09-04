@@ -1,0 +1,40 @@
+{
+  "embeds": [
+    {
+      "title": "🧠 Daily Esports Briefing",
+      "description": "Daily deep-dive — sponsorships, ownership, and the business stories behind the last 24-48h of results. Full match coverage already went out via the news-watch feed.",
+      "color": 6514417,
+      "fields": [
+        {
+          "name": "🇸🇦 Savvy Games Group CEO Brian Ward steps down — deeper look",
+          "value": "[Bloomberg: Savvy CEO Brian Ward is stepping down](https://www.bloomberg.com/news/articles/2026-09-01/saudi-video-game-giant-savvy-ceo-brian-ward-is-stepping-down) · [GamesBeat](https://gamesbeat.com/brian-ward-leaves-role-as-savvy-games-group-ceo/)\nWard, who ran Savvy since 2021 and steered a ~$37.8B spree (stakes in Nintendo, Take-Two, Embracer, plus owning ESL FACEIT Group), is being replaced on an interim basis by PIF deputy governor Turqi Alnowaiser. **Why it matters:** the exit lands days after PIF closed its $55B EA buyout — Bloomberg sources flag unresolved questions about how two giant Saudi-owned gaming/esports empires (Savvy/ESL FACEIT + EA) will now be run under one investment umbrella. Whoever succeeds Ward inherits direct influence over ESL FACEIT Group's CS2/Dota events and Saudi's whole esports calendar.",
+          "inline": false
+        },
+        {
+          "name": "🎮 Fnatic miss Worlds for the first time in a decade",
+          "value": "[Dot Esports](https://dotesports.com/league-of-legends/news/lec-fnatic-miss-worlds-2026)\nFnatic's LEC playoff exit ends a 10-year streak of Worlds qualifications for one of League's most commercially valuable brands. **Why it matters:** Fnatic's sponsor book (jersey, hardware, lifestyle deals) is built substantially on Worlds-year visibility — a miss dents next season's rate card and hands LEC's remaining Worlds slots more sponsor leverage.",
+          "inline": false
+        },
+        {
+          "name": "🏆 VALORANT's Stage 2 circuit hits its business peak",
+          "value": "[TYLOO win first-ever VCT trophy (China)](https://www.vlr.gg/742950/tyloo-slowly-scales-to-regional-title-defeats-jdg-3-1) · [NRG/100 Thieves book São Paulo](https://www.vlr.gg/746225/nrg-and-100-thieves-book-places-in-upper-final) · [VARREL/T1 advance to Busan finals](https://www.vlr.gg/746519/varrel-and-t1-set-sail-for-busan-sending-paper-rex-and-gen-g-home)\n**Why it matters:** all four VCT regions are converging on their Stage 2 finals within days of each other — the highest-density stretch of Riot's global broadcast/sponsor inventory this split, and a first regional trophy for a China org (TYLOO) is a new story Riot can sell into that market.",
+          "inline": false
+        },
+        {
+          "name": "🔫 CS2 org-level shake-up: belt-tightening meets expansion",
+          "value": "[NRG ends its Academy program](https://www.vlr.gg/746906/nrg-announces-end-of-nrg-academy-program) · [FPX cuts ties with kovaQ after investigation](https://www.vlr.gg/745185/fpx-cuts-ties-with-kovaq-following-internal-investigation) · [ENCE part ways with Cliqq](https://www.hltv.org/news/45434/short-news-week-35) · [BBL Esports enters CS2 with ex-Echo lineup](https://www.fpshub.com/1095667/bbl-esports-cs2-roster-revealed-with-former-echo-lineup/)\n**Why it matters:** two orgs cutting programs/players in the same window a new brand (BBL) buys into CS2 is a snapshot of the scene's uneven economics right now — investment is still flowing into CS2 slots even as established orgs prune costs.",
+          "inline": false
+        },
+        {
+          "name": "📈 Trend of the Day",
+          "value": "Saudi-linked esports infrastructure is in a consolidation phase, not a pullback. The Savvy Games Group leadership change lands right after PIF's $55B EA close, and it follows the Esports World Cup's move from Riyadh to Paris and the Esports Nations Cup's push from Nov 2026 to Nov 2027 — both explicitly citing regional conditions. Money and ambition haven't slowed (EA, Nintendo/Take-Two stakes, ESL FACEIT), but who runs it and where events physically happen are both being actively reshuffled. Worth watching who Savvy names as permanent CEO — that pick will signal how tightly PIF wants to integrate EA with its existing gaming/esports stable.",
+          "inline": false
+        }
+      ],
+      "footer": {
+        "text": "GG Esports Daily Briefing · September 04, 2026"
+      },
+      "timestamp": "2026-09-04T05:13:19.331333+00:00"
+    }
+  ]
+}
