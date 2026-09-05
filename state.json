@@ -278,8 +278,20 @@
       "title": "TYLOO qualify for IEM Beijing as FlyQuest forced to forfeit",
       "url": "https://www.hltv.org/news/45449/tyloo-qualify-for-iem-beijing-as-flyquest-are-forced-to-forfeit",
       "sent_at": "2026-09-05T09:17:30Z"
+    },
+    {
+      "normalized_title": "t1 eliminate varrel 2-0 to reach vct pacific stage 2 lower final; global esports lock champions shanghai spot despite loss to nongshim redforce",
+      "title": "T1 eliminate VARREL 2-0 to reach VCT Pacific Stage 2 lower final; Global Esports lock Champions Shanghai spot despite loss to Nongshim RedForce",
+      "url": "https://www.vlr.gg/750321/varrel-sent-home-as-global-t1-seal-champions-shanghai-slots",
+      "sent_at": "2026-09-05T12:18:18Z"
+    },
+    {
+      "normalized_title": "riot games unveils new vct 2027 format: open qualifiers for every team, $6m annual prize/travel funding, two-year partner applications open now",
+      "title": "Riot Games unveils new VCT 2027 format: Open Qualifiers for every team, $6M annual prize/travel funding, two-year partner applications open now",
+      "url": "https://valorantesports.com/en-US/news/the-new-valorant-champions-tour",
+      "sent_at": "2026-09-05T12:18:18Z"
     }
   ],
-  "last_news_run": "2026-09-05T09:17:30Z",
+  "last_news_run": "2026-09-05T12:18:18Z",
   "last_deep_analysis": "2026-09-05T05:10:01Z"
 }
