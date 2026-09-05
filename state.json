@@ -49,8 +49,8 @@
       "sent_at": "2026-08-31T18:18:48Z"
     },
     {
-      "normalized_title": "g2 esports eliminate leviat\u00e1n 2-1 in vct americas stage 2 lower bracket",
-      "title": "G2 Esports eliminate Leviat\u00e1n 2-1 in VCT Americas Stage 2 lower bracket",
+      "normalized_title": "g2 esports eliminate leviatán 2-1 in vct americas stage 2 lower bracket",
+      "title": "G2 Esports eliminate Leviatán 2-1 in VCT Americas Stage 2 lower bracket",
       "url": "https://www.vlr.gg/734311/leviat-n-vs-g2-esports-vct-2026-americas-stage-2-lr2",
       "sent_at": "2026-08-31T18:18:48Z"
     },
@@ -133,14 +133,14 @@
       "sent_at": "2026-09-03T09:16:14Z"
     },
     {
-      "normalized_title": "nrg and 100 thieves advance to s\u00e3o paulo, eliminating loud and leviat\u00e1n in vct americas stage 2 playoffs",
-      "title": "NRG and 100 Thieves advance to S\u00e3o Paulo, eliminating LOUD and LEVIAT\u00c1N in VCT Americas Stage 2 Playoffs",
+      "normalized_title": "nrg and 100 thieves advance to são paulo, eliminating loud and leviatán in vct americas stage 2 playoffs",
+      "title": "NRG and 100 Thieves advance to São Paulo, eliminating LOUD and LEVIATÁN in VCT Americas Stage 2 Playoffs",
       "url": "https://www.vlr.gg/746225/nrg-and-100-thieves-book-places-in-upper-final",
       "sent_at": "2026-09-03T09:16:14Z"
     },
     {
-      "normalized_title": "hltv prospects ranking: september 2026 \u2014 dawy climbs to no. 1",
-      "title": "HLTV Prospects ranking: September 2026 \u2014 Dawy climbs to No. 1",
+      "normalized_title": "hltv prospects ranking: september 2026 — dawy climbs to no. 1",
+      "title": "HLTV Prospects ranking: September 2026 — Dawy climbs to No. 1",
       "url": "https://www.hltv.org/news/45439/hltv-prospects-ranking-september-2026",
       "sent_at": "2026-09-03T12:19:36Z"
     },
@@ -308,8 +308,26 @@
       "title": "Spirit beat Falcons 2-0 in BLAST Open Porto semi-final, avenge Cologne Major loss",
       "url": "https://www.hltv.org/news/45454/live-updates-from-blast-open-porto-semi-finals",
       "sent_at": "2026-09-05T15:18:52Z"
+    },
+    {
+      "normalized_title": "mouz sweep vitality 2-0 to reach blast open porto 2026 grand final",
+      "title": "MOUZ sweep Vitality 2-0 to reach BLAST Open Porto 2026 grand final",
+      "url": "https://www.hltv.org/news/45458/mouz-surge-past-vitality-to-make-porto-finals",
+      "sent_at": "2026-09-05T21:16:57Z"
+    },
+    {
+      "normalized_title": "g2 esports sweep team vitality 3-0 in lec summer 2026 playoffs, first emea team to qualify for worlds 2026",
+      "title": "G2 Esports sweep Team Vitality 3-0 in LEC Summer 2026 Playoffs, first EMEA team to qualify for Worlds 2026",
+      "url": "https://upcomer.com/g2-esports-defeats-team-vitality-in-the-lec-playoffs-to-lock-in-top-four",
+      "sent_at": "2026-09-05T21:16:57Z"
+    },
+    {
+      "normalized_title": "karmine corp beat giantx 3-1 in lec summer 2026 playoffs upper bracket semifinal",
+      "title": "Karmine Corp beat GIANTX 3-1 in LEC Summer 2026 Playoffs upper bracket semifinal",
+      "url": "https://rft.gg/match/9798-karmine-corp-vs-giantx-2026-09-05",
+      "sent_at": "2026-09-05T21:16:57Z"
     }
   ],
-  "last_news_run": "2026-09-05T18:15:33Z",
+  "last_news_run": "2026-09-05T21:16:57Z",
   "last_deep_analysis": "2026-09-05T05:10:01Z"
 }
