@@ -1,0 +1,31 @@
+{
+  "embeds": [
+    {
+      "title": "👥 Team Heretics release Koshmaras",
+      "description": "Duelist departs after less than five months, ending the Neon-playing core that helped Heretics win Stage 1 and qualify for Masters London.\n\n[Source](https://www.vlr.gg/750541/team-heretics-releases-koshmaras)",
+      "color": 3447003,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-05T06:16:39Z"
+    },
+    {
+      "title": "👥 Boo ends four-year run with Team Heretics",
+      "description": "The in-game leader who took Heretics to back-to-back international grand finals (Masters Shanghai, Champions Seoul) is let go as the org's partnership-era core is dissolved.\n\n[Source](https://www.vlr.gg/749695/boo-ends-four-year-run-with-team-heretics)",
+      "color": 3447003,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-05T06:16:39Z"
+    },
+    {
+      "title": "👥 NAVI let chloric and ExiT explore options",
+      "description": "Move comes after NAVI missed the VCT EMEA Stage 2 playoffs with a 2-3 record despite chloric stepping into the IGL role.\n\n[Source](https://www.vlr.gg/749683/navi-lets-chloric-and-exit-explore-options)",
+      "color": 3447003,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-05T06:16:39Z"
+    }
+  ]
+}

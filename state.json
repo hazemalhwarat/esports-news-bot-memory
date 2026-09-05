@@ -245,8 +245,26 @@
       "title": "HEROIC, B8 complete IEM Beijing team list",
       "url": "https://www.hltv.org/news/45452/heroic-b8-complete-iem-beijing-team-list",
       "sent_at": "2026-09-05T00:17:29Z"
+    },
+    {
+      "normalized_title": "team heretics release koshmaras",
+      "title": "Team Heretics release Koshmaras",
+      "url": "https://www.vlr.gg/750541/team-heretics-releases-koshmaras",
+      "sent_at": "2026-09-05T06:16:47Z"
+    },
+    {
+      "normalized_title": "boo ends four-year run with team heretics",
+      "title": "Boo ends four-year run with Team Heretics",
+      "url": "https://www.vlr.gg/749695/boo-ends-four-year-run-with-team-heretics",
+      "sent_at": "2026-09-05T06:16:47Z"
+    },
+    {
+      "normalized_title": "navi let chloric and exit explore options",
+      "title": "NAVI let chloric and ExiT explore options",
+      "url": "https://www.vlr.gg/749683/navi-lets-chloric-and-exit-explore-options",
+      "sent_at": "2026-09-05T06:16:47Z"
     }
   ],
-  "last_news_run": "2026-09-05T03:16:39Z",
+  "last_news_run": "2026-09-05T06:16:47Z",
   "last_deep_analysis": "2026-09-05T05:10:01Z"
 }
