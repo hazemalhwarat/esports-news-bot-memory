@@ -290,8 +290,26 @@
       "title": "Riot Games unveils new VCT 2027 format: Open Qualifiers for every team, $6M annual prize/travel funding, two-year partner applications open now",
       "url": "https://valorantesports.com/en-US/news/the-new-valorant-champions-tour",
       "sent_at": "2026-09-05T12:18:18Z"
+    },
+    {
+      "normalized_title": "falcons ease past g2 into porto semis",
+      "title": "Falcons ease past G2 into Porto semis",
+      "url": "https://www.hltv.org/news/45450/falcons-ease-past-g2-into-porto-semis",
+      "sent_at": "2026-09-05T15:18:52Z"
+    },
+    {
+      "normalized_title": "vitality recover from nuke drubbing to make blast porto semi-final",
+      "title": "Vitality recover from Nuke drubbing to make BLAST Porto semi-final",
+      "url": "https://www.hltv.org/news/45451/vitality-recover-from-nuke-drubbing-to-make-blast-porto-semi-final",
+      "sent_at": "2026-09-05T15:18:52Z"
+    },
+    {
+      "normalized_title": "spirit beat falcons 2-0 in blast open porto semi-final, avenge cologne major loss",
+      "title": "Spirit beat Falcons 2-0 in BLAST Open Porto semi-final, avenge Cologne Major loss",
+      "url": "https://www.hltv.org/news/45454/live-updates-from-blast-open-porto-semi-finals",
+      "sent_at": "2026-09-05T15:18:52Z"
     }
   ],
-  "last_news_run": "2026-09-05T12:18:18Z",
+  "last_news_run": "2026-09-05T15:18:52Z",
   "last_deep_analysis": "2026-09-05T05:10:01Z"
 }

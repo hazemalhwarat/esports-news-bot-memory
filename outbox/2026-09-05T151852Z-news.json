@@ -1,0 +1,31 @@
+{
+  "embeds": [
+    {
+      "title": "🏆 Falcons ease past G2 into Porto semis",
+      "description": "Falcons swept G2 2-0 (13-6 Inferno, 13-9 Dust2) for their fourth straight win over the m0NESY-era lineup, setting up a BLAST Open Porto semi-final rematch with Spirit after their Cologne Major thriller.\n\n[Source](https://www.hltv.org/news/45450/falcons-ease-past-g2-into-porto-semis)",
+      "color": 15251747,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-05T15:18:52Z"
+    },
+    {
+      "title": "🏆 Vitality recover from Nuke drubbing to make BLAST Porto semi-final",
+      "description": "Down big early on Nuke (2-10) against FURIA, Vitality fought back to take Cache and Dust2, advancing to face MOUZ in the semis.\n\n[Source](https://www.hltv.org/news/45451/vitality-recover-from-nuke-drubbing-to-make-blast-porto-semi-final)",
+      "color": 15251747,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-05T15:18:52Z"
+    },
+    {
+      "title": "🏆 Spirit beat Falcons 2-0 in BLAST Open Porto semi-final, avenge Cologne Major loss",
+      "description": "The world No. 1 side extends their win streak to nine matches and advances to the grand final, having flipped the script on the team that beat them in the IEM Cologne Major semis.\n\n[Source](https://www.hltv.org/news/45454/live-updates-from-blast-open-porto-semi-finals)",
+      "color": 15251747,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-05T15:18:52Z"
+    }
+  ]
+}
