@@ -1,0 +1,39 @@
+{
+  "embeds": [
+    {
+      "title": "🧠 Daily Esports Briefing",
+      "description": "A quieter competitive day (BLAST Porto's final is still to be played, LEC playoffs just opened) but a heavier one on the business side out of Riyadh. Here's the deeper read beyond today's headlines.",
+      "color": 6514417,
+      "fields": [
+        {
+          "name": "🇸🇦 Savvy Games Group names PIF's Alnowaiser interim CEO",
+          "value": "Turqi Alnowaiser, PIF's deputy governor for international investments, steps in as interim boss just weeks after the fund closed its record $55B EA buyout — a sign Riyadh is pulling direct governance of its gaming/esports empire closer instead of handing it to an outside operator.\n[PocketGamer.biz](https://www.pocketgamer.biz/september-2026s-movers-and-shakers/)"
+        },
+        {
+          "name": "🎮 VCT's closed-franchise era enters its final season",
+          "value": "Riot's newly detailed VCT 2027 rules — open qualifiers for every team, two-year (not permanent) partner cycles, and $6M in annual per-partner funding — replace the guaranteed-slot franchise model that has defined VALORANT's business since 2023, tying team revenue to results instead of buy-in.\n[Dot Esports](https://dotesports.com/valorant/news/vct-2027-roadmap)"
+        },
+        {
+          "name": "🔫 BLAST Open Porto 2026 grand final: Spirit vs. MOUZ (today)",
+          "value": "A rematch of the BLAST Bounty Season 2 final closes out Porto, with MOUZ chasing revenge after finishing runner-up to Spirit in Malta; the winner takes CS2's last big trophy before qualifiers for IEM Beijing and FISSURE Playground 3 take over the calendar.\n[HLTV](https://www.hltv.org/matches/2396951/spirit-vs-mouz-blast-open-porto-2026)"
+        },
+        {
+          "name": "🏆 LEC Summer playoffs open with Karmine Corp still unbeaten",
+          "value": "KC head into the Sept. 5–20 playoffs off a perfect regular season, with G2 already locked into Worlds; the stakes are sharper after Fnatic's shock LEC exit cost the org its first Worlds miss in a decade — a reminder of how much roster and sponsorship value rides on qualification.\n[esports.gg](https://esports.gg/news/league-of-legends/lec-summer-2026-playoffs-results/)"
+        },
+        {
+          "name": "🌏 VCT Champions Shanghai field locks in — last of the partner era",
+          "value": "TYLOO, JD Gaming, EDward Gaming and Xi Lai Gaming headline China's four seeds for Sept. 24–Oct. 18 in Shanghai — the final VALORANT Champions before VCT opens up in 2027, and China's first time hosting the tournament.\n[VALO2ASIA](https://valo2asia.com/news/tyloo-crowned-2026-vct-cn-champions-set-for-champions-shanghai-alongside-jdg-edg-xlg)"
+        },
+        {
+          "name": "📈 Trend of the Day",
+          "value": "**Riyadh tightens its grip on the gaming empire it built.** PIF closed its record $55B EA take-private buyout on Aug. 4, then within a month swapped Savvy Games Group's outside CEO for one of its own deputy governors. The same pattern shows up in the quieter, Aug.-dated postponement of the Esports Nations Cup's Riyadh debut to Nov. 2027 \"pending regional assessment.\" Expect more direct PIF fingerprints on the sport's biggest state-backed portfolio in the months ahead.",
+          "inline": false
+        }
+      ],
+      "footer": {
+        "text": "GG Esports Daily Briefing • 2026-09-06"
+      }
+    }
+  ]
+}
