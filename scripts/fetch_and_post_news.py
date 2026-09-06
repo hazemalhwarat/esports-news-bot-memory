@@ -41,8 +41,37 @@ MIN_AGE_HOURS = -1
 MAX_AGE_HOURS = 12
 FOOTER_TEXT = "GG Esports Watch"
 
+COMPETITIVE_TERMS = [
+    "esports", "valorant", "vct", "vcl", "counter-strike", "counter strike", "cs2", "csgo", "cs:go",
+    "blast", "iem", "esl", "pgl", "league of legends", "lol esports", "worlds", "msi", "lck", "lpl",
+    "lec", "lcs", "lta", "dota", "the international", "esl one", "overwatch", "owcs", "rocket league",
+    "rlcs", "mobile legends", "mlbb", "mpl", "pubg", "pmsl", "pmgc", "free fire", "ffwc", "call of duty",
+    "cdl", "rainbow six", "r6", "siege", "apex legends", "algs", "fortnite", "fncs", "ea fc", "eafc",
+    "fc pro", "fifa esports", "street fighter", "tekken", "mortal kombat", "super smash", "evo", "fgc",
+    "starcraft", "wild rift", "honor of kings", "kpl", "king of glory", "teamfight tactics", "tft",
+    "brawl stars", "clash royale", "crossfire", "hearthstone", "arena of valor", "marvel rivals",
+    "deadlock", "roster", "lineup", "igl", "benched", "grand final", "playoff", "group stage",
+    "quarterfinal", "semifinal", "prize pool", "tournament", "championship", "qualifier", "franchise",
+    "pro team", "pro player", "bootcamp", "major",
+]
+
+EXCLUDE_TERMS = [
+    "minecraft", "roblox", "stardew", "animal crossing", "the sims", "genshin", "honkai", "zelda",
+    "elden ring", "baldur", "gta", "grand theft auto", "terraria", "fall guys", "among us", "palworld",
+    "pokemon go", "hogwarts", "sea of thieves", "cozy game", "speedrun", "nintendo direct", "game pass",
+    "wordle", "gpu", "headset review", "best settings", "walkthrough", "giveaway", "coupon",
+    "discount code",
+]
+
+
+def is_relevant(text):
+    t = text.lower()
+    if any(term in t for term in EXCLUDE_TERMS):
+        return False
+    return any(term in t for term in COMPETITIVE_TERMS)
+
+
 QUERIES = [
-    "esports",
     "esports roster OR transfer OR signing",
     "esports tournament OR championship results",
     "esports sponsorship OR partnership OR investment OR acquisition",
@@ -160,6 +189,10 @@ def collect_candidates(url, now_utc):
 
         title = title.strip()
         summary_raw = getattr(entry, "summary", None) or getattr(entry, "description", None)
+        summary_text = strip_html(summary_raw)
+        if not is_relevant(f"{title} {summary_text}"):
+            print(f"SKIP_IRRELEVANT {title}")
+            continue
         kept.append(
             {
                 "title": title,
