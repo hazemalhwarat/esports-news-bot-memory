@@ -71,6 +71,28 @@ def is_relevant(text):
     return any(term in t for term in COMPETITIVE_TERMS)
 
 
+LIVE_RECAP_TERMS = [
+    "live score", "live scores", "live updates", "live blog", "live coverage", "live stream",
+    "livestream", "as it happened", "watch live", "how to watch", "where to watch", "live now",
+    "liveblog", "play-by-play", "play by play", "recap", "highlights", "highlight reel",
+    "full match", "full game", "in review", "day 1 recap", "day 2 recap",
+]
+
+LIVE_RECAP_PATTERNS = [
+    re.compile(r"\bvod\b"),
+    re.compile(r"\bmap\s*[1-5]\b"),
+]
+
+
+def is_live_or_recap(text):
+    t = text.lower()
+    if any(term in t for term in LIVE_RECAP_TERMS):
+        return True
+    if "watch:" in t:
+        return True
+    return any(pattern.search(t) for pattern in LIVE_RECAP_PATTERNS)
+
+
 QUERIES = [
     "esports roster OR transfer OR signing",
     "esports tournament OR championship results",
@@ -192,6 +214,9 @@ def collect_candidates(url, now_utc):
         summary_text = strip_html(summary_raw)
         if not is_relevant(f"{title} {summary_text}"):
             print(f"SKIP_IRRELEVANT {title}")
+            continue
+        if is_live_or_recap(f"{title} {summary_text}"):
+            print(f"SKIP_LIVE_RECAP {title}")
             continue
         kept.append(
             {
