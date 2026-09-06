@@ -1,0 +1,40 @@
+{
+  "embeds": [
+    {
+      "title": "🏆 Spirit take down MOUZ 3-1 to win BLAST Open Porto 2026",
+      "description": "Spirit avenged last month's BLAST Bounty final loss to MOUZ, claiming their second consecutive trophy after the Esports World Cup title.\nSource: https://www.hltv.org/news/45467/spirit-take-down-mouz-for-blast-open-porto-title",
+      "color": 16766720,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-06T21:19:13Z"
+    },
+    {
+      "title": "🎮 T1's BuZz becomes first player to attend every VALORANT Champions",
+      "description": "T1 sealed their Champions Shanghai 2026 berth by eliminating VARREL, extending BuZz's record to six consecutive Champions appearances across Vision Strikers, DRX and T1.\nSource: https://www.vlr.gg/750321/varrel-sent-home-as-global-t1-seal-champions-shanghai-slots",
+      "color": 3447003,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-06T21:19:13Z"
+    },
+    {
+      "title": "📢 VALORANT Game Changers Championship 2026 Fan Fest announced for São Paulo",
+      "description": "Riot confirmed an in-person Fan Fest at Community Creators Academy during the Oct 30-Nov 1 finals weekend, the first time GC Championship gets a dedicated fan event.\nSource: https://valorantesports.com/en-US/news/gcc-finals-fan-fest-announcement",
+      "color": 10181046,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-06T21:19:13Z"
+    },
+    {
+      "title": "💰 ATTACK SHARK announces partnership with Cloud9's League of Legends team",
+      "description": "The gaming peripheral brand's new deal will showcase pro-gaming insights and competitive gear content across Cloud9's digital and social channels.\nSource: https://www.prnewswire.com/news-releases/attack-shark-announces-strategic-partnership-with-cloud9-esports-league-of-legends-team-302870799.html",
+      "color": 3066993,
+      "footer": {
+        "text": "GG Esports Watch"
+      },
+      "timestamp": "2026-09-06T21:19:13Z"
+    }
+  ]
+}
