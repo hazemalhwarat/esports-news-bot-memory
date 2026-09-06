@@ -1,0 +1,375 @@
+#!/usr/bin/env python3
+"""Fetch fresh esports news from RSS feeds and post new items to Discord.
+
+Deterministic pipeline:
+  1. Fetch a fixed set of RSS feeds (Google News searches + direct site feeds).
+  2. Keep only entries with a title, link and a publish timestamp that fall
+     between 1 hour in the future and 12 hours in the past.
+  3. Dedup within this run by normalized title.
+  4. Drop anything already recorded as sent in state.json (by normalized
+     title or canonical URL).
+  5. Post the remaining items to Discord, newest first, in chunks of 10
+     embeds, only recording an item as sent once its chunk POST succeeds.
+"""
+
+import calendar
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+import feedparser
+
+STATE_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "state.json")
+
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+)
+FETCH_TIMEOUT = 25
+POST_TIMEOUT = 25
+CHUNK_SIZE = 10
+CHUNK_SLEEP_SECONDS = 1.2
+SENT_ITEMS_MAX_AGE_DAYS = 10
+MIN_AGE_HOURS = -1
+MAX_AGE_HOURS = 12
+FOOTER_TEXT = "GG Esports Watch"
+
+QUERIES = [
+    "esports",
+    "esports roster OR transfer OR signing",
+    "esports tournament OR championship results",
+    "esports sponsorship OR partnership OR investment OR acquisition",
+    "Valorant esports",
+    "Counter-Strike CS2 esports",
+    "League of Legends esports",
+    "Dota 2 esports",
+    "Mobile Legends OR PUBG Mobile OR Free Fire esports",
+    "Call of Duty OR Rainbow Six OR Overwatch esports",
+    "Rocket League OR Apex Legends OR Fortnite esports",
+    "Saudi Arabia esports OR Gamers8 OR MENA esports",
+]
+
+DIRECT_FEEDS = [
+    "https://dotesports.com/feed",
+    "https://www.dexerto.com/feed/",
+    "https://esportsinsider.com/feed/",
+    "https://www.oneesports.gg/feed/",
+    "https://esports-news.co.uk/feed/",
+    "https://www.invenglobal.com/rss/news.xml",
+]
+
+
+def build_google_news_url(query):
+    q = f"{query} when:12h"
+    enc = urllib.parse.quote(q, safe="")
+    return f"https://news.google.com/rss/search?q={enc}&hl=en-US&gl=US&ceid=US:en"
+
+
+def all_feed_urls():
+    return [build_google_news_url(q) for q in QUERIES] + list(DIRECT_FEEDS)
+
+
+# ---------------------------------------------------------------------------
+# Fetching
+# ---------------------------------------------------------------------------
+
+def fetch_raw(url):
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=FETCH_TIMEOUT) as resp:
+        return resp.read()
+
+
+def entry_published_dt(entry):
+    struct = getattr(entry, "published_parsed", None) or getattr(entry, "updated_parsed", None)
+    if not struct:
+        return None
+    try:
+        ts = calendar.timegm(struct)
+    except (TypeError, ValueError):
+        return None
+    return datetime.fromtimestamp(ts, tz=timezone.utc)
+
+
+def entry_source(entry, feed_title):
+    src = getattr(entry, "source", None)
+    if isinstance(src, dict):
+        title = src.get("title")
+        if title:
+            return title.strip()
+    if feed_title:
+        return feed_title.strip()
+    return None
+
+
+def strip_html(raw):
+    if not raw:
+        return ""
+    text = re.sub(r"<[^>]+>", " ", raw)
+    text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def normalize_title(title):
+    t = title.lower()
+    t = re.sub(r"[^a-z0-9\s]", "", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
+
+
+def canonical_url(url):
+    parts = urllib.parse.urlsplit(url)
+    path = parts.path.rstrip("/")
+    return f"{parts.netloc}{path}".lower()
+
+
+def collect_candidates(url, now_utc):
+    """Fetch one feed, return list of candidate dicts. Logs FEED OK/FAIL."""
+    try:
+        raw = fetch_raw(url)
+        parsed = feedparser.parse(raw)
+    except Exception as exc:  # noqa: BLE001 - log and continue with other feeds
+        print(f"FEED FAIL {url} {exc}")
+        return []
+
+    feed_title = None
+    try:
+        feed_title = parsed.feed.get("title")
+    except Exception:  # noqa: BLE001
+        feed_title = None
+
+    kept = []
+    for entry in parsed.entries:
+        title = getattr(entry, "title", None)
+        link = getattr(entry, "link", None)
+        if not title or not link:
+            continue
+        published_dt = entry_published_dt(entry)
+        if published_dt is None:
+            continue
+        age_hours = (now_utc - published_dt).total_seconds() / 3600.0
+        if not (MIN_AGE_HOURS <= age_hours <= MAX_AGE_HOURS):
+            continue
+
+        title = title.strip()
+        summary_raw = getattr(entry, "summary", None) or getattr(entry, "description", None)
+        kept.append(
+            {
+                "title": title,
+                "normalized_title": normalize_title(title),
+                "link": link.strip(),
+                "canonical_url": canonical_url(link.strip()),
+                "published_dt": published_dt,
+                "source": entry_source(entry, feed_title),
+                "summary_raw": summary_raw,
+            }
+        )
+
+    print(f"FEED OK {url} kept {len(kept)}")
+    return kept
+
+
+# ---------------------------------------------------------------------------
+# State
+# ---------------------------------------------------------------------------
+
+def load_state():
+    if not os.path.exists(STATE_PATH):
+        return {"sent_items": []}
+    try:
+        with open(STATE_PATH, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (json.JSONDecodeError, OSError):
+        return {"sent_items": []}
+    if "sent_items" not in data or not isinstance(data["sent_items"], list):
+        data["sent_items"] = []
+    return data
+
+
+def save_state(state):
+    with open(STATE_PATH, "w", encoding="utf-8") as fh:
+        json.dump(state, fh, ensure_ascii=False, indent=2)
+
+
+def prune_sent_items(sent_items, now_utc):
+    cutoff = now_utc - timedelta(days=SENT_ITEMS_MAX_AGE_DAYS)
+    pruned = []
+    for item in sent_items:
+        sent_at = item.get("sent_at")
+        try:
+            dt = datetime.fromisoformat(str(sent_at).replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            pruned.append(item)
+            continue
+        if dt >= cutoff:
+            pruned.append(item)
+    return pruned
+
+
+# ---------------------------------------------------------------------------
+# Embed building
+# ---------------------------------------------------------------------------
+
+CATEGORY_RULES = [
+    (["business", "sponsor", "invest", "acquisition", "funding", "revenue", "million", "billion"], "\U0001F4B0", 0xFFD700),
+    (["retire", "streamer", "creator", "ban", "suspended"], "\U0001F3AE", 0x9B59B6),
+    (["sign", "roster", "bench", "join", "transfer", "coach", "loan", "departs", "leaves", "releases"], "\U0001F465", 0x3498DB),
+    (["beat", "win", "won", "champion", "final", "playoff", "qualifier", "grand", "title", "trophy", "advance", "eliminated", "standings"], "\U0001F3C6", 0x2ECC71),
+    (["organization", "franchise", "league", "expands", "launch"], "\U0001F3E2", 0xE67E22),
+]
+DEFAULT_EMOJI = "\U0001F4E2"
+DEFAULT_COLOR = 0x95A5A6
+
+
+def classify_title(title):
+    t = title.lower()
+    for keywords, emoji, color in CATEGORY_RULES:
+        if any(k in t for k in keywords):
+            return emoji, color
+    return DEFAULT_EMOJI, DEFAULT_COLOR
+
+
+def build_description(candidate):
+    summary = strip_html(candidate.get("summary_raw"))
+    parts = []
+    if summary and "http" not in summary.lower() and len(summary) > 45:
+        if len(summary.split()) >= 5:
+            parts.append(summary[:200])
+    source = candidate.get("source")
+    link = candidate["link"]
+    if source:
+        parts.append(f"via {source} - {link}")
+    else:
+        parts.append(link)
+    description = "\n".join(parts)
+    return description[:600]
+
+
+def build_embed(candidate):
+    emoji, color = classify_title(candidate["title"])
+    title_text = f"{emoji} {candidate['title']}"[:250]
+    embed = {
+        "title": title_text,
+        "description": build_description(candidate),
+        "url": candidate["link"],
+        "color": color,
+        "footer": {"text": FOOTER_TEXT},
+        "timestamp": candidate["published_dt"].isoformat(),
+    }
+    return embed
+
+
+# ---------------------------------------------------------------------------
+# Posting
+# ---------------------------------------------------------------------------
+
+def post_chunk(webhook, embeds):
+    payload = json.dumps({"embeds": embeds}).encode("utf-8")
+    req = urllib.request.Request(
+        webhook,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=POST_TIMEOUT) as resp:
+            status = resp.getcode()
+            print(f"DISCORD status {status}")
+            return 200 <= status < 300
+    except urllib.error.HTTPError as exc:
+        print(f"DISCORD status {exc.code}")
+        print(f"DISCORD FAIL {exc}")
+        return False
+    except Exception as exc:  # noqa: BLE001
+        print(f"DISCORD FAIL {exc}")
+        return False
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
+def main():
+    webhook = os.environ.get("DISCORD_WEBHOOK", "").strip()
+    if not webhook:
+        print("ERROR: DISCORD_WEBHOOK is empty", file=sys.stderr)
+        return 1
+
+    now_utc = datetime.now(timezone.utc)
+
+    all_candidates = []
+    for url in all_feed_urls():
+        all_candidates.extend(collect_candidates(url, now_utc))
+
+    # Dedup within run by normalized title, keep first occurrence.
+    seen_titles = set()
+    fresh = []
+    for cand in all_candidates:
+        if cand["normalized_title"] in seen_titles:
+            continue
+        seen_titles.add(cand["normalized_title"])
+        fresh.append(cand)
+
+    state = load_state()
+    sent_items = state.get("sent_items", [])
+    sent_titles = {item.get("normalized_title") for item in sent_items if item.get("normalized_title")}
+    sent_urls = {canonical_url(item.get("url", "")) for item in sent_items if item.get("url")}
+
+    new_items = [
+        cand
+        for cand in fresh
+        if cand["normalized_title"] not in sent_titles and cand["canonical_url"] not in sent_urls
+    ]
+
+    print(f"TOTAL_FRESH={len(fresh)} NEW={len(new_items)}")
+
+    new_items.sort(key=lambda c: c["published_dt"], reverse=True)
+
+    posted_items = []
+    stop_posting = False
+    for i in range(0, len(new_items), CHUNK_SIZE):
+        if stop_posting:
+            break
+        chunk = new_items[i : i + CHUNK_SIZE]
+        embeds = [build_embed(c) for c in chunk]
+        ok = post_chunk(webhook, embeds)
+        if ok:
+            posted_items.extend(chunk)
+        else:
+            stop_posting = True
+        if i + CHUNK_SIZE < len(new_items):
+            time.sleep(CHUNK_SLEEP_SECONDS)
+
+    now_after = datetime.now(timezone.utc)
+    for cand in posted_items:
+        sent_items.append(
+            {
+                "normalized_title": cand["normalized_title"],
+                "title": cand["title"],
+                "url": cand["link"],
+                "sent_at": now_after.isoformat().replace("+00:00", "Z"),
+            }
+        )
+
+    sent_items = prune_sent_items(sent_items, now_after)
+
+    state["sent_items"] = sent_items
+    state["last_news_run"] = now_after.isoformat().replace("+00:00", "Z")
+
+    save_state(state)
+
+    print(f"POSTED={len(posted_items)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

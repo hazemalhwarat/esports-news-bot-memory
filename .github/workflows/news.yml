@@ -1,0 +1,42 @@
+name: Fetch and Post Esports News
+
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install --quiet feedparser
+
+      - name: Fetch and post
+        env:
+          DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1543753167576236116/0mLZMoHgYPyFZ7TuqOb9_jPFQsQXBYzzJmPqK3fNVqLEaVhMqZa3C2vc0hdCliTCOZHT"
+        run: python scripts/fetch_and_post_news.py
+
+      - name: Commit state
+        if: always()
+        run: |
+          git config user.email "bot@esports-news-bot.local"
+          git config user.name "GG Esports News (RSS)"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "news(rss): state $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git pull --rebase origin master || true
+            git push origin HEAD:master
+          fi
