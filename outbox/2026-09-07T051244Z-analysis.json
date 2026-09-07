@@ -1,0 +1,34 @@
+{
+  "embeds": [
+    {
+      "title": "🧠 Daily Esports Briefing",
+      "color": 4915330,
+      "description": "**Analyst's note:** A relatively quiet 24h for headline results, but three real business stories worth tracking — a Nasdaq deadline day for FaZe's parent company, a French CS2 org's finances finally collapsing in public, and a Saudi-backed org trimming its title portfolio. The trend underneath all three: money is consolidating around fewer, more financially stable teams.",
+      "fields": [
+        {
+          "name": "1️⃣ GameSquare (FaZe Clan's owner) hits its Nasdaq delisting deadline today",
+          "value": "GameSquare Holdings faces its Nasdaq minimum-bid-price compliance deadline **today, Sept 7**, after a second 180-day extension. The company did a 1-for-8 reverse split on Aug 24 to try to clear the $1.00 threshold, but GAME shares are trading back down around $0.36-0.38 as the deadline lands — putting FaZe's public parent company back at real delisting risk.\n*Why it matters:* FaZe is one of the most recognizable brands in esports; a delisting would be a serious credibility and capital-access hit for its public parent, and a bellwether for how shaky the public-market esports-holding-company model still is.\n[TipRanks](https://www.tipranks.com/news/company-announcements/gamesquare-holdings-announces-1-for-8-reverse-stock-split) · [Dust2.us](https://www.dust2.us/news/75872/faze-owner-gamesquare-at-risk-of-nasdaq-delisting-after-stock-craters-83-in-12-months)",
+          "inline": false
+        },
+        {
+          "name": "2️⃣ 3DMAX's CS2 project implodes under ~€1.5-2M in debt; ENVY now the frontrunner to buy the roster",
+          "value": "The proposed sale of French org 3DMAX to YouTuber CYRILmp4 collapsed, and a backup deal with Team Heretics also fell through, leaving 3DMAX carrying an estimated €1.5-2 million in unpaid player/staff salaries and vendor bills. US org ENVY is now reportedly closest to signing the orphaned roster outright — a potential first CS2 team for the org in five years.\n*Why it matters:* It's a stark example of how thin the financial margins are for mid-tier CS2 orgs right now, and a reminder that a 'roster sale' rumor can mask a genuine solvency crisis underneath.\n[Sheep Esports](https://www.sheepesports.com/en/all/articles/sources-3dmax-deal-with-cyrilmp4-collapses-as-club-accumulates-nearly-eur2m-in-debt/en) · [FPSHub](https://www.fpshub.com/1097255/envy-nears-cs2-return-leads-race-for-3dmax-roster/)",
+          "inline": false
+        },
+        {
+          "name": "3️⃣ Team Falcons — the Saudi-backed defending TI champions — exit Dota 2 entirely",
+          "value": "Falcons confirmed they're stepping back from competitive Dota 2 after a strategic review of their multi-title roadmap, citing long-term operational sustainability rather than results — this despite winning TI 2025 and nine Tier 1 titles, and fielding Dota's most-played five-man roster ever (799 games together).\n*Why it matters:* This is one of the region's flagship orgs actively trimming its portfolio even from a position of competitive strength, which fits a broader pattern of Gulf-backed teams prioritizing sustainable, focused spend over blanket multi-title coverage.\n[Dot Esports](https://dotesports.com/dota-2/news/team-falcons-dota-2-exit) · [Hotspawn](https://www.hotspawn.com/dota2/news/falcons-officially-exit-dota-2-after-ti15-failure-what-next-for-the-core)",
+          "inline": false
+        },
+        {
+          "name": "📈 Trend of the Day: money is polarizing — sponsorship cash for winners, debt for the rest",
+          "value": "Two tracks running in parallel right now: brand money keeps flowing toward proven, stable orgs (peripheral maker ATTACK SHARK's new Cloud9 LoL deal, Winamax's LEC betting tie-ups), while mid/lower-tier orgs are showing real financial strain — 3DMAX's public debt collapse, Team Liquid's third layoff round since last September, and GameSquare's public-market squeeze. Sponsorship dollars are consolidating around fewer, safer bets rather than spreading evenly across the scene.",
+          "inline": false
+        }
+      ],
+      "footer": {
+        "text": "GG Esports Daily Briefing • September 7, 2026"
+      }
+    }
+  ]
+}
