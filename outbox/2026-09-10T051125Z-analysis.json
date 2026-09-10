@@ -1,0 +1,46 @@
+{
+  "embeds": [
+    {
+      "title": "🧠 Daily Esports Briefing",
+      "description": "Deeper dive on the last 24h — sponsorships, business moves, and the storylines behind the headlines.",
+      "color": 6570404,
+      "fields": [
+        {
+          "name": "🇸🇦 EWC confirms Riyadh return for 2027 after Paris relocation",
+          "value": "The Esports World Cup's 2026 edition ran in Paris — its first ever outside Saudi Arabia — after being moved out of Riyadh over regional security concerns tied to the 2026 Iran war. The Esports Foundation has now confirmed EWC returns to Riyadh in 2027.\n**Why it matters:** it's the clearest signal yet that Saudi capital treats EWC as a long-game anchor asset, not a one-off — a one-year relocation didn't shake the plan to bring it home.\n[TicketNews](https://www.ticketnews.com) / [The National](https://www.thenationalnews.com/arts-culture/2026/07/06/esports-world-cups-paris-move-tests-foundations-global-gaming-ambitions/)"
+        },
+        {
+          "name": "💰 Twisted Minds taps Shikenso for sponsorship-value measurement",
+          "value": "The Saudi org has brought in Shikenso's AI-driven sponsorship analytics platform to measure brand exposure across broadcasts and co-streams.\n**Why it matters:** Gulf orgs are now building the same commercial-reporting infrastructure Western top orgs use to court non-endemic sponsors — a sign the region's business side is maturing past just buying rosters and buying events.\n[Asia Gaming Brief](https://agbrief.com)"
+        },
+        {
+          "name": "⚖️ Riot suspends Tatu from CBLOL playoffs over STEPZ incident",
+          "value": "Riot handed down a suspension to Tatu during the CBLOL playoff series following the STEPZ incident.\n**Why it matters:** another mid-playoff integrity enforcement from Riot, at a point in the season where every ruling shapes the path to Worlds.\n[Insider Gaming](https://insider-gaming.com)"
+        },
+        {
+          "name": "🔁 Dota 2's post-TI shuffle deepens: Topson's OG return \"more plausible\"",
+          "value": "Three players have left OG's roster, reportedly clearing the runway for Topson's return, as teams race to finalize rosters before the PGL Wallachia Season 9 deadline (Sept 17).\n**Why it matters:** it's part of a broader post-International reset — see Trend of the Day.\n[escorenews.com](https://escorenews.com)"
+        },
+        {
+          "name": "🎮 Gen.G downs KT Rolster 2-1 in LCK",
+          "value": "Gen.G took a 2-1 series win over KT Rolster.\n**Why it matters:** tightens the LCK playoff picture with Worlds qualification math now in play.\n[Sheep Esports](https://www.sheepesports.com)"
+        },
+        {
+          "name": "🔒 CS2 patch encrypts in-game chat inside demo files",
+          "value": "Valve shipped a CS2 update that encrypts chat logs stored in demo files.\n**Why it matters:** a privacy/anti-abuse move from Valve landing weeks ahead of Major prep, closing off one more avenue demo-reviewers and stalkers could mine.\n[Skin.Club Community](https://skin.club)"
+        }
+      ],
+      "footer": {
+        "text": "GG Esports Daily Briefing • September 10, 2026"
+      }
+    },
+    {
+      "title": "📈 Trend of the Day",
+      "description": "**Post-International Dota 2 teardown, faster than usual.** In the roughly three weeks since TI 2026 wrapped, the scene has seen Vici Gaming disband outright, Team Falcons exit the Dota 2 scene, the former Virtus.pro core hit free agency, PlayTime overhaul its roster despite a recent Games of the Future win, and now signs OG could bring Topson back after cutting three players. Orgs are cutting bait on underperforming rosters almost immediately post-Worlds rather than waiting out the off-season — a tighter, faster reset cycle that tracks with tighter franchise economics across the industry this year.",
+      "color": 6570404,
+      "footer": {
+        "text": "GG Esports Daily Briefing • September 10, 2026"
+      }
+    }
+  ]
+}
