@@ -61,6 +61,10 @@ EXCLUDE_TERMS = [
     "pokemon go", "hogwarts", "sea of thieves", "cozy game", "speedrun", "nintendo direct", "game pass",
     "wordle", "gpu", "headset review", "best settings", "walkthrough", "giveaway", "coupon",
     "discount code",
+    "prediction market", "prediction markets", "betting", "betting odds", "betting preview",
+    "betting tips", "sports betting", "how to bet", "where to bet", "sportsbook", "draftkings",
+    "fanduel", "robinhood", "bet365", "oddspedia", "moneyline", "parlay", "wager", "gambling",
+    "odds", "who will win", "match prediction",
 ]
 
 
