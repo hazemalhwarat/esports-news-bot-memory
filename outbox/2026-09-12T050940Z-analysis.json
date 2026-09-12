@@ -1,0 +1,47 @@
+{
+  "embeds": [
+    {
+      "title": "🧠 Daily Esports Briefing",
+      "color": 5793266,
+      "description": "Top esports business & industry stories from the last 24-48 hours.",
+      "fields": [
+        {
+          "name": "Saudi PIF reportedly weighs merging EA with Savvy Games Group",
+          "value": "Just weeks after PIF's $55B EA acquisition closed, Bloomberg reports Riyadh is considering folding EA's PC/console brands (FC, The Sims, Battlefield) into Savvy's mobile empire (which itself is closing a $6B Moonton deal) — a move that would create one of the largest gaming companies on Earth and likely draw Microsoft/Activision-style regulatory scrutiny.\n[Bloomberg](https://www.bloomberg.com/news/articles/2026-09-10/saudis-weigh-merging-ea-with-savvy-to-create-global-gaming-giant)",
+          "inline": false
+        },
+        {
+          "name": "Riot Games in talks with Polymarket and Kalshi on esports prediction-market sponsorships",
+          "value": "Riot is exploring letting prediction-market operators sponsor LoL/VALORANT (jerseys included) ahead of Worlds, requiring any approved partner to source data exclusively via GRID — the first real signal that prediction markets, not just sportsbooks, are about to become a mainstream esports revenue line.\n[Bloomberg / Esports Insider](https://www.bloomberg.com/news/articles/2026-09-10/riot-games-discussed-polymarket-kalshi-sponsorships-for-esports)",
+          "inline": false
+        },
+        {
+          "name": "1xBet extends exclusive PGL betting partnership through 2029",
+          "value": "The deal locks in 1xBet as exclusive bookmaker across PGL's CS2 and Dota 2 slate — including the 2026 Singapore Major and PGL Łódź 2027 — showing betting operators are willing to commit years, not events, to lock down tournament rights.\n[Esports Insider](https://esportsinsider.com/2026/09/esi-business-roundup-blast-riot-games-pgl)",
+          "inline": false
+        },
+        {
+          "name": "BLAST partners with MESA to bring first tier-one CS2 event to Mongolia",
+          "value": "BLAST Premier Open Ulaanbaatar (May 2027, $1.25M) is part of a broader Asia push alongside a planned Singapore event — a concrete bet that CS2's next growth market is Asia, not just a one-off exhibition.\n[Esports Insider / Fragster](https://www.fragster.com/blast-and-mesa-sign-long-term-deal-to-build-tier-one-counter-strike-in-mongolia/)",
+          "inline": false
+        },
+        {
+          "name": "INTZ reportedly two months behind on League of Legends roster salaries",
+          "value": "Sources say the Brazilian org has missed two months of LoL player pay, on top of a shuttered VALORANT project and delayed prize money owed to former Stellae Gaming players — a reminder that even amid record sponsorship and M&A activity, mid-tier org finances remain shaky.\n[Sheep Esports](https://www.sheepesports.com/en/articles/sources-intz-has-two-months-of-overdue-salaries-for-its-league-of-legends-roster/en)",
+          "inline": false
+        }
+      ],
+      "footer": {
+        "text": "GG Esports Daily Briefing • 2026-09-12"
+      }
+    },
+    {
+      "title": "📈 Trend of the Day",
+      "color": 5793266,
+      "description": "Money is reshaping esports from both ends at once: at the top, Saudi PIF is weighing stitching EA and Savvy Games together into a single gaming giant while prediction-market operators (Polymarket, Kalshi) and sportsbooks (1xBet) race to lock down multi-year league sponsorships — yet INTZ's overdue salaries show that boom hasn't reached the mid-tier org level, where cash flow is still fragile.",
+      "footer": {
+        "text": "GG Esports Daily Briefing • 2026-09-12"
+      }
+    }
+  ]
+}
