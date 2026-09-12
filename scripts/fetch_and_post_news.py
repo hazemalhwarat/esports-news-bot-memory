@@ -157,6 +157,8 @@ QUERIES = [
     "Bahrain OR Oman esports",
     "Morocco OR Algeria OR Tunisia esports",
     "MENA esports OR Arab esports OR Middle East esports",
+    "site:strafe.com",
+    "site:strafe.com/news",
 ]
 
 ARABIC_QUERIES = [
