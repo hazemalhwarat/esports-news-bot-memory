@@ -53,6 +53,8 @@ COMPETITIVE_TERMS = [
     "deadlock", "roster", "lineup", "igl", "benched", "grand final", "playoff", "group stage",
     "quarterfinal", "semifinal", "prize pool", "tournament", "championship", "qualifier", "franchise",
     "pro team", "pro player", "bootcamp", "major",
+    "رياضات إلكترونية", "الرياضات الإلكترونية", "رياضات الكترونية", "إسبورتس", "اسبورتس",
+    "قيمرز8", "كأس العالم للرياضات الإلكترونية",
 ]
 
 EXCLUDE_TERMS = [
@@ -73,6 +75,34 @@ def is_relevant(text):
     if any(term in t for term in EXCLUDE_TERMS):
         return False
     return any(term in t for term in COMPETITIVE_TERMS)
+
+
+REGION_TERMS_EN = [
+    "jordan", "jordanian", "amman", "saudi", "arabia", "ksa", "riyadh", "jeddah", "gamers8", "uae",
+    "emirati", "dubai", "abu dhabi", "qatar", "qatari", "doha", "kuwait", "kuwaiti", "iraq", "iraqi",
+    "baghdad", "syria", "syrian", "palestine", "palestinian", "gaza", "egypt", "egyptian", "cairo",
+    "lebanon", "lebanese", "beirut", "yemen", "yemeni", "bahrain", "oman", "omani", "morocco",
+    "moroccan", "algeria", "algerian", "tunisia", "tunisian", "libya", "libyan", "mena", "arab",
+    "arabic", "maghreb", "middle east", "north africa", "esports world cup", "gulf esports",
+]
+
+REGION_TERMS_AR = [
+    "الأردن", "اردني", "أردني", "عمّان", "السعودية", "سعودي", "الرياض", "جدة", "الإمارات", "دبي",
+    "أبوظبي", "قطر", "الدوحة", "الكويت", "العراق", "بغداد", "سوريا", "فلسطين", "غزة", "مصر", "القاهرة",
+    "لبنان", "بيروت", "اليمن", "البحرين", "عُمان", "المغرب", "الجزائر", "تونس", "ليبيا", "الخليج",
+    "العربية", "عربي", "مينا",
+]
+
+_REGION_EN_PATTERN = re.compile(
+    r"\b(" + "|".join(re.escape(term) for term in REGION_TERMS_EN) + r")\b",
+    re.IGNORECASE,
+)
+
+
+def is_regional(text):
+    if any(term in text for term in REGION_TERMS_AR):
+        return True
+    return bool(_REGION_EN_PATTERN.search(text))
 
 
 LIVE_RECAP_TERMS = [
@@ -109,6 +139,34 @@ QUERIES = [
     "Call of Duty OR Rainbow Six OR Overwatch esports",
     "Rocket League OR Apex Legends OR Fortnite esports",
     "Saudi Arabia esports OR Gamers8 OR MENA esports",
+    "Jordan esports",
+    "Jordanian esports player OR team",
+    "Saudi Arabia esports OR Gamers8 OR Esports World Cup",
+    "UAE esports OR Dubai esports",
+    "Qatar esports",
+    "Kuwait esports",
+    "Iraq esports",
+    "Egypt esports",
+    "Lebanon esports",
+    "Palestine esports",
+    "Syria esports",
+    "Yemen esports",
+    "Bahrain OR Oman esports",
+    "Morocco OR Algeria OR Tunisia esports",
+    "MENA esports OR Arab esports OR Middle East esports",
+]
+
+ARABIC_QUERIES = [
+    "الأردن رياضات إلكترونية",
+    "لاعب أردني رياضات إلكترونية",
+    "السعودية رياضات إلكترونية",
+    "الإمارات رياضات إلكترونية",
+    "مصر رياضات إلكترونية",
+    "قطر الكويت العراق رياضات إلكترونية",
+    "المغرب الجزائر تونس رياضات إلكترونية",
+    "رياضات إلكترونية عربي بطولة",
+    "كأس العالم للرياضات الإلكترونية",
+    "قيمرز8",
 ]
 
 DIRECT_FEEDS = [
@@ -121,14 +179,19 @@ DIRECT_FEEDS = [
 ]
 
 
-def build_google_news_url(query):
+def build_google_news_url(query, locale="en"):
     q = f"{query} when:12h"
     enc = urllib.parse.quote(q, safe="")
+    if locale == "ar":
+        return f"https://news.google.com/rss/search?q={enc}&hl=ar&gl=JO&ceid=JO:ar"
     return f"https://news.google.com/rss/search?q={enc}&hl=en-US&gl=US&ceid=US:en"
 
 
 def all_feed_urls():
-    return [build_google_news_url(q) for q in QUERIES] + list(DIRECT_FEEDS)
+    urls = [build_google_news_url(q) for q in QUERIES]
+    urls += [build_google_news_url(q, locale="ar") for q in ARABIC_QUERIES]
+    urls += list(DIRECT_FEEDS)
+    return urls
 
 
 # ---------------------------------------------------------------------------
@@ -174,7 +237,7 @@ def strip_html(raw):
 
 def normalize_title(title):
     t = title.lower()
-    t = re.sub(r"[^a-z0-9\s]", "", t)
+    t = re.sub(r"[^a-z0-9؀-ۿ\s]", "", t)
     t = re.sub(r"\s+", " ", t).strip()
     return t
 
@@ -216,11 +279,16 @@ def collect_candidates(url, now_utc):
         title = title.strip()
         summary_raw = getattr(entry, "summary", None) or getattr(entry, "description", None)
         summary_text = strip_html(summary_raw)
-        if not is_relevant(f"{title} {summary_text}"):
+        text = f"{title} {summary_text}"
+        if is_live_or_recap(text):
+            print(f"SKIP_LIVE_RECAP {title}")
+            continue
+        if any(term in text.lower() for term in EXCLUDE_TERMS):
             print(f"SKIP_IRRELEVANT {title}")
             continue
-        if is_live_or_recap(f"{title} {summary_text}"):
-            print(f"SKIP_LIVE_RECAP {title}")
+        regional = is_regional(text)
+        if not (is_relevant(text) or regional):
+            print(f"SKIP_IRRELEVANT {title}")
             continue
         kept.append(
             {
@@ -231,6 +299,7 @@ def collect_candidates(url, now_utc):
                 "published_dt": published_dt,
                 "source": entry_source(entry, feed_title),
                 "summary_raw": summary_raw,
+                "is_regional": regional,
             }
         )
 
@@ -318,7 +387,10 @@ def build_description(candidate):
 
 def build_embed(candidate):
     emoji, color = classify_title(candidate["title"])
-    title_text = f"{emoji} {candidate['title']}"[:250]
+    title_text = f"{emoji} {candidate['title']}"
+    if candidate.get("is_regional"):
+        title_text = f"\U0001F30D {title_text}"
+    title_text = title_text[:250]
     embed = {
         "title": title_text,
         "description": build_description(candidate),
@@ -395,6 +467,7 @@ def main():
     print(f"TOTAL_FRESH={len(fresh)} NEW={len(new_items)}")
 
     new_items.sort(key=lambda c: c["published_dt"], reverse=True)
+    new_items.sort(key=lambda c: not c.get("is_regional"))
 
     posted_items = []
     stop_posting = False
