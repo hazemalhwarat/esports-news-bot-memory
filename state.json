@@ -1,18 +1,6 @@
 {
   "sent_items": [
     {
-      "normalized_title": "fnatic suffer lec exit, miss worlds for the first time in a decade",
-      "title": "Fnatic suffer LEC exit, miss Worlds for the first time in a decade",
-      "url": "https://dotesports.com/league-of-legends/news/lec-fnatic-miss-worlds-2026",
-      "sent_at": "2026-09-02T03:17:26Z"
-    },
-    {
-      "normalized_title": "xipto esports reveals newly formed dota 2 roster featuring 23savage",
-      "title": "Xipto Esports reveals newly formed Dota 2 roster featuring 23savage",
-      "url": "https://dltv.org/news/xipto-announced-dota-2-roster-with-23savage",
-      "sent_at": "2026-09-02T03:17:26Z"
-    },
-    {
       "normalized_title": "hadji announces his retirement as player",
       "title": "hAdji announces his retirement as player",
       "url": "https://www.hltv.org/news/45435/hadji-announces-his-retirement-as-player",
@@ -5816,8 +5804,14 @@
       "title": "Brookdale Esports Fall ’26 Premier Series Tryouts Sign-Up - Brookdale Community College",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxONnM4Smhib0Q1M0p5UjlIdzJFZW9zcmM2NUtzTVV1b1k5NjFQUkFkYU95dDZ6a21RUWNRUGZFRkJlR1BxVkVwOW1udng1bTU2VlJDMlpjN0M5RWo4eWJYZXhiVWxUMFpBZGp2UlVYaGJuVlFQaEdUMHZmbmlCSWRoQmQtMU9xNEJCX2c4ZWpR?oc=5",
       "sent_at": "2026-09-11T23:02:29.987672Z"
+    },
+    {
+      "normalized_title": "esi business roundup blasts mongolian expansion riot games considers prediction market deals 1xbet extends pgl partnership",
+      "title": "ESI business roundup: BLAST’s Mongolian expansion, Riot Games considers prediction market deals, 1xBet extends PGL partnership",
+      "url": "https://esportsinsider.com/2026/09/esi-business-roundup-blast-riot-games-pgl",
+      "sent_at": "2026-09-12T03:36:33.466159Z"
     }
   ],
-  "last_news_run": "2026-09-11T23:02:29.987672Z",
+  "last_news_run": "2026-09-12T03:36:33.466159Z",
   "last_deep_analysis": "2026-09-11T05:11:40Z"
 }
