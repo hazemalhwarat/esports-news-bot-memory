@@ -55,6 +55,9 @@ COMPETITIVE_TERMS = [
     "pro team", "pro player", "bootcamp", "major",
     "رياضات إلكترونية", "الرياضات الإلكترونية", "رياضات الكترونية", "إسبورتس", "اسبورتس",
     "قيمرز8", "كأس العالم للرياضات الإلكترونية",
+    "فالورانت", "كاونتر سترايك", "كاونتر سترايك 2", "ليج أوف ليجندز", "ليق أوف ليجندز", "دوتا",
+    "ببجي", "بابجي", "فري فاير", "كول أوف ديوتي", "أوفرواتش", "روكيت ليق", "فورتنايت",
+    "الرياضات الالكترونية", "بطولة إلكترونية", "دوري إلكتروني",
 ]
 
 EXCLUDE_TERMS = [
@@ -287,7 +290,7 @@ def collect_candidates(url, now_utc):
             print(f"SKIP_IRRELEVANT {title}")
             continue
         regional = is_regional(text)
-        if not (is_relevant(text) or regional):
+        if not is_relevant(text):
             print(f"SKIP_IRRELEVANT {title}")
             continue
         kept.append(
