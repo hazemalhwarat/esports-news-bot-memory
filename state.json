@@ -1,12 +1,6 @@
 {
   "sent_items": [
     {
-      "normalized_title": "nip sign krimbo on loan from big",
-      "title": "NIP sign Krimbo on loan from BIG",
-      "url": "https://www.hltv.org/news/45438/nip-sign-krimbo-on-loan-from-big",
-      "sent_at": "2026-09-03T03:17:25Z"
-    },
-    {
       "normalized_title": "nrg announces end of nrg academy program",
       "title": "NRG announces end of NRG Academy program",
       "url": "https://www.vlr.gg/746906/nrg-announces-end-of-nrg-academy-program",
@@ -6938,8 +6932,32 @@
       "title": "EA FC 27: Everything You Need to Know Before Launch - Yahoo Tech",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQS1g2cXV1alNvcHRTVjVld2xua280ZlRiNW5vbElORklDQ3RQWmVHV0RpSi1wWDhGRFl3R04zdVh5bXhVOHpEaGhoc1Q2cUJITlJVbU1ta3RTUExndmFXMDJZNmZvUWdTUi1LUmRYZmhCdnk2ZTlBcmxLOExNRXI3NjVVdHY?oc=5",
       "sent_at": "2026-09-13T02:51:51.331444Z"
+    },
+    {
+      "normalized_title": "الرياضات الإلكترونية تخرج إلى شوارع باريس في مونديال الألعاب الشرق الأوسط",
+      "title": "الرياضات الإلكترونية تخرج إلى شوارع باريس في مونديال الألعاب - الشرق الأوسط",
+      "url": "https://news.google.com/rss/articles/CBMi_wRBVV95cUxPTG12UHVzMWhlWWR3Sm5BVXNBV2FqTkRlcVd1ZTh0NGQ3S2s3QXVURzNTMWpDakVXLXdQcDRVU1dScWtMYk9NQ242aTdiZnFrZnZGSkR1dVN0SVlLOVRqVkpvWXZ0dGo4YTRKNmNBWFZWc1V1M0hKWVBQdExnMV9ZUUNoM2kzU3dFY240VGllTHZWZVV0bWliYUdzakZ2M0lnUDlNWEZkUXhLV2lfOGNveHJXT1R2ZlktZGtMY0V0R3ZwNVd5a091RkhWOTJ3REVsZWlkSXhLMUVVTWd5d3VoNEZpNENnWTBXQlRfSkdtemhzSG5CWmpDczFsRTM3ems2QURaZVZzMGlUWi1WaGJEdlc3dy1hQTVsSzZKSFY3c18tdlQzYzRCdXVMUnNILUdqanhlU0VONVNEVU1mVzcxeGVhbTNpenRENXJQWHBmeFBNbHZiMG1kc1l5OUxHc0ZHQVpHOE5FOU5uNVh5Rk9ZVFpUb2YzaDFrdWVMOEJZcVFBSGhDY2s4ZjY5bVJpVk5qa3JSRjJGaUpMOHZVckhJNnJUT1RDOGRTMjN2ZDZNWHdBN2ZBRWgxYUxmZHF6TmxLbU5RT2hiME05cjJHTVJGR3JreHloMElMdTd4MWRHczAxNm1Vd2tBN2UzLXlyZ3BrcGxMTUdpR3JIODlDUDhSWU5mRWdRQnYwTTNaQkNtUFZQRGV1MkR4d1BGWjJmZlMzdl9jRno4X05WczdDTVhDMlBlZkVQVEhGdm4xZWdQal9EbkRBOXNLNXlpb2RtVXNPeFQzVnU0eTdOcnhNWU52U0FZbmdJT3pRZDg4U0xidmN5bGRud2hfM1R5UHdDamM?oc=5",
+      "sent_at": "2026-09-13T03:41:36.084653Z"
+    },
+    {
+      "normalized_title": "seventeens hoshi to undergo surgery after suffering a complete acl tear abscbn",
+      "title": "SEVENTEEN’s Hoshi to undergo surgery after suffering a complete ACL tear - ABS-CBN",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQekxLbUlBSU85TUdXQWxfTldhY2FNM3hLRXlMWXVFRkNMZUNCZ0I2Q3RFem1icGRoZmtoS3RjNENYUkZ0Qmg4MXJmRzJsS2RqekNWLUJnMENUd29aQm13WUtqelkzZXozY2JhcXlxWXNpVGlFNG9rVEpUM0c3QklZVnJ5Z2dTSEJlcVAtSUIzQzJ0WlNQcFN3c0ZKenA0M21Jem50eTFDNXkzaEFHS3dGeFlIenRLS2UyYVV1MFlnYmZBMmxHd0J5dW1WaUh1dFdwR3d4RTFtNUs4c2FJT1E?oc=5",
+      "sent_at": "2026-09-13T03:41:36.084653Z"
+    },
+    {
+      "normalized_title": "why giantx will be vitalitys no 1 fans against movistar koi sheepesportscom",
+      "title": "Why GIANTX will be Vitality's No. 1 fans against Movistar KOI - sheepesports.com",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPb29SM014S0tOejBfNTg2TjQxd19kWW0zLXRMNkdRZ0NGWV93U3hQRWhFNUxNdUdXclpPS3NTdWhJc19fTGZjSUQ1S0ljbHRDV0xYcE55UE9aZU5ONkQyMU5tSU5jMVJiWldlbEs3M3l6TzJsd3NjTnRMUWw5b0JMLTRHRFUtVEJZNmttWW1uQkZIQlVrd21QV0YwMGtCT0dTUEp5cURZbw?oc=5",
+      "sent_at": "2026-09-13T03:41:36.084653Z"
+    },
+    {
+      "normalized_title": "vct 2027 track record and game changers projects could shape riots partnership decisions sheepesportscom",
+      "title": "VCT 2027: Track record and Game Changers projects could shape Riot’s partnership decisions - sheepesports.com",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOcTBNRGc2SHRRMWJOdHQ1eGxJTkNLV1pSUTg0RENnb2NDSWg3czB2UDVfejA4S0tlOUVxQUNXNXJBdVNiUlpZYlJMS1RrbjZ4eU81VEZwTmgwc1VxWmI3M2pRNTQ4dHFYOWh3R1VNTVFWMmVoZmRyUzY3MVh6X3FOY29DM2JUdjdyaVEwbXBlNFk5OUFkbTF5aU1iSkN0cWJ4aGtfUXd0ejYxRUdVQUNvaTNiMEswNW54bjJ1Z1VCTEJ0SFRlRnJwNzh3THFGUQ?oc=5",
+      "sent_at": "2026-09-13T03:41:36.084653Z"
     }
   ],
-  "last_news_run": "2026-09-13T02:56:22.288968Z",
+  "last_news_run": "2026-09-13T03:41:36.084653Z",
   "last_deep_analysis": "2026-09-12T05:09:40Z"
 }
