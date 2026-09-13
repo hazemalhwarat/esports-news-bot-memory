@@ -130,6 +130,19 @@ def is_live_or_recap(text):
     return any(pattern.search(t) for pattern in LIVE_RECAP_PATTERNS)
 
 
+MATCH_VS_PATTERN = re.compile(r"\bvs\.?\b", re.IGNORECASE)
+MATCH_SCORELINE_PATTERN = re.compile(r"(?<!\d)\d{1,2}\s*[-–—:]\s*\d{1,2}(?!\d)")
+
+
+def is_match_result(text):
+    t = text.lower()
+    if MATCH_VS_PATTERN.search(t):
+        return True
+    if MATCH_SCORELINE_PATTERN.search(text):
+        return True
+    return False
+
+
 QUERIES = [
     "esports roster OR transfer OR signing",
     "esports tournament OR championship results",
@@ -287,6 +300,9 @@ def collect_candidates(url, now_utc):
         text = f"{title} {summary_text}"
         if is_live_or_recap(text):
             print(f"SKIP_LIVE_RECAP {title}")
+            continue
+        if is_match_result(text):
+            print(f"SKIP_MATCH {title}")
             continue
         if any(term in text.lower() for term in EXCLUDE_TERMS):
             print(f"SKIP_IRRELEVANT {title}")
