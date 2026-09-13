@@ -39,6 +39,7 @@ CHUNK_SLEEP_SECONDS = 1.2
 SENT_ITEMS_MAX_AGE_DAYS = 10
 MIN_AGE_HOURS = -1
 MAX_AGE_HOURS = 12
+MAX_AGE_HOURS_AR = 6
 FOOTER_TEXT = "GG Esports Watch"
 
 COMPETITIVE_TERMS = [
@@ -78,6 +79,26 @@ def is_relevant(text):
     if any(term in t for term in EXCLUDE_TERMS):
         return False
     return any(term in t for term in COMPETITIVE_TERMS)
+
+
+SOURCE_BLOCKLIST = [
+    "الشرق الأوسط", "aawsat", "asharq",
+    "بالبلدي", "صدى البلد", "sadaelbalad", "el balad", "elbalad",
+    "اليوم السابع", "youm7",
+    "المصري اليوم", "almasry",
+    "الأهرام", "ahram",
+    "سبوتنيك", "sputnik",
+    "روسيا اليوم", "rt arabic",
+    "اندبندنت", "independent arabia",
+    "العين الإخبارية",
+    "المصدر",
+    "مصراوي", "masrawy",
+]
+
+
+def is_blocked_source(source_name, title, summary):
+    text = f"{source_name or ''} {title or ''} {summary or ''}".lower()
+    return any(term in text for term in SOURCE_BLOCKLIST)
 
 
 REGION_TERMS_EN = [
@@ -300,6 +321,8 @@ def collect_candidates(url, now_utc):
     except Exception:  # noqa: BLE001
         feed_title = None
 
+    max_age_hours = MAX_AGE_HOURS_AR if "hl=ar" in url else MAX_AGE_HOURS
+
     kept = []
     for entry in parsed.entries:
         title = getattr(entry, "title", None)
@@ -310,18 +333,22 @@ def collect_candidates(url, now_utc):
         if published_dt is None:
             continue
         age_hours = (now_utc - published_dt).total_seconds() / 3600.0
-        if not (MIN_AGE_HOURS <= age_hours <= MAX_AGE_HOURS):
+        if not (MIN_AGE_HOURS <= age_hours <= max_age_hours):
             continue
 
         title = title.strip()
         summary_raw = getattr(entry, "summary", None) or getattr(entry, "description", None)
         summary_text = strip_html(summary_raw)
+        source = entry_source(entry, feed_title)
         text = f"{title} {summary_text}"
         if is_live_or_recap(text):
             print(f"SKIP_LIVE_RECAP {title}")
             continue
         if is_match_result(text):
             print(f"SKIP_MATCH {title}")
+            continue
+        if is_blocked_source(source, title, summary_text):
+            print(f"SKIP_SOURCE {title}")
             continue
         if any(term in text.lower() for term in EXCLUDE_TERMS):
             print(f"SKIP_IRRELEVANT {title}")
@@ -337,7 +364,7 @@ def collect_candidates(url, now_utc):
                 "link": link.strip(),
                 "canonical_url": canonical_url(link.strip()),
                 "published_dt": published_dt,
-                "source": entry_source(entry, feed_title),
+                "source": source,
                 "summary_raw": summary_raw,
                 "is_regional": regional,
             }
