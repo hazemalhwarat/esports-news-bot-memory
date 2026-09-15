@@ -440,6 +440,11 @@ _META_REFRESH_PATTERN = re.compile(
 _ANCHOR_HREF_PATTERN = re.compile(r"""<a\b[^>]*?\bhref\s*=\s*["'](https?://[^"']+)["']""", re.IGNORECASE)
 _SKIP_REDIRECT_DOMAINS = ("google.com", "news.google.com", "gstatic.com")
 
+# Google's own News-app placeholder image: news.google.com redirect/interstitial
+# pages serve this as their og:image regardless of the underlying article, so it
+# must never be mistaken for the article's real photo.
+_GENERIC_PLACEHOLDER_HOSTS = ("googleusercontent.com", "gstatic.com", "ggpht.com")
+
 
 def _valid_image_url(url):
     if not url:
@@ -461,6 +466,14 @@ def _is_tracking_pixel(url):
     return False
 
 
+def _is_generic_placeholder(url):
+    try:
+        host = urllib.parse.urlsplit(url).netloc.lower()
+    except Exception:  # noqa: BLE001
+        return False
+    return any(host == h or host.endswith("." + h) for h in _GENERIC_PLACEHOLDER_HOSTS)
+
+
 def _og_image_from_html(html_text):
     if not html_text:
         return None
@@ -473,7 +486,7 @@ def _og_image_from_html(html_text):
             if not content_match:
                 continue
             url = _valid_image_url(html.unescape(content_match.group(1)))
-            if url:
+            if url and not _is_generic_placeholder(url):
                 return url
     return None
 
@@ -484,7 +497,7 @@ def _first_dict_url(items):
     for item in items:
         if isinstance(item, dict) and item.get("url"):
             url = _valid_image_url(item["url"])
-            if url and not _is_tracking_pixel(url):
+            if url and not _is_tracking_pixel(url) and not _is_generic_placeholder(url):
                 return url
     return None
 
@@ -500,7 +513,7 @@ def _first_image_link(items):
             continue
         url = item.get("href") or item.get("url")
         url = _valid_image_url(url)
-        if url and not _is_tracking_pixel(url):
+        if url and not _is_tracking_pixel(url) and not _is_generic_placeholder(url):
             return url
     return None
 
@@ -510,7 +523,7 @@ def _first_img_in_html(html_text):
         return None
     for match in _IMG_SRC_PATTERN.findall(html_text):
         url = _valid_image_url(html.unescape(match))
-        if url and not _is_tracking_pixel(url):
+        if url and not _is_tracking_pixel(url) and not _is_generic_placeholder(url):
             return url
     return None
 
