@@ -41,6 +41,8 @@ MIN_AGE_HOURS = -1
 MAX_AGE_HOURS = 12
 MAX_AGE_HOURS_AR = 6
 FOOTER_TEXT = "GG Esports Watch"
+IMAGE_FETCH_TIMEOUT = 6
+IMAGE_FETCH_MAX_PER_RUN = 60
 
 COMPETITIVE_TERMS = [
     "esports", "valorant", "vct", "vcl", "counter-strike", "counter strike", "cs2", "csgo", "cs:go",
@@ -367,6 +369,7 @@ def collect_candidates(url, now_utc):
                 "source": source,
                 "summary_raw": summary_raw,
                 "is_regional": regional,
+                "entry": entry,
             }
         )
 
@@ -411,6 +414,195 @@ def prune_sent_items(sent_items, now_utc):
         if dt >= cutoff:
             pruned.append(item)
     return pruned
+
+
+# ---------------------------------------------------------------------------
+# Image extraction
+# ---------------------------------------------------------------------------
+
+_META_TAG_PATTERN = re.compile(r"<meta\b[^>]*>", re.IGNORECASE)
+_META_PROP_PATTERN = re.compile(
+    r"""(?:property|name)\s*=\s*["']([^"']+)["']""", re.IGNORECASE
+)
+_META_CONTENT_PATTERN = re.compile(
+    r"""content\s*=\s*["']([^"']*)["']""", re.IGNORECASE
+)
+_OG_IMAGE_PROPS = ("og:image", "og:image:url", "twitter:image")
+
+_TRACKING_PIXEL_MARKERS = ("1x1", "pixel", "doubleclick", "googlesyndication")
+
+_IMG_SRC_PATTERN = re.compile(r"""<img\b[^>]*?\bsrc\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
+
+_META_REFRESH_PATTERN = re.compile(
+    r"""<meta\b[^>]*http-equiv\s*=\s*["']refresh["'][^>]*content\s*=\s*["'][^"']*url\s*=\s*([^"'>]+)["']""",
+    re.IGNORECASE,
+)
+_ANCHOR_HREF_PATTERN = re.compile(r"""<a\b[^>]*?\bhref\s*=\s*["'](https?://[^"']+)["']""", re.IGNORECASE)
+_SKIP_REDIRECT_DOMAINS = ("google.com", "news.google.com", "gstatic.com")
+
+
+def _valid_image_url(url):
+    if not url:
+        return None
+    url = url.strip()
+    if not (url.startswith("http://") or url.startswith("https://")):
+        return None
+    if len(url) >= 2000:
+        return None
+    return url
+
+
+def _is_tracking_pixel(url):
+    u = url.lower()
+    if any(marker in u for marker in _TRACKING_PIXEL_MARKERS):
+        return True
+    if u.endswith("spacer.gif"):
+        return True
+    return False
+
+
+def _og_image_from_html(html_text):
+    if not html_text:
+        return None
+    for target_prop in _OG_IMAGE_PROPS:
+        for tag in _META_TAG_PATTERN.findall(html_text):
+            prop_match = _META_PROP_PATTERN.search(tag)
+            if not prop_match or prop_match.group(1).strip().lower() != target_prop:
+                continue
+            content_match = _META_CONTENT_PATTERN.search(tag)
+            if not content_match:
+                continue
+            url = _valid_image_url(html.unescape(content_match.group(1)))
+            if url:
+                return url
+    return None
+
+
+def _first_dict_url(items):
+    if not isinstance(items, list):
+        return None
+    for item in items:
+        if isinstance(item, dict) and item.get("url"):
+            url = _valid_image_url(item["url"])
+            if url and not _is_tracking_pixel(url):
+                return url
+    return None
+
+
+def _first_image_link(items):
+    if not isinstance(items, list):
+        return None
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        item_type = item.get("type") or ""
+        if not item_type.startswith("image/"):
+            continue
+        url = item.get("href") or item.get("url")
+        url = _valid_image_url(url)
+        if url and not _is_tracking_pixel(url):
+            return url
+    return None
+
+
+def _first_img_in_html(html_text):
+    if not html_text:
+        return None
+    for match in _IMG_SRC_PATTERN.findall(html_text):
+        url = _valid_image_url(html.unescape(match))
+        if url and not _is_tracking_pixel(url):
+            return url
+    return None
+
+
+def _entry_content_html(entry):
+    content = entry.get("content") if hasattr(entry, "get") else None
+    if isinstance(content, list):
+        for item in content:
+            if isinstance(item, dict) and item.get("value"):
+                return item["value"]
+    return None
+
+
+def _image_from_entry(entry):
+    if entry is None:
+        return None
+    url = _first_dict_url(entry.get("media_content"))
+    if url:
+        return url
+    url = _first_dict_url(entry.get("media_thumbnail"))
+    if url:
+        return url
+    url = _first_image_link(entry.get("links"))
+    if url:
+        return url
+    url = _first_image_link(entry.get("enclosures"))
+    if url:
+        return url
+    url = _first_img_in_html(entry.get("summary", ""))
+    if url:
+        return url
+    url = _first_img_in_html(_entry_content_html(entry))
+    if url:
+        return url
+    return None
+
+
+_image_fetch_count = 0
+
+
+def _fetch_html_for_image(url):
+    global _image_fetch_count
+    if _image_fetch_count >= IMAGE_FETCH_MAX_PER_RUN:
+        return None
+    _image_fetch_count += 1
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=IMAGE_FETCH_TIMEOUT) as resp:
+        raw = resp.read()
+    try:
+        return raw.decode("utf-8", errors="replace")
+    except Exception:  # noqa: BLE001
+        return raw.decode("latin-1", errors="replace")
+
+
+def _find_redirect_target(html_text, base_url):
+    match = _META_REFRESH_PATTERN.search(html_text)
+    if match:
+        target = _valid_image_url(html.unescape(match.group(1).strip().strip("'\"")))
+        if target:
+            return target
+    for href in _ANCHOR_HREF_PATTERN.findall(html_text):
+        try:
+            domain = urllib.parse.urlsplit(href).netloc.lower()
+        except Exception:  # noqa: BLE001
+            continue
+        if any(skip in domain for skip in _SKIP_REDIRECT_DOMAINS):
+            continue
+        return href
+    return None
+
+
+def extract_image(entry, link):
+    img = _image_from_entry(entry)
+    if img:
+        return img
+    try:
+        html_text = _fetch_html_for_image(link)
+        if not html_text:
+            return None
+        img = _og_image_from_html(html_text)
+        if img:
+            return img
+        target = _find_redirect_target(html_text, link)
+        if target:
+            html_text2 = _fetch_html_for_image(target)
+            if html_text2:
+                img = _og_image_from_html(html_text2)
+                if img:
+                    return img
+    except Exception:  # noqa: BLE001
+        return None
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -542,7 +734,16 @@ def main():
         if stop_posting:
             break
         chunk = new_items[i : i + CHUNK_SIZE]
-        embeds = [build_embed(c) for c in chunk]
+        embeds = []
+        for c in chunk:
+            embed = build_embed(c)
+            img = extract_image(c.get("entry"), c["link"])
+            if img:
+                embed["image"] = {"url": img}
+                print(f"IMG_FOUND {c['title']} -> {img}")
+            else:
+                print(f"IMG_NONE {c['title']}")
+            embeds.append(embed)
         ok = post_chunk(webhook, embeds)
         if ok:
             posted_items.extend(chunk)
