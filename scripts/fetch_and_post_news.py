@@ -672,7 +672,6 @@ _GOOGLE_REDIRECT_SKIP_HOSTS = (
 # Google/ad-tech infrastructure embedded in the interstitial page's markup
 # (tracking pixels, script tags, etc.), never the real publisher article.
 _GOOGLE_INFRA_SUBSTRINGS = ("google", "gstatic", "doubleclick", "ggpht", "gvt1", "gvt2", "gvt3")
-_HTTPS_URL_PATTERN = re.compile(r"""https://[^\s"'<>\\]+""")
 _TITLE_TAG_PATTERN = re.compile(r"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 _TITLE_SUFFIX_PATTERN = re.compile(r"\s+[-|]\s+([^-|]{1,40})$")
 
@@ -684,63 +683,32 @@ def _host_matches(host, candidates):
     return any(s in host for s in _GOOGLE_INFRA_SUBSTRINGS)
 
 
-def _pick_external_url(html_text):
-    """Scan raw HTML for the first https URL that looks like the real article."""
-    if not html_text:
-        return None
-    text = html_text.replace("\\/", "/")
-    for match in _HTTPS_URL_PATTERN.finditer(text):
-        url = match.group(0).rstrip(").,;\"'")
-        try:
-            split = urllib.parse.urlsplit(url)
-        except Exception:  # noqa: BLE001
-            continue
-        if not split.netloc or _host_matches(split.netloc, _GOOGLE_REDIRECT_SKIP_HOSTS):
-            continue
-        if len(split.path) <= 1:
-            continue
-        return url
+def decode_google_news_url(link):
+    """Derive the real publisher URL from a Google News link, or None.
+
+    Placeholder until the real decoder (token-based, no page scraping) lands.
+    """
     return None
 
 
 def resolve_article_url(link):
-    """Follow a Google News redirect link to the real publisher URL, if any."""
+    """Return the real publisher URL for `link`, or None if it can't be found.
+
+    Google News links are decoded from their own encoded token via
+    decode_google_news_url() -- never by scraping the interstitial page's
+    rendered HTML, since that page is a client-rendered app whose DOM is
+    full of framework/infra links (e.g. angular.dev), not the article.
+    """
     try:
         split = urllib.parse.urlsplit(link)
-        if not _host_matches(split.netloc, _GOOGLE_NEWS_ARTICLE_HOSTS):
-            return link
-        if "/articles/" not in split.path:
-            return link
-        if not _reserve_network_fetch():
-            return None
-        req = urllib.request.Request(link, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(req, timeout=IMAGE_FETCH_TIMEOUT) as resp:
-            final_url = resp.geturl()
-            raw = resp.read()
-
-        final_host = urllib.parse.urlsplit(final_url).netloc.lower()
-        if final_host and not _host_matches(final_host, _GOOGLE_REDIRECT_SKIP_HOSTS):
-            return final_url
-
-        try:
-            html_text = raw.decode("utf-8", errors="replace")
-        except Exception:  # noqa: BLE001
-            html_text = raw.decode("latin-1", errors="replace")
-
-        picked = _pick_external_url(html_text)
-        if picked:
-            return picked
-
-        refresh_match = _META_REFRESH_PATTERN.search(html_text)
-        if refresh_match:
-            target = _valid_image_url(html.unescape(refresh_match.group(1).strip().strip("'\"")))
-            if target:
-                target_host = urllib.parse.urlsplit(target).netloc.lower()
-                if target_host and not _host_matches(target_host, _GOOGLE_REDIRECT_SKIP_HOSTS):
-                    return target
-        return None
     except Exception:  # noqa: BLE001
         return None
+    if _host_matches(split.netloc, _GOOGLE_NEWS_ARTICLE_HOSTS):
+        try:
+            return decode_google_news_url(link)
+        except Exception:  # noqa: BLE001
+            return None
+    return link
 
 
 def _first_meta_content(html_text, prop_names):
@@ -830,6 +798,13 @@ def _entry_get(entry, key):
 def enrich_item(entry, link):
     """Resolve the real publisher URL and pull a real image + headline + summary.
 
+    Headline always falls back to the cleaned RSS title, never to a fetched
+    <title> from an unresolved page. og:title/og:description/og:image are
+    only used when they came from a properly resolved real publisher URL
+    (a decoded Google News link, or an already-direct feed link) -- if a
+    Google News item can't be decoded, it posts with a clean title, no
+    image, and only a summary the feed itself actually provided.
+
     At most 2 network GETs (resolve_article_url + fetch_article_meta), and only
     ever called for items that already passed dedup and are about to be posted.
     """
@@ -840,41 +815,45 @@ def enrich_item(entry, link):
     if feed_image and _is_generic_placeholder(feed_image):
         feed_image = None
 
+    entry_title = _entry_get(entry, "title")
+    cleaned_title = strip_title_suffix(entry_title) if entry_title else entry_title
+
+    summary_raw = _entry_get(entry, "summary") or _entry_get(entry, "description")
+    feed_summary = strip_html(summary_raw) if summary_raw else ""
+    feed_summary = feed_summary if len(feed_summary) > 60 else ""
+
     try:
         resolved = resolve_article_url(link)
     except Exception:  # noqa: BLE001
         resolved = None
 
-    meta = {}
-    if resolved:
-        try:
-            meta = fetch_article_meta(resolved) or {}
-        except Exception:  # noqa: BLE001
-            meta = {}
+    if not resolved:
+        # Google News item we could not resolve to a real publisher URL:
+        # never guess -- clean title, no image, only a substantive feed summary.
+        return {
+            "image": None,
+            "headline": cleaned_title,
+            "summary": _truncate_at_word(feed_summary, 300) if feed_summary else "",
+            "source_url": link,
+        }
+
+    try:
+        meta = fetch_article_meta(resolved) or {}
+    except Exception:  # noqa: BLE001
+        meta = {}
 
     image = feed_image or meta.get("image")
     if image and _is_generic_placeholder(image):
         image = None
 
-    meta_title = meta.get("title")
-    if meta_title:
-        headline = meta_title
-    else:
-        entry_title = _entry_get(entry, "title")
-        headline = strip_title_suffix(entry_title) if entry_title else None
-
-    summary_raw = _entry_get(entry, "summary") or _entry_get(entry, "description")
-    feed_summary = strip_html(summary_raw) if summary_raw else ""
-    if feed_summary and len(feed_summary) > 60:
-        summary = _truncate_at_word(feed_summary, 300)
-    else:
-        summary = meta.get("description") or ""
+    headline = meta.get("title") or cleaned_title
+    summary = _truncate_at_word(feed_summary, 300) if feed_summary else (meta.get("description") or "")
 
     return {
         "image": image,
         "headline": headline,
         "summary": summary,
-        "source_url": resolved or link,
+        "source_url": resolved,
     }
 
 
