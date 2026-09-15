@@ -654,7 +654,24 @@ _GOOGLE_REDIRECT_SKIP_HOSTS = (
     "policies.google.com",
     "support.google.com",
     "youtube.com",
+    "googleapis.com",
+    "googletagmanager.com",
+    "googlesyndication.com",
+    "googleadservices.com",
+    "google-analytics.com",
+    "doubleclick.net",
+    "gvt1.com",
+    "gvt2.com",
+    "gvt3.com",
+    "ytimg.com",
+    "ggpht.com",
+    "schema.org",
+    "w3.org",
 )
+# Belt-and-braces: any host that merely *contains* one of these substrings is
+# Google/ad-tech infrastructure embedded in the interstitial page's markup
+# (tracking pixels, script tags, etc.), never the real publisher article.
+_GOOGLE_INFRA_SUBSTRINGS = ("google", "gstatic", "doubleclick", "ggpht", "gvt1", "gvt2", "gvt3")
 _HTTPS_URL_PATTERN = re.compile(r"""https://[^\s"'<>\\]+""")
 _TITLE_TAG_PATTERN = re.compile(r"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 _TITLE_SUFFIX_PATTERN = re.compile(r"\s+[-|]\s+([^-|]{1,40})$")
@@ -662,7 +679,9 @@ _TITLE_SUFFIX_PATTERN = re.compile(r"\s+[-|]\s+([^-|]{1,40})$")
 
 def _host_matches(host, candidates):
     host = (host or "").lower()
-    return any(host == h or host.endswith("." + h) for h in candidates)
+    if any(host == h or host.endswith("." + h) for h in candidates):
+        return True
+    return any(s in host for s in _GOOGLE_INFRA_SUBSTRINGS)
 
 
 def _pick_external_url(html_text):
