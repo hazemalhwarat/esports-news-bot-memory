@@ -42,7 +42,7 @@ MAX_AGE_HOURS = 12
 MAX_AGE_HOURS_AR = 6
 FOOTER_TEXT = "GG Esports Watch"
 IMAGE_FETCH_TIMEOUT = 6
-IMAGE_FETCH_MAX_PER_RUN = 60
+NETWORK_FETCH_MAX_PER_RUN = 50
 
 COMPETITIVE_TERMS = [
     "esports", "valorant", "vct", "vcl", "counter-strike", "counter strike", "cs2", "csgo", "cs:go",
@@ -308,6 +308,15 @@ def canonical_url(url):
     return f"{parts.netloc}{path}".lower()
 
 
+def _url_domain(url):
+    if not url:
+        return None
+    try:
+        return urllib.parse.urlsplit(url).netloc.lower() or None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def collect_candidates(url, now_utc):
     """Fetch one feed, return list of candidate dicts. Logs FEED OK/FAIL."""
     try:
@@ -561,14 +570,21 @@ def _image_from_entry(entry):
     return None
 
 
-_image_fetch_count = 0
+_network_fetch_count = 0
+
+
+def _reserve_network_fetch():
+    """Gate every outbound article/redirect fetch behind one shared per-run cap."""
+    global _network_fetch_count
+    if _network_fetch_count >= NETWORK_FETCH_MAX_PER_RUN:
+        return False
+    _network_fetch_count += 1
+    return True
 
 
 def _fetch_html_for_image(url):
-    global _image_fetch_count
-    if _image_fetch_count >= IMAGE_FETCH_MAX_PER_RUN:
+    if not _reserve_network_fetch():
         return None
-    _image_fetch_count += 1
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=IMAGE_FETCH_TIMEOUT) as resp:
         raw = resp.read()
@@ -619,6 +635,231 @@ def extract_image(entry, link):
 
 
 # ---------------------------------------------------------------------------
+# Real publisher URL resolution + article summary/title extraction
+#
+# Most items come from Google News RSS search feeds. Their <link> is an
+# encoded news.google.com redirect (not the publisher), their <description>
+# is just the title (no summary), and the interstitial page's og:image is a
+# fixed Google placeholder. To get a real image AND a real summary we must
+# resolve the real publisher URL, then fetch that page once.
+# ---------------------------------------------------------------------------
+
+_GOOGLE_NEWS_ARTICLE_HOSTS = ("google.com", "news.google.com")
+_GOOGLE_REDIRECT_SKIP_HOSTS = (
+    "google.com",
+    "news.google.com",
+    "gstatic.com",
+    "googleusercontent.com",
+    "accounts.google.com",
+    "policies.google.com",
+    "support.google.com",
+    "youtube.com",
+)
+_HTTPS_URL_PATTERN = re.compile(r"""https://[^\s"'<>\\]+""")
+_TITLE_TAG_PATTERN = re.compile(r"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
+_TITLE_SUFFIX_PATTERN = re.compile(r"\s+[-|]\s+([^-|]{1,40})$")
+
+
+def _host_matches(host, candidates):
+    host = (host or "").lower()
+    return any(host == h or host.endswith("." + h) for h in candidates)
+
+
+def _pick_external_url(html_text):
+    """Scan raw HTML for the first https URL that looks like the real article."""
+    if not html_text:
+        return None
+    text = html_text.replace("\\/", "/")
+    for match in _HTTPS_URL_PATTERN.finditer(text):
+        url = match.group(0).rstrip(").,;\"'")
+        try:
+            split = urllib.parse.urlsplit(url)
+        except Exception:  # noqa: BLE001
+            continue
+        if not split.netloc or _host_matches(split.netloc, _GOOGLE_REDIRECT_SKIP_HOSTS):
+            continue
+        if len(split.path) <= 1:
+            continue
+        return url
+    return None
+
+
+def resolve_article_url(link):
+    """Follow a Google News redirect link to the real publisher URL, if any."""
+    try:
+        split = urllib.parse.urlsplit(link)
+        if not _host_matches(split.netloc, _GOOGLE_NEWS_ARTICLE_HOSTS):
+            return link
+        if "/articles/" not in split.path:
+            return link
+        if not _reserve_network_fetch():
+            return None
+        req = urllib.request.Request(link, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=IMAGE_FETCH_TIMEOUT) as resp:
+            final_url = resp.geturl()
+            raw = resp.read()
+
+        final_host = urllib.parse.urlsplit(final_url).netloc.lower()
+        if final_host and not _host_matches(final_host, _GOOGLE_REDIRECT_SKIP_HOSTS):
+            return final_url
+
+        try:
+            html_text = raw.decode("utf-8", errors="replace")
+        except Exception:  # noqa: BLE001
+            html_text = raw.decode("latin-1", errors="replace")
+
+        picked = _pick_external_url(html_text)
+        if picked:
+            return picked
+
+        refresh_match = _META_REFRESH_PATTERN.search(html_text)
+        if refresh_match:
+            target = _valid_image_url(html.unescape(refresh_match.group(1).strip().strip("'\"")))
+            if target:
+                target_host = urllib.parse.urlsplit(target).netloc.lower()
+                if target_host and not _host_matches(target_host, _GOOGLE_REDIRECT_SKIP_HOSTS):
+                    return target
+        return None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _first_meta_content(html_text, prop_names):
+    """First non-empty content= value for any of prop_names, checked in priority order."""
+    if not html_text:
+        return None
+    tags = _META_TAG_PATTERN.findall(html_text)
+    for target_prop in prop_names:
+        for tag in tags:
+            prop_match = _META_PROP_PATTERN.search(tag)
+            if not prop_match or prop_match.group(1).strip().lower() != target_prop.lower():
+                continue
+            content_match = _META_CONTENT_PATTERN.search(tag)
+            if not content_match:
+                continue
+            content = html.unescape(content_match.group(1)).strip()
+            if content:
+                return content
+    return None
+
+
+def _title_tag_from_html(html_text):
+    if not html_text:
+        return None
+    match = _TITLE_TAG_PATTERN.search(html_text)
+    if not match:
+        return None
+    return html.unescape(match.group(1)).strip()
+
+
+def strip_title_suffix(title):
+    """Strip a trailing ' - Source' or ' | Source' suffix from a feed title."""
+    if not title:
+        return title
+    stripped = _TITLE_SUFFIX_PATTERN.sub("", title).strip()
+    return stripped if stripped else title
+
+
+def _truncate_at_word(text, limit):
+    if not text or len(text) <= limit:
+        return text
+    truncated = text[:limit]
+    last_space = truncated.rfind(" ")
+    if last_space > 0:
+        truncated = truncated[:last_space]
+    return truncated.rstrip()
+
+
+def fetch_article_meta(url):
+    """Fetch a publisher page once and pull og:image/og:title/og:description."""
+    try:
+        if not _reserve_network_fetch():
+            return {}
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=IMAGE_FETCH_TIMEOUT) as resp:
+            raw = resp.read()
+        try:
+            html_text = raw.decode("utf-8", errors="replace")
+        except Exception:  # noqa: BLE001
+            html_text = raw.decode("latin-1", errors="replace")
+
+        image = _og_image_from_html(html_text)
+
+        title = _first_meta_content(html_text, ["og:title"]) or _title_tag_from_html(html_text)
+        title = strip_html(title) if title else None
+
+        description = _first_meta_content(
+            html_text, ["og:description", "twitter:description", "description"]
+        )
+        description = strip_html(description) if description else None
+        if description:
+            description = _truncate_at_word(description, 300)
+
+        return {"image": image, "title": title, "description": description}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _entry_get(entry, key):
+    if entry is None:
+        return None
+    if hasattr(entry, "get"):
+        return entry.get(key)
+    return getattr(entry, key, None)
+
+
+def enrich_item(entry, link):
+    """Resolve the real publisher URL and pull a real image + headline + summary.
+
+    At most 2 network GETs (resolve_article_url + fetch_article_meta), and only
+    ever called for items that already passed dedup and are about to be posted.
+    """
+    try:
+        feed_image = _image_from_entry(entry)
+    except Exception:  # noqa: BLE001
+        feed_image = None
+    if feed_image and _is_generic_placeholder(feed_image):
+        feed_image = None
+
+    try:
+        resolved = resolve_article_url(link)
+    except Exception:  # noqa: BLE001
+        resolved = None
+
+    meta = {}
+    if resolved:
+        try:
+            meta = fetch_article_meta(resolved) or {}
+        except Exception:  # noqa: BLE001
+            meta = {}
+
+    image = feed_image or meta.get("image")
+    if image and _is_generic_placeholder(image):
+        image = None
+
+    meta_title = meta.get("title")
+    if meta_title:
+        headline = meta_title
+    else:
+        entry_title = _entry_get(entry, "title")
+        headline = strip_title_suffix(entry_title) if entry_title else None
+
+    summary_raw = _entry_get(entry, "summary") or _entry_get(entry, "description")
+    feed_summary = strip_html(summary_raw) if summary_raw else ""
+    if feed_summary and len(feed_summary) > 60:
+        summary = _truncate_at_word(feed_summary, 300)
+    else:
+        summary = meta.get("description") or ""
+
+    return {
+        "image": image,
+        "headline": headline,
+        "summary": summary,
+        "source_url": resolved or link,
+    }
+
+
+# ---------------------------------------------------------------------------
 # Embed building
 # ---------------------------------------------------------------------------
 
@@ -657,15 +898,16 @@ def build_description(candidate):
     return description[:600]
 
 
-def build_embed(candidate):
+def build_embed(candidate, headline=None, summary=None):
     emoji, color = classify_title(candidate["title"])
-    title_text = f"{emoji} {candidate['title']}"
+    title_text = f"{emoji} {headline or candidate['title']}"
     if candidate.get("is_regional"):
         title_text = f"\U0001F30D {title_text}"
     title_text = title_text[:250]
+    description = summary if summary else build_description(candidate)
     embed = {
         "title": title_text,
-        "description": build_description(candidate),
+        "description": description[:600],
         "url": candidate["link"],
         "color": color,
         "footer": {"text": FOOTER_TEXT},
@@ -749,13 +991,15 @@ def main():
         chunk = new_items[i : i + CHUNK_SIZE]
         embeds = []
         for c in chunk:
-            embed = build_embed(c)
-            img = extract_image(c.get("entry"), c["link"])
-            if img:
-                embed["image"] = {"url": img}
-                print(f"IMG_FOUND {c['title']} -> {img}")
-            else:
-                print(f"IMG_NONE {c['title']}")
+            enriched = enrich_item(c.get("entry"), c["link"])
+            embed = build_embed(c, headline=enriched.get("headline"), summary=enriched.get("summary"))
+            image = enriched.get("image")
+            if image:
+                embed["image"] = {"url": image}
+            img_domain = _url_domain(image) or "none"
+            src_domain = _url_domain(enriched.get("source_url")) or _url_domain(c["link"]) or "unknown"
+            sum_len = len(enriched.get("summary") or "")
+            print(f"ITEM img={img_domain} sum={sum_len} src={src_domain} :: {c['title']}")
             embeds.append(embed)
         ok = post_chunk(webhook, embeds)
         if ok:

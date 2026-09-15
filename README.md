@@ -10,3 +10,7 @@ See `OUTBOX.md` for how the outbox delivery pipeline works.
 - 2026-09-15: Discord embeds now include the article's image when one can be
   found (og:image / twitter:image on the article page, or feed media), with
   a graceful no-image fallback when none is available.
+- 2026-09-15: Embeds now show a real headline and a short summary (resolved
+  from the actual publisher page behind Google News redirect links) so the
+  news can be understood without opening the link, and the article's real
+  photo is attached instead of Google's generic News placeholder.
