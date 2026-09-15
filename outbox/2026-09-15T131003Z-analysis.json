@@ -1,0 +1,40 @@
+{
+  "embeds": [
+    {
+      "title": "🧠 Esports Briefing",
+      "color": 5793266,
+      "description": "Deep-dive analyst briefing — sponsorships, investments, and org/league business moves from the last ~8 hours, beyond the routine news sweep.",
+      "fields": [
+        {
+          "name": "Kakao Games takes control of ME2ON in ~$70M deal",
+          "value": "Kakao Games' board approved buying a 39.56% stake (98B won, ~$72M) in ME2ON, making it the largest shareholder — its first acquisition since a March management reorg, aimed at social casino/casual and mind-sports pipelines outside Korea.\n[Dot Esports](https://dotesports.com/general/news/kakao-games-me2on-acquisition)",
+          "inline": false
+        },
+        {
+          "name": "Valve/Perfect World confirm Shanghai for 2nd CS2 Major of 2027; no EU Major until 2028",
+          "value": "Locks in Asia as CS2's Major-hosting center of gravity for another cycle and shuts European organizers out of Major hosting duties through at least 2028 — a real signal on where Valve sees its biggest commercial upside for Counter-Strike.\n[Insider Gaming](https://insider-gaming.com/perfect-world-confirm-second-cs-major-2027-china/)",
+          "inline": false
+        },
+        {
+          "name": "Dignitas extends toplaner Denathor through 2028",
+          "value": "A multi-year deal for a player who only debuted in LCS this past summer is a bet on long-term stability over short-term flipping — notable against a roster-churn backdrop elsewhere this window (BetBoom's Dota 2 overhaul, GAM Esports cutting its jungler).\n[Sheep Esports](https://www.sheepesports.com/en/articles/dig-denathor-on-becoming-one-of-the-best-na-players-it-ll-happen/en)",
+          "inline": false
+        },
+        {
+          "name": "FIA MENA Esports Championship: Regional Qualifiers land Sept 18",
+          "value": "National qualifiers across MENA countries wrap this week, sending the top 24 Gran Turismo 7 drivers to the Regional Qualifiers ahead of a Nov 24 final — part of a fully FIA-sanctioned program running through 2027, another sign Gulf federations are building year-round competitive infrastructure rather than one-off spectacle events.\n[FIA](https://api.fia.com/news/fia-mena-esports-championship-returns-2026-and-2027-editions)",
+          "inline": false
+        },
+        {
+          "name": "📈 Trend note",
+          "value": "Korean industry is consolidating from two directions at once: Kakao Games buying equity stakes while Samsung and LG both push OLED gaming-monitor sponsorships deeper into the domestic pro scene (hardware/peripherals is already esports' single largest global sponsorship category). Counter-Strike's Major hosting keeps drifting toward Asia at Europe's expense. And on rosters, some orgs are trading rebuild-and-flip for multi-year lock-ins (Dignitas/Denathor) even as others (BetBoom, GAM Esports) keep churning ahead of year-end events. In MENA specifically, the story this window is federation-building — FIA's MENA program advancing toward its Regional Qualifiers — rather than a single big-ticket deal.",
+          "inline": false
+        }
+      ],
+      "footer": {
+        "text": "GG Esports Briefing · 2026-09-15 · 13:10 UTC"
+      },
+      "timestamp": "2026-09-15T13:10:03.525315+00:00"
+    }
+  ]
+}
