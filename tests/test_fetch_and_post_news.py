@@ -5,7 +5,9 @@ No network access. Anything that would normally hit the network is
 monkeypatched with a fixture.
 """
 
+import base64
 import importlib.util
+import json
 import os
 import sys
 import unittest
@@ -139,6 +141,83 @@ class EnrichItemTest(unittest.TestCase):
         self.assertEqual(enriched["image"], "https://dotesports.com/photo.jpg")
         self.assertEqual(enriched["headline"], "Direct Title")
         self.assertEqual(enriched["source_url"], direct_link)
+
+
+class DecodeGoogleNewsUrlTest(unittest.TestCase):
+    def test_batchexecute_response_parser_returns_embedded_url(self):
+        real_url = "https://example-publisher.com/real/article"
+        inner_json = json.dumps(["garturlres", real_url, 1])
+        wrb_entry = ["wrb.fr", "Fbv4je", inner_json, None, None, None, "generic"]
+        line = json.dumps([wrb_entry])
+        raw_response = ")]}'\n\n238\n" + line + "\n26\n" + json.dumps([["di", 1]])
+
+        parsed = news._parse_batchexecute_response(raw_response)
+        self.assertEqual(parsed, real_url)
+
+    def test_batchexecute_response_parser_returns_none_on_garbage(self):
+        self.assertIsNone(news._parse_batchexecute_response(")]}'\nnot json at all"))
+        self.assertIsNone(news._parse_batchexecute_response(""))
+
+    def test_base64_token_decode_returns_embedded_url(self):
+        real_url = "https://example-publisher.com/real/article"
+        token_bytes = f'\x08\x13"{real_url}\x00trailer'.encode("utf-8", errors="ignore")
+        token = base64.urlsafe_b64encode(token_bytes).decode("ascii").rstrip("=")
+
+        decoded = news._decode_token_base64(token)
+        self.assertEqual(decoded, real_url)
+
+    def test_base64_token_decode_returns_none_for_non_url_payload(self):
+        token = base64.urlsafe_b64encode(b"no url in here").decode("ascii").rstrip("=")
+        self.assertIsNone(news._decode_token_base64(token))
+
+    def test_validation_rejects_angular_dev(self):
+        self.assertFalse(news._is_valid_publisher_url("https://angular.dev/license"))
+
+    def test_validation_rejects_google_hosts(self):
+        self.assertFalse(news._is_valid_publisher_url("https://news.google.com/articles/xyz"))
+        self.assertFalse(news._is_valid_publisher_url("https://www.google.com/something"))
+        self.assertFalse(news._is_valid_publisher_url("https://lh3.googleusercontent.com/abc"))
+        self.assertFalse(news._is_valid_publisher_url("https://fonts.gstatic.com/font.woff"))
+
+    def test_validation_accepts_real_publisher_url(self):
+        self.assertTrue(news._is_valid_publisher_url("https://dotesports.com/valorant/news/some-article"))
+
+    def test_validation_rejects_bare_domain_with_no_path(self):
+        self.assertFalse(news._is_valid_publisher_url("https://example.com"))
+        self.assertFalse(news._is_valid_publisher_url("https://example.com/"))
+
+    def test_extract_token_handles_all_three_markers(self):
+        self.assertEqual(
+            news._extract_google_news_token("https://news.google.com/articles/CBMitest?oc=5"),
+            "CBMitest",
+        )
+        self.assertEqual(
+            news._extract_google_news_token("https://news.google.com/rss/articles/CBMitest2?oc=5"),
+            "CBMitest2",
+        )
+        self.assertEqual(
+            news._extract_google_news_token("https://news.google.com/read/CBMitest3"),
+            "CBMitest3",
+        )
+
+    def test_decode_google_news_url_never_returns_angular_dev(self):
+        google_link = "https://news.google.com/rss/articles/CBMitest?oc=5"
+
+        with mock.patch.object(news, "_decode_token_base64", return_value="https://angular.dev/license"), \
+             mock.patch.object(news, "_decode_via_batchexecute", return_value="https://angular.dev/license"):
+            result = news.decode_google_news_url(google_link)
+
+        self.assertIsNone(result)
+
+    def test_decode_google_news_url_returns_valid_batchexecute_result(self):
+        google_link = "https://news.google.com/rss/articles/CBMitest?oc=5"
+        real_url = "https://example-publisher.com/real/article"
+
+        with mock.patch.object(news, "_decode_token_base64", return_value=None), \
+             mock.patch.object(news, "_decode_via_batchexecute", return_value=real_url):
+            result = news.decode_google_news_url(google_link)
+
+        self.assertEqual(result, real_url)
 
 
 if __name__ == "__main__":

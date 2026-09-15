@@ -12,6 +12,8 @@ Deterministic pipeline:
      embeds, only recording an item as sent once its chunk POST succeeds.
 """
 
+import base64
+import binascii
 import calendar
 import html
 import json
@@ -683,11 +685,202 @@ def _host_matches(host, candidates):
     return any(s in host for s in _GOOGLE_INFRA_SUBSTRINGS)
 
 
-def decode_google_news_url(link):
-    """Derive the real publisher URL from a Google News link, or None.
+# Hosts a decoded URL must never resolve to: Google/ad-tech infrastructure,
+# CDN/asset hosts, and the Angular framework docs the old page-scrape
+# heuristic used to mistake for the real article.
+_DECODED_URL_REJECT_HOSTS = (
+    "google.com",
+    "news.google.com",
+    "gstatic.com",
+    "googleusercontent.com",
+    "angular.dev",
+    "angular.io",
+    "schema.org",
+    "w3.org",
+    "google-analytics.com",
+    "googletagmanager.com",
+    "doubleclick.net",
+    "jsdelivr.net",
+    "cloudflare.com",
+    "fonts.googleapis.com",
+)
 
-    Placeholder until the real decoder (token-based, no page scraping) lands.
+_GN_SIGNATURE_PATTERN = re.compile(r'data-n-a-sg="([^"]+)"')
+_GN_TIMESTAMP_PATTERN = re.compile(r'data-n-a-ts="([^"]+)"')
+_URL_IN_TEXT_PATTERN = re.compile(r"""https?://[^\s"'<>\\\x00-\x1f]+""")
+
+
+def _is_valid_publisher_url(url):
+    """True only for a real-looking, non-Google/ad-tech article URL."""
+    url = _valid_image_url(url)
+    if not url:
+        return False
+    try:
+        split = urllib.parse.urlsplit(url)
+    except Exception:  # noqa: BLE001
+        return False
+    host = (split.netloc or "").lower()
+    if not host:
+        return False
+    if any(host == h or host.endswith("." + h) for h in _DECODED_URL_REJECT_HOSTS):
+        return False
+    if "google" in host or "gstatic" in host:
+        return False
+    if len(split.path.strip("/")) < 1:
+        return False
+    return True
+
+
+def _extract_google_news_token(link):
+    """The opaque id after /articles/, /rss/articles/ or /read/ in the path."""
+    try:
+        path = urllib.parse.urlsplit(link).path
+    except Exception:  # noqa: BLE001
+        return None
+    for marker in ("/rss/articles/", "/articles/", "/read/"):
+        idx = path.find(marker)
+        if idx == -1:
+            continue
+        token = path[idx + len(marker):].split("?")[0].strip("/")
+        if token:
+            return token
+    return None
+
+
+def _decode_token_base64(token):
+    """Try decoding the token directly; some tokens embed the plain URL."""
+    try:
+        padded = token + "=" * (-len(token) % 4)
+        decoded = base64.urlsafe_b64decode(padded)
+    except (binascii.Error, ValueError):
+        return None
+    text = decoded.decode("utf-8", errors="ignore")
+    match = _URL_IN_TEXT_PATTERN.search(text)
+    if not match:
+        return None
+    return match.group(0).rstrip(").,;\"'")
+
+
+def _batchexecute_payload(token, ts, sig):
+    """Build the f.req body for Google News' internal garturlreq RPC."""
+    inner = [
+        "garturlreq",
+        [
+            ["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1,
+             None, None, None, None, None, 0, 1],
+            "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0,
+        ],
+        token,
+        ts,
+        sig,
+    ]
+    f_req = [[["Fbv4je", json.dumps(inner, separators=(",", ":")), None, "generic"]]]
+    return json.dumps(f_req, separators=(",", ":"))
+
+
+def _parse_batchexecute_response(raw_text):
+    """Pull the decoded publisher URL out of a batchexecute response body."""
+    text = raw_text
+    if text.startswith(")]}'"):
+        text = text[4:]
+    for line in text.splitlines():
+        line = line.strip()
+        if not line.startswith("["):
+            continue
+        try:
+            outer = json.loads(line)
+        except (json.JSONDecodeError, ValueError):
+            continue
+        if not isinstance(outer, list):
+            continue
+        for entry in outer:
+            if not isinstance(entry, list) or len(entry) < 3:
+                continue
+            if entry[0] != "wrb.fr" or entry[1] != "Fbv4je":
+                continue
+            payload = entry[2]
+            if not isinstance(payload, str):
+                continue
+            try:
+                inner = json.loads(payload)
+            except (json.JSONDecodeError, ValueError):
+                continue
+            if not isinstance(inner, list):
+                continue
+            for item in inner:
+                if isinstance(item, str) and item.startswith("http"):
+                    return item
+    return None
+
+
+def _fetch_signature_and_timestamp(token):
+    if not _reserve_network_fetch():
+        return None, None
+    url = f"https://news.google.com/rss/articles/{token}"
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=IMAGE_FETCH_TIMEOUT) as resp:
+        raw = resp.read()
+    try:
+        html_text = raw.decode("utf-8", errors="replace")
+    except Exception:  # noqa: BLE001
+        html_text = raw.decode("latin-1", errors="replace")
+    sig_match = _GN_SIGNATURE_PATTERN.search(html_text)
+    ts_match = _GN_TIMESTAMP_PATTERN.search(html_text)
+    sig = html.unescape(sig_match.group(1)) if sig_match else None
+    ts = ts_match.group(1) if ts_match else None
+    return sig, ts
+
+
+def _decode_via_batchexecute(token):
+    if not _reserve_network_fetch():
+        return None
+    sig, ts = _fetch_signature_and_timestamp(token)
+    if not sig or not ts:
+        return None
+    f_req = _batchexecute_payload(token, ts, sig)
+    body = urllib.parse.urlencode({"f.req": f_req}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://news.google.com/_/DotsSplashUi/data/batchexecute?rpcids=Fbv4je",
+        data=body,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=IMAGE_FETCH_TIMEOUT) as resp:
+        raw = resp.read().decode("utf-8", errors="replace")
+    return _parse_batchexecute_response(raw)
+
+
+def decode_google_news_url(link):
+    """Derive the real publisher URL from a Google News link's own encoded
+    token -- never by scraping the interstitial page's rendered HTML/DOM
+    (that page is a client-rendered Angular app; its links are framework
+    and infra links like angular.dev, not the article).
+
+    Returns a validated real-publisher URL, or None if it can't be
+    determined safely. Every network call is wrapped and gated behind the
+    shared per-run fetch cap; any failure falls through to None.
     """
+    token = _extract_google_news_token(link)
+    if not token:
+        return None
+
+    try:
+        candidate = _decode_token_base64(token)
+        if candidate and _is_valid_publisher_url(candidate):
+            return candidate
+    except Exception:  # noqa: BLE001
+        pass
+
+    try:
+        candidate = _decode_via_batchexecute(token)
+        if candidate and _is_valid_publisher_url(candidate):
+            return candidate
+    except Exception:  # noqa: BLE001
+        pass
+
     return None
 
 
