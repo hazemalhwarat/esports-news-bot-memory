@@ -1,0 +1,40 @@
+{
+  "embeds": [
+    {
+      "title": "🧠 Esports Briefing",
+      "color": 6514417,
+      "description": "8-hour deep-dive on top storylines, business moves, and the MENA scene. Headlines already flagged by the news-watch job aren't repeated here.",
+      "fields": [
+        {
+          "name": "1. Top CS2 orgs skip Thunderpick World Championship — Falcons and FURIA headline instead",
+          "value": "NAVI joins Vitality, MOUZ and Spirit in sitting out the $1M Malta event (Oct 14-18), leaving Saudi-backed **Falcons** and defending champs FURIA as the only top-5 sides in the field.\n**Why it matters:** four of Counter-Strike's top five orgs now treat this Valve-points event as skippable even this close to the Nov 2 Major invite cutoff, widening the gap between the elite circuit and second-tier commercial tournaments — and putting Falcons in the marquee slot as MENA's flagship org.\n[HLTV: Falcons and FURIA headline Thunderpick team list](https://www.hltv.org/news/45525/falcons-and-furia-headline-thunderpick-world-championship-team-list)"
+        },
+        {
+          "name": "2. G2 Esports reportedly locking in Sato and kiNgg for 2027 VALORANT roster",
+          "value": "Sourced reports say both players are set to join G2 for next season.\n**Why it matters:** a big-ticket free-agent push signals G2 is spending to rebuild its VALORANT roster, part of a wider reshuffle window hitting multiple titles right now (OG rebuilding CS2 around Bodyy as new IGL, KRÜ Esports opening up its LATAM roster).\n[Sheep Esports: SOURCES - sato set to join G2](https://www.sheepesports.com)"
+        },
+        {
+          "name": "3. Hearthstone World Championship 2026 posts best viewership in six years",
+          "value": "Peak live viewership hit 41,387 (+10% YoY) at BlizzCon — the strongest number since 2020. China's OTGxhh beat countryman XiaoT 3-1 in the final.\n**Why it matters:** a rare growth signal for a legacy title many had written off competitively, showing a BlizzCon-anchored event can still pull an audience when the storyline lands.\n[Esports Charts: HWC 2026 viewership](https://escharts.com/news/hwc-2026-viewership-statistics)"
+        },
+        {
+          "name": "4. Evo debuts in Singapore, January 2027",
+          "value": "The FGC's flagship brand is launching an Evo Singapore edition with Street Fighter 6, Tekken 8 and Guilty Gear on the card.\n**Why it matters:** first Evo expansion into Southeast Asia — a commercial bet on growing the region's fighting-game audience and giving sponsors a new footprint outside Evo's US/Japan base.\n[bandwagon.asia: Evo Singapore debut](https://www.bandwagon.asia)"
+        },
+        {
+          "name": "5. SoaR Gaming's playbook: survive esports by stepping outside it",
+          "value": "Profile on how SoaR (now grouped with Eleven Gaming under Eleven Holdings, co-founded by NHL player Zach Hyman) has leaned into brand-integration work with non-endemic sponsors — Colgate, Thai Express, Audible — instead of the standard roster-and-merch model.\n**Why it matters:** offered as a survival model as traditional esports-org economics stay under pressure; worth watching whether more orgs copy the \"creator/culture brand\" pivot over pure competitive rosters.\n[Canadian Business: How SoaR Gaming built an edge beyond esports](https://canadianbusiness.com/ideas/how-soar-gaming-built-an-edge-beyond-esports/)"
+        }
+      ],
+      "footer": {
+        "text": "Esports Briefing • 2026-09-16 • 21:09 UTC"
+      },
+      "timestamp": "2026-09-16T21:09:36Z"
+    },
+    {
+      "title": "📊 Trend note",
+      "color": 6514417,
+      "description": "Two threads worth tracking: **(1) a legitimacy split forming in CS2's tournament calendar** — NAVI, Vitality, MOUZ and Spirit all skipping Thunderpick while Saudi-backed Falcons steps into the top billing, consistent with Gulf orgs gaining relative stature as Western top-5 teams get selective about which events are worth their time. **(2) a synchronized roster-rebuild wave** hitting VALORANT and CS2 at once (G2, OG, KRÜ) as orgs reposition budgets ahead of 2027 seasons.\n\n**MENA/Gulf:** no fresh Gulf-specific deal broke in this window beyond the Falcons/Thunderpick angle above — Saudi's cumulative SR50bn (~$13.3bn) esports investment figure and the Riyadh Esports Nations Cup remain the backdrop story, nothing new to add since the last briefing."
+    }
+  ]
+}
