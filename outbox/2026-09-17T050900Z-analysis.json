@@ -1,0 +1,32 @@
+{
+  "embeds": [
+    {
+      "title": "🧠 Esports Briefing",
+      "color": 6514417,
+      "description": "8-hour deep-dive on top storylines, business moves, and the MENA scene. Headlines already flagged by the news-watch job aren't repeated here.",
+      "fields": [
+        {
+          "name": "1. Riot Games reportedly in talks with Polymarket and Kalshi over prediction-market sponsorships",
+          "value": "Bloomberg reports Riot has discussed esports sponsorship deals with both prediction-market operators; Riot says it's evaluating competitive-integrity and fan-experience impact before any deal, and any approved operator would need official betting data via GRID (Polymarket already sources Riot data through its BLAST/GRID tie-up).\n**Why it matters:** this is the piece behind the daily \"Esports Prediction Market\" listings the news-watch job has been flagging all week — Riot formalizing it into a sponsorship category would be one of the biggest esports monetization shifts since betting sponsorships were first allowed in June 2025.\n[Bloomberg via Esports News UK: Riot Games in talks with Polymarket and Kalshi](https://esports-news.co.uk/2026/09/11/riot-games-in-talks-with-polymarket-and-kalshi-over-sponsorship-deals)"
+        },
+        {
+          "name": "2. 1xBet extends exclusive PGL betting partnership through 2029",
+          "value": "The renewal widens 1xBet's exclusive tie-up to cover all PGL Tier-1 CS2 events and Majors — including the upcoming PGL Major Singapore 2026 — plus PGL's Dota 2 championships.\n**Why it matters:** a four-year lock-in signals PGL is betting its Major-organizer status stays valuable through the decade, and consolidates 1xBet as the dominant betting-sponsor brand across two of CS2/Dota 2's biggest circuits rather than spreading exposure across competitors.\n[The Esports Radar: 1xBet extends partnership with PGL through 2029](https://esportsradar.gg/1xbet-extends-partnership-with-pgl-through-2029/)"
+        },
+        {
+          "name": "3. VALORANT Champions 2026 opens in Shanghai — the last event of the VCT franchise era",
+          "value": "Champions kicks off Sept 24 as China's first-ever hosting of the tournament, with four Chinese teams (TYLOO, JDG, EDG, XLG) in the 16-team field. Riot has already confirmed VCT 2027 scraps the closed-league franchise model for an open, tournament-driven circuit where every team — partnered or not — has to qualify match by match.\n**Why it matters:** this Champions isn't just a tournament stop, it's the closing chapter of the guaranteed-revenue franchise structure teams have operated under since 2023 — 2027 shifts financial risk back onto results, a real business model change for every VCT org.\n[Dot Esports: VCT 2027 format explained](https://dotesports.com/valorant/news/vct-2027-roadmap)"
+        }
+      ],
+      "footer": {
+        "text": "Esports Briefing • 2026-09-17 • 05:09 UTC"
+      },
+      "timestamp": "2026-09-17T05:09:00Z"
+    },
+    {
+      "title": "📊 Trend note",
+      "color": 6514417,
+      "description": "**Betting/data infrastructure is quietly becoming the biggest esports business story of the month:** Riot-Polymarket/Kalshi talks, 1xBet's four-year PGL lock-in, and Polymarket's existing BLAST/GRID data pipeline all point the same direction — publishers and tournament organizers are moving to formalize and monetize prediction/betting markets rather than treat them as unofficial fan activity. Watch whether Riot actually signs a prediction-market sponsor; that would be the first major publisher to do so.\n\n**Structural shift in VALORANT:** VCT ending its franchise era after this Champions is a bigger deal than the Shanghai hosting itself — worth revisiting once Champions wraps (Oct 18) and orgs start reacting publicly to 2027 qualification risk.\n\n**MENA/Gulf:** no new Gulf-specific deal broke in this ~8h window — Saudi's Moonton/Savvy, EA take-private, and Qiddiya/EVO ownership moves remain the backdrop story with nothing fresh to add since the last briefing. Riyadh's Esports Nations Cup (Nov 2–29) and the Riyadh Season calendar (Oct–Mar) are the next windows likely to produce Gulf-specific news."
+    }
+  ]
+}
