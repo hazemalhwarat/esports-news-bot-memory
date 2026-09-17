@@ -1051,6 +1051,105 @@ def enrich_item(entry, link):
 
 
 # ---------------------------------------------------------------------------
+# Arabic translation
+#
+# The bot's audience reads Arabic, not English, so each posted embed's
+# headline and summary are translated to Arabic before posting. Two free,
+# no-API-key endpoints are tried in order (Google Translate's public "gtx"
+# endpoint, then MyMemory); any failure of either -- or of both -- falls
+# back to the original English text, since posting in English is always
+# safer than blocking a post. Translation calls share the same per-run
+# network budget as image/article fetches (_reserve_network_fetch) so a
+# run can never make an unbounded number of outbound requests.
+# ---------------------------------------------------------------------------
+
+_ARABIC_CHAR_PATTERN = re.compile(r"[؀-ۿ]")
+_ALPHABETIC_CHAR_PATTERN = re.compile(r"[^\W\d_]", re.UNICODE)
+
+
+def _is_probably_arabic(text):
+    if not text:
+        return False
+    alphabetic_chars = _ALPHABETIC_CHAR_PATTERN.findall(text)
+    if not alphabetic_chars:
+        return False
+    arabic_chars = _ARABIC_CHAR_PATTERN.findall(text)
+    return (len(arabic_chars) / len(alphabetic_chars)) > 0.35
+
+
+def _parse_gtx(json_text):
+    """Pure parser for a translate.googleapis.com gtx response body."""
+    try:
+        data = json.loads(json_text)
+        segments = data[0]
+        return "".join(seg[0] for seg in segments if seg and seg[0])
+    except (ValueError, TypeError, IndexError, KeyError):
+        return ""
+
+
+def _parse_mymemory(json_text):
+    """Pure parser for an api.mymemory.translated.net response body."""
+    try:
+        data = json.loads(json_text)
+        return data.get("responseData", {}).get("translatedText") or ""
+    except (ValueError, TypeError, AttributeError):
+        return ""
+
+
+def _fetch_gtx_translation(text):
+    url = (
+        "https://translate.googleapis.com/translate_a/single"
+        "?client=gtx&sl=auto&tl=ar&dt=t&q=" + urllib.parse.quote(text, safe="")
+    )
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=IMAGE_FETCH_TIMEOUT) as resp:
+        raw = resp.read()
+    return raw.decode("utf-8", errors="replace")
+
+
+def _fetch_mymemory_translation(text):
+    url = (
+        "https://api.mymemory.translated.net/get?q="
+        + urllib.parse.quote(text, safe="") + "&langpair=en|ar"
+    )
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=IMAGE_FETCH_TIMEOUT) as resp:
+        raw = resp.read()
+    return raw.decode("utf-8", errors="replace")
+
+
+def translate_to_arabic(text):
+    """Translate `text` to Arabic using free endpoints, English on failure.
+
+    Empty/whitespace text and text that is already mostly Arabic are
+    returned unchanged without ever touching the network (regional
+    Arabic-source items must not be re-translated).
+    """
+    if not text or not text.strip():
+        return text
+    if _is_probably_arabic(text):
+        return text
+
+    if _reserve_network_fetch():
+        try:
+            translated = _parse_gtx(_fetch_gtx_translation(text))
+            if translated:
+                return translated
+        except Exception:  # noqa: BLE001
+            pass
+
+    if _reserve_network_fetch():
+        try:
+            translated = _parse_mymemory(_fetch_mymemory_translation(text))
+            if translated:
+                return translated
+        except Exception:  # noqa: BLE001
+            pass
+
+    return text
+
+
+# ---------------------------------------------------------------------------
 # Embed building
 # ---------------------------------------------------------------------------
 
@@ -1183,7 +1282,11 @@ def main():
         embeds = []
         for c in chunk:
             enriched = enrich_item(c.get("entry"), c["link"])
-            embed = build_embed(c, headline=enriched.get("headline"), summary=enriched.get("summary"))
+            headline = enriched.get("headline")
+            summary = enriched.get("summary")
+            headline_ar = translate_to_arabic(headline)
+            summary_ar = translate_to_arabic(summary)
+            embed = build_embed(c, headline=headline_ar, summary=summary_ar)
             image = enriched.get("image")
             if image:
                 embed["image"] = {"url": image}
@@ -1191,6 +1294,9 @@ def main():
             src_domain = _url_domain(enriched.get("source_url")) or _url_domain(c["link"]) or "unknown"
             sum_len = len(enriched.get("summary") or "")
             print(f"ITEM img={img_domain} sum={sum_len} src={src_domain} :: {c['title']}")
+            title_ar_ok = 1 if _is_probably_arabic(headline_ar) else 0
+            sum_ar_ok = 1 if summary_ar and _is_probably_arabic(summary_ar) else 0
+            print(f"TR title_ar_ok={title_ar_ok} sum_ar_ok={sum_ar_ok} :: {(headline_ar or '')[:60]}")
             embeds.append(embed)
         ok = post_chunk(webhook, embeds)
         if ok:

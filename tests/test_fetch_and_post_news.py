@@ -220,5 +220,84 @@ class DecodeGoogleNewsUrlTest(unittest.TestCase):
         self.assertEqual(result, real_url)
 
 
+class ParseGtxTest(unittest.TestCase):
+    def test_parses_single_segment(self):
+        self.assertEqual(
+            news._parse_gtx('[[["مرحبا","hello",null,null,10]],null,"en"]'),
+            "مرحبا",
+        )
+
+    def test_joins_multiple_segments(self):
+        self.assertEqual(
+            news._parse_gtx('[[["مرحبا","hello",null,null,10],[" يا صديقي","friend",null,null,10]],null,"en"]'),
+            "مرحبا يا صديقي",
+        )
+
+    def test_returns_empty_on_garbage(self):
+        self.assertEqual(news._parse_gtx("not json"), "")
+        self.assertEqual(news._parse_gtx("[]"), "")
+
+
+class ParseMymemoryTest(unittest.TestCase):
+    def test_parses_translated_text(self):
+        self.assertEqual(
+            news._parse_mymemory('{"responseData":{"translatedText":"مرحبا"}}'),
+            "مرحبا",
+        )
+
+    def test_returns_empty_on_garbage(self):
+        self.assertEqual(news._parse_mymemory("not json"), "")
+        self.assertEqual(news._parse_mymemory("{}"), "")
+
+
+class IsProbablyArabicTest(unittest.TestCase):
+    def test_arabic_text_is_detected(self):
+        self.assertTrue(news._is_probably_arabic("الرياض تستضيف"))
+
+    def test_english_text_is_not_detected(self):
+        self.assertFalse(news._is_probably_arabic("Team wins final"))
+
+    def test_empty_text_is_not_detected(self):
+        self.assertFalse(news._is_probably_arabic(""))
+        self.assertFalse(news._is_probably_arabic(None))
+
+
+class TranslateToArabicTest(unittest.TestCase):
+    def setUp(self):
+        news._network_fetch_count = 0
+
+    def test_empty_text_returned_unchanged(self):
+        self.assertEqual(news.translate_to_arabic(""), "")
+        self.assertEqual(news.translate_to_arabic("   "), "   ")
+
+    def test_already_arabic_text_skips_network_entirely(self):
+        arabic_text = "الرياض تستضيف بطولة إلكترونية"
+        with mock.patch.object(news, "_fetch_gtx_translation", side_effect=RuntimeError("boom")), \
+             mock.patch.object(news, "_fetch_mymemory_translation", side_effect=RuntimeError("boom")):
+            result = news.translate_to_arabic(arabic_text)
+        self.assertEqual(result, arabic_text)
+
+    def test_falls_back_to_original_when_both_endpoints_fail(self):
+        with mock.patch.object(news, "_fetch_gtx_translation", side_effect=RuntimeError("boom")), \
+             mock.patch.object(news, "_fetch_mymemory_translation", side_effect=RuntimeError("boom")):
+            result = news.translate_to_arabic("Team wins final")
+        self.assertEqual(result, "Team wins final")
+
+    def test_uses_gtx_result_when_available(self):
+        with mock.patch.object(
+            news, "_fetch_gtx_translation", return_value='[[["فريق يفوز","Team wins",null,null,10]],null,"en"]'
+        ), mock.patch.object(news, "_fetch_mymemory_translation", side_effect=RuntimeError("should not be called")):
+            result = news.translate_to_arabic("Team wins")
+        self.assertEqual(result, "فريق يفوز")
+
+    def test_falls_back_to_mymemory_when_gtx_fails(self):
+        with mock.patch.object(news, "_fetch_gtx_translation", side_effect=RuntimeError("boom")), \
+             mock.patch.object(
+                 news, "_fetch_mymemory_translation", return_value='{"responseData":{"translatedText":"فريق يفوز"}}'
+             ):
+            result = news.translate_to_arabic("Team wins")
+        self.assertEqual(result, "فريق يفوز")
+
+
 if __name__ == "__main__":
     unittest.main()
