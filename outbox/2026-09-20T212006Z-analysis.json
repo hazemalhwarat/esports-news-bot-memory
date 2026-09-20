@@ -1,0 +1,48 @@
+{
+  "embeds": [
+    {
+      "title": "🧠 موجز الايسبورتس",
+      "description": "تحليل الفترة الماضية (~8 ساعات) بعمق أكبر في الصفقات والرعايات والتحركات المؤسسية، مع تغطية خاصة لمنطقة الخليج والشرق الأوسط.",
+      "color": 5793266,
+      "fields": [
+        {
+          "name": "1️⃣ الكويت توقّع عقد استضافة أول نسخة من ألعاب آسيا للرياضات الإلكترونية والعقلية 2027",
+          "value": "وقّع الشيخ جوعان بن حمد آل ثاني، رئيس المجلس الأولمبي الآسيوي (OCA)، عقد استضافة رسمياً مع الكويت لتنظيم أول نسخة من \"ألعاب آسيا للرياضات الإلكترونية والعقلية\" عام 2027، بعد موافقة المجلس التنفيذي للمجلس الأولمبي الآسيوي.\nلماذا يهم: اعتراف أولمبي آسيوي رسمي غير مسبوق بالرياضات الإلكترونية كفئة منافسة قارية، يعزز موقع الخليج كمركز إداري وتنظيمي عالمي للقطاع، وليس فقط كمموّل له.\nالمصدر: https://news.google.com/rss/articles/CBMitAFBVV95cUxNS0UtamVsMHpYWGJMMEV0RHhzODZzTFhwT3RoTVRaV0t6QnB0NGxxb3RRMTF3ZEttbjc4Qi1tYjZtSURMM1F2VGZhN2p6cEg2cHhEa0NudWdNVVVib1FpUkVMblBzbXNuWXV2S1NzSzBlak5yNllEWmw1MXI5R3dqZno1NHlGNFZHTWdGbkEzaVF2dG1VV1FGRl9vWFZ2Vl9fQ2xqc0dYN0Y3bmE0eWY0X2dhWG4?oc=5",
+          "inline": false
+        },
+        {
+          "name": "2️⃣ FWZ تقود قمة الرياضات الإلكترونية ESS في مصر بمشاركة أكثر من 20 علامة تجارية",
+          "value": "جمعت شركة FWZ أكثر من 20 علامة تجارية كبرى، من بينها Samsung وVodafone وBYD، في النسخة السادسة من قمة ESS بمصر، بشراكة استراتيجية مع الاتحاد المصري لكرة القدم والاتحاد المصري للرياضات الإلكترونية.\nلماذا يهم: مؤشر إضافي على تسارع دخول العلامات غير المرتبطة تقليدياً بالألعاب إلى سوق الرياضات الإلكترونية في مصر والمنطقة، بالتوازي مع الزخم الخليجي.\nالمصدر: https://arabhardware.net/news/fwz-leads-commercial-growth-esports-egypt-ess-2026",
+          "inline": false
+        },
+        {
+          "name": "3️⃣ RAMZES666 يكشف: Tundra Esports باعت تشكيلة Dota 2 بأقل من 2 مليون دولار",
+          "value": "كشف نجم Dota 2 الروسي RAMZES666 خلال بث مباشر أن Tundra Esports حصلت من 1w Team على أقل من 2 مليون دولار مقابل بيع كامل تشكيلتها، رغم كونها كانت صاحبة المركز الأول عالمياً وحاملة لقب ESL One Birmingham وقت الصفقة.\nلماذا يهم: الرقم المتواضع يفجّر جدلاً حول التقييم المتدني لأندية Dota 2 التنافسية مقارنة بألعاب أخرى، حتى في حالة فريق حامل ألقاب كبرى.\nالمصدر: https://news.google.com/rss/articles/CBMihwFBVV95cUxPelZWNl95c0dacEVQbXJaa2RTbDdKeWpYRjdIaURoZVBQbkxMS0tzelpOTERkQ0FaUEhqVEJDUVdsb256ek5kOHpvUTBuUlBYdk9sbWMxeUkxSTYzdXRrSlZzRFF3THlocGRCTWkyZkdyYy1TY2Y0OUtKSjUwU1lLRlRxZ3VZZDg?oc=5",
+          "inline": false
+        },
+        {
+          "name": "4️⃣ RLCS تعود إلى لندن في ديسمبر لبطولة الأندية بجائزة 2.5 مليون دولار",
+          "value": "أعلنت Psyonix عودة فعاليات RLCS إلى Copper Box Arena في لندن (9-13 ديسمبر) لانطلاق \"Club Championship Kickoff\"، بدعوة مباشرة لـ20 نادياً وتحديد 4 مقاعد إضافية عبر تصفيات مفتوحة، ضمن جائزة إجمالية 2.5 مليون دولار.\nلماذا يهم: استمرار نموذج الدوريات الممنهجة (franchise) في Rocket League كمحرك رئيسي لجذب استثمارات الأندية والرعاة على المدى الطويل.\nالمصدر: https://www.rocketleague.com/news/rlcs-returns-to-london-this-december-for-the-club-championship-with-dollar25m-up-for-grabs",
+          "inline": false
+        },
+        {
+          "name": "5️⃣ Vitality يتوّج بلقب StarSeries Fall في برشلونة بعد يوم ماراثوني أمام Aurora وFURIA",
+          "value": "توّج Team Vitality بلقب StarLadder StarSeries Fall 2026 بفوزه 3-1 على Aurora في النهائي الكبير، بعد أن أطاح بـFURIA في نهائي التصفية بذات اليوم، ليحصد أول لقب له منذ BLAST Rivals في مايو الماضي وجائزة 200 ألف دولار، بأداء لافت لنجمه ZywOo (معدل 1.51).\nلماذا يهم: عودة Vitality لمنصات التتويج في CS2 تعيد ترتيب موازين القوة قبل نهاية الموسم وتدعم قيمته التجارية أمام رعاته.\nالمصدر: https://news.google.com/rss/articles/CBMipwFBVV95cUxOaUZvaFNLempWdXBPQnotd3RETWNRakg1NVRiVjY3QUF2T0xGM2dUNGo1TmtsT3VRSlVMWE9NSVUzV0Z5WlVNSUpRbGsxQzVVMFZiRGo2dDk5eTJweTR2bENQZEhnWjhKbExlZENMM3FoeGh5VFRrT3pLMVVvSEY2ZzRpZG8xakpuQmxjNUFKZ25YZERqelczYmhqYkNNNDRHZkFKbnRJOA?oc=5",
+          "inline": false
+        },
+        {
+          "name": "6️⃣ G2 Esports يحقق لقبه الـ20 في LEC ويكمل \"الطريق الذهبي\" المحلي",
+          "value": "اكتسح G2 Esports فريق Movistar KOI 3-0 ليحصد لقب LEC الصيفي 2026، وبذلك يفوز بكل بطولات الموسم المحلية الثلاث في عام واحد، ليصبح النادي صاحب أكبر عدد ألقاب في تاريخ الدوري الأوروبي (20 لقباً).\nلماذا يهم: هيمنة محلية غير مسبوقة ترفع من القيمة التجارية للنادي وتضعه كمرشح رئيسي قبل بطولة العالم League of Legends Worlds 2026.\nالمصدر: https://news.google.com/rss/articles/CBMilgFBVV95cUxOLWYzYnhjTzRUWG1GZXUyUnpPM19BUU8tMkEyaW42d0dNR2h3QnJnaVNsU3dtVkRWdkZGRkpoVEZBYlAxbUMzR0UxQWV0MU95UTVPTldMOHA2bWJFOHdxWjJfc2JlbmlIV2QzVkNfN2paQWd4RzJaNWVxbXZ2S0NsQ0lNVng2UUwzZndIZGRQV0ljOTVRNXc?oc=5",
+          "inline": false
+        }
+      ],
+      "footer": {
+        "text": "موجز الايسبورتس · 2026-09-20 · 21:20 UTC"
+      }
+    },
+    {
+      "description": "اتجاه الفترة: تسارع اعتراف الحكومات والمؤسسات الرياضية الرسمية بالرياضات الإلكترونية في الخليج والشرق الأوسط (استضافة الكويت لألعاب آسيا الإلكترونية والعقلية 2027، وقمة ESS في مصر بدعم علامات كبرى كـSamsung وVodafone)، بالتوازي مع تفاوت حاد في التقييمات المالية بين الألعاب — إذ يبرز تناقض صارخ بين بيع تشكيلة بطلة في Dota 2 بأقل من 2 مليون دولار، وجوائز بملايين الدولارات في RLCS وCS2. الرعاية تنتقل تدريجياً من الشركات المتخصصة إلى العلامات التجارية الكبرى والجهات الحكومية.",
+      "color": 5793266
+    }
+  ]
+}
