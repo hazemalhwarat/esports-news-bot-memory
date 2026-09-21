@@ -1,0 +1,38 @@
+{
+  "embeds": [
+    {
+      "title": "🧠 موجز الايسبورتس",
+      "description": "أبرز مستجدات الأعمال والشراكات والاستثمارات في صناعة الرياضات الإلكترونية خلال آخر 8 ساعات.",
+      "color": 5793266,
+      "fields": [
+        {
+          "name": "1. \"Krafton\" توقف بطولة PUBG Asia Stars وسط انسحاب رعاة رئيسيين إثر فضيحة غش",
+          "value": "كشفت الأزمة هشاشة الثقة التجارية في المشهد الكوري، إذ انسحبت جهات راعية مثل Baek-eok Coffee وKkanbu Chicken، فيما علّقت NOGEAR رعايتها احتجاجًا، بعد اتهامات غش دفعت جميع اللاعبين الكوريين الثمانية لمقاطعة اليوم الثاني من البطولة.\n[المصدر](https://www.kedglobal.com/games/newsView/ked202609210009)"
+        },
+        {
+          "name": "2. أزمة ديون تدفع \"3DMAX\" الفرنسي لمعركة استحواذ بين Envy وTSM وLuminosity وHeretics",
+          "value": "يواجه النادي الفرنسي ديونًا تتجاوز 2 مليون دولار ورواتب متأخرة بنحو 1.5 مليون يورو، ما جعل طاقم Counter-Strike 2 التابع له هدفًا لعروض استحواذ متعددة تعكس موجة تماسك مالي متوقعة في سوق الأندية الغربية.\n[المصدر](https://www.dust2.us/news/73491/media-luminosity-and-tsm-join-envy-in-seeking-return-to-cs-with-3dmax-roster)"
+        },
+        {
+          "name": "3. Visa تمدد شراكتها مع MOONTON حتى نسخة M10 عام 2029 كراعٍ رسمي للمدفوعات",
+          "value": "يمتد الاتفاق الجديد ثلاث سنوات ليغطي نسخ M8 وM9 وM10 من MLBB M Series، أكثر بطولات الجوال مشاهدة عالميًا بذروة 5.68 مليون مشاهد متزامن، في إشارة لثقة عمالقة المدفوعات بنمو الرياضات الإلكترونية للجوال في آسيا.\n[المصدر](https://www.prnewswire.com/apac/news-releases/visa-moonton-games-extend-collaboration-with-new-three-year-partnership-for-mobile-legends-bang-bangs-m-seriesthe-worlds-most-watched-mobile-esports-tournament-302884148.html)"
+        },
+        {
+          "name": "4. انتقال Esports World Cup إلى باريس \"تدوير لعام واحد\" لا خروجًا نهائيًا من الرياض",
+          "value": "رغم الانتقال المؤقت بسبب الأوضاع الإقليمية، لا يزال الدعم الحكومي السعودي قائمًا خلف الحدث الذي حقق نحو 120 مليون دولار من الرعايات هذا العام، ما يؤكد استمرار النفوذ الخليجي في تمويل أكبر بطولات القطاع حتى مع تغيّر موقع الاستضافة.\n[المصدر](https://news.google.com/rss/articles/CBMivwFBVV95cUxQWFpWVkNES0dJWEl6czhfLWFIRkZXS080a28tWndxVmJHNG5jaHlpNDBCdVZab2tKMDljM2xtNnhyZ1kyTl9EMnpUNFk4V3ZSdUNSQURHdDVDTGVQeWRXX0VTdXhFM1pRRS1NanVoNFJZVjRVNEs5X0RJSUJla1pGclEwLWtUUEEwNm9mVzVMbVZfRUFXT194SkdKTjJIMGdBM3JBM1NjTlJ4eGhoNmNXZVZnOHpHcjBOZDJ2TUJmRQ?oc=5)"
+        },
+        {
+          "name": "5. Team Falcons أول فريق من منطقة MENA يتوّج بطلًا عالميًا في Rocket League",
+          "value": "حسم الفريق السعودي اللقب بفوز 4-0 على Spacestation Gaming ضمن بطولة بجوائز 1.2 مليون دولار، في إنجاز يُرسّخ مكانة Team Falcons كأبرز استثمار رياضي إلكتروني خليجي وأول لقب عالمي \"لان\" تحصده المنطقة في هذه اللعبة.\n[المصدر](https://news.google.com/rss/articles/CBMiekFVX3lxTE1ybkRIa2ZEYjhDZUtlaERuSTRDR2xBU2VqeXVOYXI1WnU0ZVp4VHNDdmNjRXhiVTJzRGNuQVBnVmVGN0pNdDBiNXVTMXBscF9fWmJGUWY4Yi1tOEZTOFJSTFJCRXV4QXdRWlRTYjBpNzdjME9PUjJNekp3?oc=5)"
+        },
+        {
+          "name": "📈 اتجاه الفترة",
+          "value": "يبرز في هذه الفترة نمط \"سرعتين\" في اقتصاد الرياضات الإلكترونية: رأس المال الخليجي يواصل ترسيخ حضوره عبر انتصارات رمزية (Team Falcons) وتمويل مستمر حتى مع تنقل الفعاليات الكبرى (Esports World Cup)، بينما تكشف أزمة PUBG في كوريا هشاشة الرعاية التجارية عند اهتزاز نزاهة المنافسة، وتدفع الضائقة المالية في أوروبا (3DMAX) نحو موجة استحواذات بدل الانهيار الكامل للأندية المتعثرة."
+        }
+      ],
+      "footer": {
+        "text": "2026-09-21 | 21:21 UTC"
+      }
+    }
+  ]
+}
