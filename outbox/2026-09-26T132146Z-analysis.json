@@ -1,0 +1,41 @@
+{
+  "content": null,
+  "embeds": [
+    {
+      "title": "🧠 موجز الايسبورتس",
+      "color": 5793266,
+      "description": "تحليل الفترة الماضية (~8 ساعات): تركيز أعمق على صفقات الرعاية والاستحواذ وتحولات النماذج التجارية للدوريات الكبرى، مع متابعة خاصة لمنطقة الخليج.",
+      "fields": [
+        {
+          "name": "1️⃣ بطولة VALORANT Champions Shanghai 2026 تنطلق كآخر نسخة ضمن نظام الفرنشايز المغلق",
+          "value": "انطلقت البطولة الختامية لموسم VCT 2026 في شنغهاي (24 سبتمبر وحتى 18 أكتوبر) بمشاركة 16 فريقًا ورعاة أبرزهم AWS وMastercard وCoinbase وEsports World Cup.\n**لماذا يهم:** هذه آخر نسخة من Champions ضمن نظام الفرق الشريكة المغلق الذي بدأ عام 2023، إذ تعتزم Riot Games العودة إلى نظام التأهل المفتوح بدءًا من 2027 مع أكثر من 20 بطولة سنويًا في أكثر من 16 مدينة — قرار يهدد قيمة \"مقاعد الفرنشايز\" الحالية ويعيد صياغة نموذج الأعمال بالكامل للدوري.\n[المصدر](https://esports.gg/guides/valorant/champions-shanghai-2026-hub/) | [المصدر](https://www.sheepesports.com/en/all/articles/riot-games-unveils-major-overhaul-for-the-valorant-champions-tour-2027-season/en)",
+          "inline": false
+        },
+        {
+          "name": "2️⃣ شركة Hot Toys اليابانية ترعى بطولة Fortnite Global Championship 2026 في أنتويرب",
+          "value": "دخلت شركة صناعة المقتنيات الفاخرة Hot Toys راعيًا رسميًا لبطولة Fortnite الختامية (26-27 سبتمبر، جائزة مليونا دولار) التي تنظمها Epic Games وBLAST في بلجيكا.\n**لماذا يهم:** رعاية من علامة غير تقليدية (non-endemic) تؤكد استمرار تدفق رأس المال من خارج قطاع الألعاب إلى الإيسبورت، وسط توقعات بأن تصل إيرادات الرعاية العالمية إلى 1.2 مليار دولار خلال 2026.\n[المصدر](https://dotesports.com/general/news/fortnite-global-championship-sponsor)",
+          "inline": false
+        },
+        {
+          "name": "3️⃣ الكشف عن تصنيف ESL Pro League Season 24 وسط تعمق الملكية السعودية في بنية دوريات CS2",
+          "value": "أُعلن رسميًا عن تصنيف ومواجهات الموسم الرابع والعشرين من ESL Pro League.\n**لماذا يهم:** البطولة تُدار عبر ESL FACEIT Group المملوكة لمجموعة Savvy Games (الذراع الاستثمارية لصندوق الاستثمارات العامة السعودي PIF)، ما يعني أن أهم دوري دوري في الكاونتر سترايك العالمي بات جزءًا من محفظة استثمارية سعودية أوسع تضم أيضًا Esports World Cup وQiddiya ومهرجان Evo.\n[المصدر](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1qZzZwcC1BN0otYzMycXUzOU41cnBwRTl0UWNjRDRaa3BxZU1rSGQxa1RWVDRYRk1MNzg1X0JuNDctU3VudzJHSWI4dDNtTjBDdThqcDEwWko4WTByb1NPWWU4bVp1QTA?oc=5)",
+          "inline": false
+        },
+        {
+          "name": "4️⃣ Mobile Legends: Bang Bang تصبح رسميًا لعبة ميدالية في الألعاب الآسيوية",
+          "value": "اعتُمدت اللعبة رسميًا ضمن الألعاب الآسيوية 2026 في ناغويا كمنافسة تُمنح فيها ميداليات.\n**لماذا يهم:** الاعتراف الرياضي الرسمي يأتي في سياق تجاري لافت، إذ اتفقت Savvy Games (ذراع PIF الاستثمارية) على الاستحواذ على استوديو Moonton المطوّر للعبة من بايت دانس بصفقة تُقدَّر بـ6 مليارات دولار — ما يربط بين الشرعية الأولمبية الآسيوية للعبة والرهان السيادي السعودي عليها كأصل رياضي-تجاري.\n[المصدر](https://news.google.com/rss/articles/CBMimAFBVV95cUxNR0gxeWNEYV9HSGdQZUtsdGJfejRab0RRMDlocGhPVEFPTWU2VERLbUVjRHk5Rkdwd3liWE1LYlpHSTVGTWRVLW1RQ1U4NkFPM204eFdWendkX3YtNEp2Umpta3QyaWptVUpuVXM4NnZ6VV9XNE9yajJieVZjWXJLZmRYeGVpSk9jekFpbFlRbzhieXFHX09yeg?oc=5) | [المصدر](https://www.gamedeveloper.com/business/savvy-games-group-agreed-to-buy-moonton-games-for-6-billion)",
+          "inline": false
+        },
+        {
+          "name": "📈 اتجاه الفترة",
+          "value": "تتكرر عبر جميع أخبار الأعمال في هذه الفترة نقطة واحدة: رأس المال السعودي (عبر PIF وSavvy Games) لم يعد مجرد راعٍ للفعاليات بل بات مالكًا مباشرًا للبنية التحتية التنافسية نفسها — من دوري الكاونتر سترايك (ESL Pro League) إلى استوديو تطوير الألعاب (Moonton) وصولًا إلى الاعتراف الرياضي الرسمي بالألعاب (الآسياد). في المقابل، يشهد الجانب الآخر من الصناعة (VALORANT) حركة معاكسة نحو التحرر من نموذج الفرنشايز المغلق، ما يعكس مسارين متباينين لإعادة هيكلة اقتصاديات الإيسبورت العالمية.",
+          "inline": false
+        }
+      ],
+      "footer": {
+        "text": "GG Esports Briefing • 2026-09-26 • 13:21 UTC"
+      },
+      "timestamp": "2026-09-26T13:21:46+00:00"
+    }
+  ]
+}
