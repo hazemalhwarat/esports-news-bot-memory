@@ -1,0 +1,49 @@
+{
+  "embeds": [
+    {
+      "title": "🧠 موجز الايسبورتس",
+      "description": "تحليل معمّق لأبرز أخبار الأعمال والحوكمة والمشهد التنافسي في الإيسبورتس خلال آخر 8 ساعات",
+      "color": 6427378,
+      "fields": [
+        {
+          "name": "الصينية Mu Xinyue تكتب التاريخ بأول ذهبية أولمبية آسيوية للرياضات الإلكترونية تُمنح لامرأة",
+          "value": "الإنجاز في دورة الألعاب الآسيوية 2026 يعزز حضور اللاعبات في المنافسات الآسيوية الكبرى ويرفع سقف الاعتراف الرسمي بالرياضات الإلكترونية كمنافسة أولمبية الطابع.\nhttps://news.google.com/rss/articles/CBMisgFBVV95cUxQVDczQVM5bkdoYUtPa1plTnZjVUk2VkN4eThySWx4YkNJdWdZT2R3eWIwbXpzRVlMTHVkTW1ISjA0eFJ5amF0LXNvZmJrVHUyaGxfajcwR1BiV0dMYlJNRFJzTHBzb09TZ3owZnNGRWVZeGxQWHRhb2NzX2g4cGEtZ2RoQ1dnRFRQWHhIRFBPSGlTX05xV3BRdVhVTGZmTEs4VjBGM0d0SF9hVEVmUlV2bzJn?oc=5",
+          "inline": false
+        },
+        {
+          "name": "المنتخب الأردني لكرة Mobile Legends يودّع دورة الألعاب الآسيوية بعد خسارته أمام ماليزيا في ربع النهائي",
+          "value": "الخروج المبكر يسلّط الضوء على الفجوة التنافسية بين فرق المنطقة العربية والقوى الآسيوية التقليدية، ويجدّد الدعوات لدعم مؤسسي أكبر لمنتخبات الإيسبورتس في الأردن والمنطقة.\nhttps://news.google.com/rss/articles/CBMiuAFBVV95cUxNRUd4Yzhxc21OMkhQbVZqNmZTYm9xMnVhdjV0T2dsTWVaM01XTF9mZVdDUzhLZ2VIcktPT0MyWG5ISmZ2N3RCY2d2V1hxY0xtbW81NG1KRElDNktJVV96RUF3SVlXbnlGU0F4V3ZHS254SFpIektIUjNFeDlZRG03Zm52S0I3WjhDaXpsVXg1TEZTWk1xbWdOT0VCQk96Ql95MWU0SEJadFRjdFBZSi1YWkdxek9VWE9u?oc=5",
+          "inline": false
+        },
+        {
+          "name": "إيقاف لاعب Rocket League \"Kofyr\" حتى نهاية 2027 بعد اتهامات بسوء سلوك جنسي في بطولة RLCS العالمية",
+          "value": "القرار يرسل رسالة صارمة بشأن المساءلة المهنية داخل الإيسبورتس، ويضع الأندية والرعاة أمام ضغط أكبر لتشديد مدونات السلوك في الفعاليات الكبرى.\nhttps://news.google.com/rss/articles/CBMihgFBVV95cUxNVGUwMUlnekRZS25IdUZTYlJaeWFfRExTbXczbUpxTThaVUJFOU5fd2JXcjV0MEpCSTNSSGM4a1dySzN1MG5XbzdwZnA5eTczdnliWm01cENMaTNhaDZ1SFVJNHRUSk11M2NCQUVVcXMxMVZ6bl9scWlELTllSm5DWW9UX0doQQ?oc=5",
+          "inline": false
+        },
+        {
+          "name": "Esports Awards تكشف الموجة الثانية من مرشحي نسخة 2026 قبل حفل ميامي في نوفمبر",
+          "value": "القائمة الموسّعة لفئات المنظمات والفرق والرعاة التجاريين تعكس نضج سوق الشراكات في الصناعة قبيل موسم التصويت العام الذي يستمر حتى 10 نوفمبر.\nhttps://news.google.com/rss/articles/CBMiigFBVV95cUxQS0FNTDdXVTVEQms4N09DSU1pdFhJRkVaelFyUjVjcEw4STA4ekVwbndQeWlMZzZlbDVUZjZ2OXNsSDFoSUFzbGdiTHlocGlhbm9wLURxQXlydDdCNUp5LWthWmVaUWlmOHBDX2ZhRG1WTU9PUTFMWnhscEM3RnlXeVRJYzZrN3hQaUE?oc=5",
+          "inline": false
+        },
+        {
+          "name": "Gentle Mates تعود إلى الواجهة التنافسية باتفاق مبدئي مع Martin \"MAGNUM\" Penkov ضمن VCT EMEA لموسم 2027",
+          "value": "عودة المنظمة الفرنسية بعد انسحابها السابق من CS2 بسبب ارتفاع التكاليف ومحدودية الرعاية تُظهر كيف تعيد الأندية توزيع استثماراتها نحو الألعاب الأكثر جذباً للرعاة التجاريين.\nhttps://news.google.com/rss/articles/CBMiowFBVV95cUxNWXppUjdkb0J1RDQ0ODhJX1ZsdDItZlhzZFRERlV2M3VmcDJlY0l2YmxEMFhlU3hiUTEtcVhwODRuYmF0ZUdTUlhOV3h1STJ2bHZmWWlJMFlGQTNsRm4tSWVPMWpydDhiQjBka1hURDFWYm40NzctQk1KM1NCS056blVMNFNhWlp6dTlLQnNHTHdpVnYzY2EwRWMzOTZiLVp1R0ow?oc=5",
+          "inline": false
+        },
+        {
+          "name": "VALORANT Champions 2026 في شنغهاي يسجّل ذروة مشاهدة عند 695 ألف متفرج مع تأهل 100 Thieves وTeam Vitality لدور الإقصاء",
+          "value": "الرقم القياسي يؤكد الزخم التجاري لعلامة VCT قبيل دخولها هيكلية تعاقدية جديدة في 2027، ما يرفع من قيمة حقوق البث والرعاة المرتبطين بالبطولة.\nhttps://news.google.com/rss/articles/CBMihAFBVV95cUxQQ0t3a2tYMjZnblcyZGRza2tub1QtUC1sdERDc1dLRkg2UVh5aWNqZTVvQWo4LVhIS0ROTlRNaDdYeDZCQmNhVDFZRS1DbFhMZXB2ZFQ1MlBfVzd5eU94WnBsZDFYc2FuOVBPbGRZU21YeERfX1RzTDIzYVZyZDNnc1JrWlk?oc=5\nhttps://news.google.com/rss/articles/CBMiogFBVV95cUxPeERrUm1Uc0tyeHA0M1NpNGt0UTBrXzBpTGM4UmlmcnRhc29uT2tVYVRkeU9sRW51UzU3TXVLZmlKT05SR2xHN0dvSktRbFdwRjZvSzdZbEp1SmNTTVZQTXpaZVlfdXdzOWhyYzJQbVdPOFl4S3lCUGJ5QmV4RXdyZ0t6ZnJhTE9uU3BmUjg0MEF0ckJEM29DcnlmSjF0eldYMkHSAaoBQVVfeXFMTjJMbTRWOXZaTngyMTJTRnFYbGtRM0NuOGdBRTZOMEdlaTRaLXJJU1hrLWxJZXBReEZ4d1gzQjd3N3lUd3BubENmbFpQQjhWSTVSTEtXTG5kd2pTX3JhdlRRbzIwSEZyUzdic09IcjFkN3VnYl9UYnZmQ1J4WUxlaGxQcHJ0alhpemp6QzdvRGRQdnEwRm13b2h0Y0dUcy0xY2RGSkxwcXQza0E?oc=5",
+          "inline": false
+        },
+        {
+          "name": "📈 اتجاه الفترة",
+          "value": "هذه الفترة جمعت بين ترسيخ الشرعية الأولمبية للرياضات الإلكترونية (ذهبية Mu Xinyue التاريخية ومشاركة منتخبات عربية مثل الأردن في آسياد)، وتصاعد قضايا الحوكمة والمساءلة المهنية (حظر Kofyr)، إلى جانب نشاط تجاري متصاعد قبيل موسم الجوائز (Esports Awards في ميامي) وإعادة توزيع استثمارات الرعاية بين الألعاب كما في عودة Gentle Mates عبر VALORANT، وسط أرقام مشاهدة قياسية تعزز قيمة حقوق البث.",
+          "inline": false
+        }
+      ],
+      "footer": {
+        "text": "GG Esports Briefing • 2026-10-01 • 05:20 UTC"
+      }
+    }
+  ]
+}
