@@ -1,0 +1,39 @@
+{
+  "embeds": [
+    {
+      "title": "🧠 موجز الايسبورتس",
+      "color": 5793266,
+      "description": "تحليل أعمق لأبرز صفقات الرعاية والاستثمار وتحركات الأعمال في الرياضات الإلكترونية، مع تركيز خاص على منطقة الخليج والشرق الأوسط.",
+      "fields": [
+        {
+          "name": "🇸🇦 كأس العالم للرياضات الإلكترونية 2027 يعود إلى الرياض بصفقات نشر ضخمة",
+          "value": "تأكيد عودة بطولة Counter-Strike 2 لنسخة 2027 من كأس العالم للرياضات الإلكترونية (Esports World Cup) في الرياض بجائزة مالية قدرها 2 مليون دولار، إلى جانب اتفاقيات متعددة السنوات مع Activision Blizzard وRiot Games وElectronic Arts وTencent وMOONTON وCapcom وKRAFTON، يرسّخ مكانة السعودية كشريك تعاقدي دائم لكبرى شركات الألعاب وليس مجرد مستضيف موسمي للبطولات.\n🔗 https://esportsworldcup.com/en/news/counter-strike-2-returns-to-ewc-2027",
+          "inline": false
+        },
+        {
+          "name": "🤝 Qiddiya شريكاً رسمياً لدوري MPL MENA بعقد خمس سنوات",
+          "value": "توقيع Qiddiya City اتفاقية شراكة رسمية مدتها خمس سنوات مع دوري Mobile Legends: Bang Bang في الشرق الأوسط وشمال إفريقيا (MPL MENA)، عقب موسم حقق رقماً قياسياً بأكثر من 91 ألف مشاهد متزامن، يُظهر تمدد رأس المال الخليجي من استضافة البطولات إلى شراكات تشغيلية طويلة الأمد في قطاع ألعاب الجوال سريع النمو بالمنطقة.\n🔗 https://www.pocketgamer.biz/qiddiya-city-signs-five-year-partnership-with-mpl-mena/",
+          "inline": false
+        },
+        {
+          "name": "💰 Fnatic لا تزال تبحث عن مشترٍ بتقييم 100 مليون دولار",
+          "value": "منذ تقرير Sky News في ديسمبر الماضي عن استكشاف Fnatic لصفقة بيع أو استثمار بتقييم نحو 100 مليون دولار عبر مستشاري Oakwell Advisory، لم تظهر أي صفقة نهائية حتى الآن رغم اقتراب الشركة من تحقيق التعادل المالي، ما يبقي أحد أبرز أسماء الرياضات الإلكترونية التاريخية معلقاً في سوق الاستحواذ.\n🔗 https://www.dust2.us/news/68937/media-fnatic-hires-advisory-company-to-explore-offers-for-100m-sale-of-organization",
+          "inline": false
+        },
+        {
+          "name": "💥 OG Esports تفكك تشكيلة Dota 2 بعد خروج مخيب من The International 2026",
+          "value": "رحيل ثلاثة لاعبين (Yopaj وRaven وTIMS) عن OG Esports عقب خروج الفريق من The International 2026 بترتيب 14-15، يترك الفريق التاريخي بلاعبين فقط قبل الموسم الجديد، ويضاف إلى موجة تفكيك تشكيلات Dota 2 التي شملت أيضاً Team Falcons وMOUZ، ما يعكس حجم الاضطراب المالي والتنافسي الذي يعقب كل بطولة كبرى في اللعبة.\n🔗 https://www.gosugamers.net/dota2/news/79138-og-esports-part-ways-with-yopaj-raven-and-tims-ahead-of-the-2026-2027-competitive-season",
+          "inline": false
+        },
+        {
+          "name": "📈 اتجاه الفترة",
+          "value": "تتقاطع في هذه الفترة موجتان متوازيتان: من جهة، استمرار تغلغل رأس المال الخليجي في البنية التحتية للدوريات عبر عقود طويلة الأمد (عودة EWC للرياض، وشراكة Qiddiya مع MPL MENA)، ومن جهة أخرى موجة تفكيك وإعادة بناء واسعة لتشكيلات الفرق في Dota 2 عقب The International 2026، في وقت لا تزال فيه صفقات الاستحواذ الكبرى مثل Fnatic معلّقة دون حسم.",
+          "inline": false
+        }
+      ],
+      "footer": {
+        "text": "GG Esports Briefing • 2026-10-08 21:22 UTC"
+      }
+    }
+  ]
+}
