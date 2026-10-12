@@ -1,0 +1,27 @@
+{
+  "username": "GG Esports Briefing",
+  "embeds": [
+    {
+      "title": "🧠 موجز الايسبورتس",
+      "color": 5793266,
+      "fields": [
+        {
+          "name": "🇸🇦 تقارير: Team Falcons تسعى لتكون أول ممثل مُعتمد لمنطقة MENA في نظام شراكة VCT الجديد",
+          "value": "ذكرت تقارير غير مؤكدة رسميًا (أوائل أغسطس) أن مؤسسة Team Falcons السعودية تقدّمت بطلب للحصول على مقعد في برنامج شراكة VALORANT Champions Tour الجديد، وفي حال قبولها ستكون الممثل الدائم الوحيد لمنطقة MENA بدل الاعتماد على التأهل الموسمي عبر VCT MENA League التي يتصدرها الفريق حاليًا باللقب.\n**لماذا يهم:** مقعد شراكة دائم يعني عائدات ثابتة وضمانات تجارية طويلة الأمد لـ Falcons، لكن Riot لم يؤكد الخبر بعد، وتُطرح تساؤلات حول مدى قدرة الفريق على تجاوز فحوصات الشفافية المالية والملكية التي تطبّقها الشركة على الجهات المدعومة من صناديق سيادية.\n[المصدر](https://esportnow.gg/valorant/news/is-team-falcons-joining-vct-new-valorant-rumors)"
+        },
+        {
+          "name": "💰 تصحيح: هل تجاوزت Vitality فعليًا NAVI كأغنى فريق في تاريخ Counter-Strike؟",
+          "value": "انتشر عنوان يفيد بأن Team Vitality تجاوزت Natus Vincere (NAVI) كأغنى فريق في تاريخ Counter-Strike، لكن بيانات Esports Charts حتى إبريل 2026 تضع NAVI في الصدارة بنحو 12.4 مليون دولار من إجمالي الجوائز، تليها Astralis بنحو 10.83 مليون، بينما تحتل Vitality المركز الثالث بنحو 10.37 مليون دولار فقط — أي أنها تقترب من تجاوز Astralis للمركز الثاني، لا NAVI للصدارة.\n**لماذا يهم:** يوضح الفارق بين العنوان والأرقام الفعلية أهمية التحقق من مصادر البيانات الأولية (كـ Esports Charts) قبل تداول عناوين مالية 'قياسية'، خصوصًا أن منهجيات القياس (الجوائز فقط أو الإيرادات الكاملة) تختلف بشكل كبير بين المصادر.\n[المصدر الأول](https://news.google.com/rss/articles/CBMikwFBVV95cUxQWWQxQTJSeG9pXzY2WnR4THVJN3VkVTRmNmQ5LVQ0MGFMRzhsQnZkZExkRXFqRGU3UlBfZFRNc3hWSUYyeG9MN2U2eHNaU04zeE5MWEsyaDhDUlN4QUpiS2ZYQXFXQ1N6SmJPc2phMG1BcjRib2ZEZFRZVUEwTTBtVFJ3dk1GbkRfMzlrZV9zcndKX3c?oc=5) · [المصدر الثاني](https://community.skin.club/en/news/top-10-richest-counter-strike-teams-navi-lead)"
+        }
+      ],
+      "footer": {
+        "text": "GG Esports Briefing | 2026-10-12 - 13:23 UTC"
+      },
+      "timestamp": "2026-10-12T13:23:38.846887+00:00"
+    },
+    {
+      "description": "**اتجاه الفترة:** في نافذة هادئة نسبيًا على صفقات الرعاية الجديدة خلال الساعات الثماني الماضية، يبرز نمطان متوازيان: تحرك مؤسسات الخليج، وعلى رأسها Falcons، خطوة إضافية نحو تثبيت حضورها البنيوي الدائم في أكبر دوريات العالم بدل الاعتماد على التأهل الموسمي فقط، في وقت يستوجب الحذر من عناوين الأرقام المالية 'القياسية' المتداولة في المشهد الغربي للعبة قبل التحقق منها من مصادرها الأساسية.",
+      "color": 5793266
+    }
+  ]
+}
