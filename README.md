@@ -18,3 +18,7 @@ See `OUTBOX.md` for how the outbox delivery pipeline works.
   (free Google Translate gtx endpoint, MyMemory fallback) so the news can
   be read at a glance without opening the link; already-Arabic items are
   left untouched, and any translation failure falls back to English.
+- 2026-10-13: General newspapers (e.g. الشرق الأوسط, اليوم السابع) are no
+  longer hard-blocked by source. Their items now pass through the same
+  esports-relevance and freshness gates as any other source, so a general
+  paper's esports article is posted if and only if it clears those gates.
