@@ -85,26 +85,6 @@ def is_relevant(text):
     return any(term in t for term in COMPETITIVE_TERMS)
 
 
-SOURCE_BLOCKLIST = [
-    "الشرق الأوسط", "aawsat", "asharq",
-    "بالبلدي", "صدى البلد", "sadaelbalad", "el balad", "elbalad",
-    "اليوم السابع", "youm7",
-    "المصري اليوم", "almasry",
-    "الأهرام", "ahram",
-    "سبوتنيك", "sputnik",
-    "روسيا اليوم", "rt arabic",
-    "اندبندنت", "independent arabia",
-    "العين الإخبارية",
-    "المصدر",
-    "مصراوي", "masrawy",
-]
-
-
-def is_blocked_source(source_name, title, summary):
-    text = f"{source_name or ''} {title or ''} {summary or ''}".lower()
-    return any(term in text for term in SOURCE_BLOCKLIST)
-
-
 REGION_TERMS_EN = [
     "jordan", "jordanian", "amman", "saudi", "arabia", "ksa", "riyadh", "jeddah", "gamers8", "uae",
     "emirati", "dubai", "abu dhabi", "qatar", "qatari", "doha", "kuwait", "kuwaiti", "iraq", "iraqi",
@@ -359,9 +339,6 @@ def collect_candidates(url, now_utc):
             continue
         if is_match_result(text):
             print(f"SKIP_MATCH {title}")
-            continue
-        if is_blocked_source(source, title, summary_text):
-            print(f"SKIP_SOURCE {title}")
             continue
         if any(term in text.lower() for term in EXCLUDE_TERMS):
             print(f"SKIP_IRRELEVANT {title}")

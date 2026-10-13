@@ -220,6 +220,27 @@ class DecodeGoogleNewsUrlTest(unittest.TestCase):
         self.assertEqual(result, real_url)
 
 
+class GeneralNewspaperSourceTest(unittest.TestCase):
+    """General newspapers (e.g. الشرق الأوسط) are no longer source-blocked;
+    the esports-relevance filter is the only gatekeeper for their items."""
+
+    def test_source_blocklist_removed(self):
+        self.assertFalse(hasattr(news, "SOURCE_BLOCKLIST"))
+        self.assertFalse(hasattr(news, "is_blocked_source"))
+
+    def test_general_paper_esports_item_passes_relevance_filter(self):
+        text = "الشرق الأوسط: فريق فالورانت يتأهل إلى بطولة العالم للرياضات الإلكترونية"
+        self.assertTrue(news.is_relevant(text))
+
+    def test_general_paper_non_esports_item_still_fails_relevance_filter(self):
+        text = "الشرق الأوسط: الحكومة تعلن عن ميزانية جديدة للعام المقبل"
+        self.assertFalse(news.is_relevant(text))
+
+    def test_general_paper_betting_item_still_excluded(self):
+        text = "aawsat: esports betting odds and predictions for the grand final"
+        self.assertFalse(news.is_relevant(text))
+
+
 class ParseGtxTest(unittest.TestCase):
     def test_parses_single_segment(self):
         self.assertEqual(
