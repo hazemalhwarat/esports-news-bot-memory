@@ -1,0 +1,39 @@
+{
+  "embeds": [
+    {
+      "title": "🧠 موجز الايسبورتس",
+      "color": 4329515,
+      "description": "تحليل مُعمّق لأهم تطورات صناعة الرياضات الإلكترونية خلال الساعات الثماني الماضية، بتركيز خاص على الرعايات والاستثمارات وصفقات الأعمال.",
+      "fields": [
+        {
+          "name": "🏛️ الاتحاد الدولي للرياضات الإلكترونية (IESF) يطرح خطة ليصبح الجهة المرخّصة لحوكمة الرياضات الإلكترونية عالميًا",
+          "value": "الخطة، التي عرضها الأمين العام Boban Totovski في منتدى سيول للتراث الأولمبي 2026، تضع IESF في صراع مباشر مع الاتحاد العالمي للرياضات الإلكترونية (GEF) ومؤسسة Esports World Cup المدعومة سعوديًا على من يملك صلاحية الاعتراف الأولمبي وتنظيم البطولات العالمية ومنح رخص الفرق الوطنية. لكن الخطة تتجاهل أن ناشري الألعاب (مثل Riot وValve) ما زالوا يملكون حقوق ألعابهم، ولم يتنازل أي منهم عن حوكمة رياضته الإلكترونية لجهة خارجية حتى الآن.\n[المصدر](https://win.gg/iesf-plan-for-esports-governance/)",
+          "inline": false
+        },
+        {
+          "name": "🎮 Riot Games تخفّض فرق VALORANT Champions Tour الشريكة من 10 إلى 8 لكل منطقة في 2027",
+          "value": "القرار يشمل جميع مناطق VCT (الأمريكتين، أوروبا، آسيا والمحيط الهادئ، والصين)، ويُلزم الأندية الحالية بالتقديم من جديد على عقود الشراكة بدل التجديد الآلي. في الصين تحديدًا، يتضمن نظام 2027 الجديد 8 فرق شريكة وفريقين زائرين ومقعدين عبر التصفيات المفتوحة، مع ترقّب عودة Weibo Gaming وبقاء XLG ضمن القائمة. الخطوة تعني خسارة محتملة لمقاعد مضمونة ودخل ثابت لأندية كبرى، وتعيد ترتيب موازين القوة المالية في أحد أهم اقتصاديات الرياضات الإلكترونية.\n[المصدر](https://www.strafe.com/news/read/riot-reducing-vct-partner-teams-to-eight-per-region-in-2027/)",
+          "inline": false
+        },
+        {
+          "name": "🇯🇴 سلطة منطقة العقبة الاقتصادية الخاصة تطلق استراتيجية الألعاب والرياضات الإلكترونية 2025-2027",
+          "value": "الاستراتيجية انطلقت برعاية الأمير عمر بن فيصل، رئيس الاتحاد الأردني للرياضات الإلكترونية، وتهدف لفتح مجالات استثمارية جديدة في الاقتصاد الرقمي والإبداعي وتثبيت العقبة كوجهة إقليمية رائدة للرياضات الإلكترونية والألعاب. الخطوة تؤكد اتساع دائرة الدول العربية التي تحذو حذو السعودية في ربط الرياضات الإلكترونية بالاستثمار الحكومي والسياحة الرقمية، وليس الاعتماد على الرعاية التجارية فقط.\n[المصدر](https://news.google.com/rss/articles/CBMiT0FVX3lxTE5jaUdOUFEzVkZoUURQQ3MzMHNkMGp5WE9ZSXEtaVNyX3IyZ0laOVJFcm9mNDQwaUNoUzRUVnJIRDFjcTFjT0QwTUpkNEJVOW8?oc=5)",
+          "inline": false
+        },
+        {
+          "name": "🦅 Team Falcons السعودي يتوّج بأوروبا في Rainbow Six Siege ويدخل بطولتين عالميتين كمرشح أول",
+          "value": "النادي السعودي حسم بطولة Road to Osaka الأوروبية لـRainbow Six Siege، بينما خرج منافسه الخليجي Twisted Minds على يد Virtus.pro في ربع نهائي دوري أوروبا-مينا. في موازاة ذلك، يدخل Falcons بطولة Thunderpick World Championship في مالطا كمرشح أول للقب، استعدادًا لـBLAST R6 Major في أوساكا (نفدت تذاكره بالكامل). هذا الحضور المتزامن في عدة بطولات كبرى يمنح النادي زخمًا تجاريًا يسهّل جذب رعاة وشراكات جديدة بعد موسم حافل بالألقاب.\n[المصدر](https://news.google.com/rss/articles/CBMivwFBVV95cUxNRGl6NnpoSTR1V3I1Z0lCUGxGS2wxWWx0MkhmUzZhekVueUcxZFNONHdYaXdqUWNQUlRoSEd3VUw4dU1UdldGUU5LYk9sYkFMSURqeVVmV3VMTXd2MTBlS1UxNG1FcllSaWZzdVhYM1FOM2dlYjdqM0tHb0l4Z2tEOXcyS3c0djRsbXlENFhTSlFINFM3SGZXa1hoa1FOSmhxeGRuYkR3Y2ZXa3J0RzhHcnhwWU5RSkppM2lmLXRhTdIBxwFBVV95cUxQNjh4ck5uRzBEMEw5X2VLczVQSWFULUxEdzMtanVTYzFaVDJnWUZ5R0RMSDQtbnRhaGdWM1RwNUlOVWMyREc2OGprTGZvbUtEeUpucHlQLVFWTmNiMzlLQ1dKTm4yNXZMM010Ymh5dVFmMXp3VWxOZDlRSUhyR21LYTczSURvUGxLakpmaHlMMEpuSTdySjAtdjBZQm5kVTBKVUNvNGVEQ01oMG40LWpwMmxNTW5SVFBYUW12TDQ1TS1EcWZTaTMw?oc=5)",
+          "inline": false
+        },
+        {
+          "name": "📈 اتجاه الفترة",
+          "value": "📈 اتجاه الفترة: تتسارع معركة الحوكمة في صناعة الرياضات الإلكترونية بين IESF وGEF ومؤسسة Esports World Cup السعودية على من يمتلك الشرعية العالمية. في موازاة ذلك، تتجه الأندية الغربية المتعثرة مادياً (كحالة Astralis) للاعتماد على مستثمرين خارجيين لتعويض خسائرها، بينما تستمر دول عربية مثل السعودية والأردن في ضخ استثمارات حكومية مباشرة في البنية التحتية والفرق والبطولات - ما يرسّخ تحوّل مركز الثقل المالي والسياسي في القطاع نحو الجهات السيادية والحكومية، بدل الرعاية التجارية التقليدية وحدها.",
+          "inline": false
+        }
+      ],
+      "footer": {
+        "text": "GG Esports Briefing | 2026-10-14 | 21:22 UTC"
+      }
+    }
+  ]
+}
