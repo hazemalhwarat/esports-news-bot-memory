@@ -1,0 +1,30 @@
+{
+  "embeds": [
+    {
+      "title": "🧠 موجز الايسبورتس",
+      "color": 4915330,
+      "fields": [
+        {
+          "name": "1. Riot Games تُعيد هيكلة VCT China: تقليص الشراكة إلى 8 فرق وخروج أربعة أندية من 2027",
+          "value": "تقارير (Sheep Esports) تفيد بأن Riot ستُخفّض عدد مقاعد الشراكة في VALORANT Champions Tour China من 10 إلى 8 ابتداءً من موسمي 2027-2028، مع دخول Xi Lai Gaming وWeibo Gaming وخروج FunPlus Phoenix وNova Esports وTitan Esports Club وWolves Esports من الشراكة. هذه أول إعادة هيكلة فعلية لدوري الشراكة الصيني منذ انطلاقه في 2023، وتأتي ضمن تقليص مماثل لعدد المقاعد في أقاليم أخرى من VCT — مؤشر على أن Riot تُعيد تسعير نموذج الفرنشايز بعد أول دورة شراكة كاملة.\nhttps://esports.gg/news/valorant/vct-china-partner-teams-2027/ | https://www.sheepesports.com/us/articles/sources-valorant-vct-china-2027-2028-partnership-teams-revealed/en"
+        },
+        {
+          "name": "2. Team Falcons: تمديد عقد m0NESY حتى 2030 مقابل شائعات عن ضيق مالي يهدد قسم CS2",
+          "value": "مدّدت Team Falcons السعودية عقد نجمها m0NESY حتى 2030 دون الإعلان عن القيمة المالية، في إشارة ثقة بمشروعها في CS2 بعد لقبي IEM Cologne وThunderpick. في المقابل، تحدّث المعلّق الروسي Vladislav \"harumi\" Radvilovich عن شائعات غير مؤكدة بشأن ضيق مالي قد يهدّد استمرار أقسام النادي، وذلك بعد أسابيع من إغلاق Falcons لقسمها في Dota 2 بذريعة \"إعادة التوجه الاستراتيجي\" — ما يجعل الصورة المالية لأحد أبرز الأندية الخليجية محل تساؤل رغم استمرار الاستثمار في النجوم.\nhttps://dotesports.com/counter-strike/news/team-falcons-m0nesy-contract-extension | https://esports.ru/counter-strike-2/news/slukh-falcons-mogut-ujti-iz-cs2/"
+        },
+        {
+          "name": "3. اقتصاد الحقائب الرقمية في VALORANT يتخطى 100 مليون دولار سنويًا لفرق VCT",
+          "value": "حقّقت حقيبة VALORANT Champions 2026 الرقمية أكثر من 20.7 مليون دولار خلال 3 ساعات فقط من إطلاقها على منصة Douyin الصينية، ضمن نموذج Riot الذي يوزّع 50% من صافي عائدات حقائب البطولات على 48 ناديًا شريكًا في VCT. بلغ إجمالي ما تقاسمته هذه الأندية خلال 2025 نحو 105.2 مليون دولار، أكثر من 86 مليونًا منها من السلع الرقمية وحدها — ما يرسّخ VALORANT كأحد أنضج نماذج تقاسم العائدات في صناعة الرياضات الإلكترونية.\nhttps://dotesports.com/general/news/valorant-champions-2026-bundle-sales | https://esports.gg/guides/valorant/how-does-valorant-esports-make-money/"
+        },
+        {
+          "name": "📈 اتجاه الفترة: مخاوف أمنية خليجية تُعيد رسم خريطة البطولات الكبرى في السعودية",
+          "value": "بعد انتقال Esports World Cup هذا العام من الرياض إلى باريس بسبب \"توترات الشرق الأوسط\"، وتأجيل Esports Nations Cup إلى 2027، جاءت هجمات الحوثيين على مطار الملك خالد الدولي في الرياض هذا الشهر لتدفع السعودية لتأجيل بطولة التنس Six Kings Slam إلى ديسمبر، وتأجيل/تعطيل نهائيات FIFAe World Cup 2026 (Rocket League) في جدة بعد انسحاب معظم المنتخبات المتأهلة. أربع بطولات كبرى تأثرت خلال أقل من 6 أشهر — نمط يضع طموح المملكة لاستضافة الرياضات الإلكترونية العالمية تحت ضغط أمني إقليمي حقيقي، ويستحق ترقّب أثره على فعاليات قادمة مثل Esports World Cup 2027 وGamers8.\nhttps://europeangaming.eu/portal/latest-news/2026/05/28/205403/esports-world-cup-2026-moves-to-paris-as-middle-east-conflict-forces-riyadh-exit/ | https://esports.gg/news/esports/esports-nations-cup-postponed/ | https://www.khaleejtimes.com/world/gulf/saudi-arabia-postpones-exhibition-six-kings-slam-tennis-tournament-houthi-attacks"
+        }
+      ],
+      "footer": {
+        "text": "2026-10-16 | 21:24 UTC"
+      },
+      "timestamp": "2026-10-16T21:24:31.022668+00:00"
+    }
+  ]
+}
