@@ -40,8 +40,8 @@ CHUNK_SIZE = 10
 CHUNK_SLEEP_SECONDS = 1.2
 SENT_ITEMS_MAX_AGE_DAYS = 10
 MIN_AGE_HOURS = -1
-MAX_AGE_HOURS = 12
-MAX_AGE_HOURS_AR = 6
+MAX_AGE_HOURS = 16
+MAX_AGE_HOURS_AR = 10
 FOOTER_TEXT = "GG Esports Watch"
 IMAGE_FETCH_TIMEOUT = 6
 NETWORK_FETCH_MAX_PER_RUN = 50
@@ -196,6 +196,33 @@ QUERIES = [
     "esports player transfer OR signing OR retires",
     "esports team new roster OR lineup OR benches OR signs",
     "esports team qualifies for OR advances to OR eliminated from tournament",
+    # PUBG Mobile + Arab/MENA focus
+    "PUBG Mobile esports",
+    "PUBG Mobile PMGC",
+    "PUBG Mobile PMSL EMEA",
+    "PUBG Mobile PMPL MEA",
+    "PUBG Mobile PMPL Arabia",
+    "PUBG Mobile PMWC",
+    "PUBG Mobile roster OR signing OR transfer",
+    "PUBG Mobile Arab team",
+    "PUBG Mobile MENA",
+    "PUBG Mobile Saudi OR Jordan OR UAE OR Egypt OR Kuwait OR Iraq",
+    "Twisted Minds PUBG Mobile",
+    "Nigma Galaxy PUBG Mobile",
+    "Geekay Esports PUBG Mobile",
+    "S2G Esports PUBG Mobile",
+    "Team Falcons PUBG Mobile",
+    "Alpha7 Esports PUBG Mobile",
+    "Yalla Esports PUBG Mobile",
+    "PUBG Mobile Arab player",
+    # General volume-boost queries
+    "esports tournament results",
+    "esports roster move OR signing",
+    "esports Arab team",
+    "esports MENA tournament",
+    # Social-announcement-adjacent (via news sites, no direct scraping)
+    "PUBG Mobile roster announcement",
+    "esports team announcement MENA",
 ]
 
 ARABIC_QUERIES = [
@@ -209,6 +236,15 @@ ARABIC_QUERIES = [
     "رياضات إلكترونية عربي بطولة",
     "كأس العالم للرياضات الإلكترونية",
     "قيمرز8",
+    "ببجي موبايل بطولة",
+    "ببجي موبايل فريق",
+    "ببجي موبايل لاعب",
+    "ببجي موبايل PMPL",
+    "ببجي موبايل PMSL",
+    "بطولة ببجي موبايل العربية",
+    "تويستد مايندز ببجي",
+    "فالكونز ببجي موبايل",
+    "نيجما جالاكسي ببجي",
 ]
 
 DIRECT_FEEDS = [
@@ -222,7 +258,8 @@ DIRECT_FEEDS = [
 
 
 def build_google_news_url(query, locale="en"):
-    q = f"{query} when:12h"
+    window_hours = MAX_AGE_HOURS_AR if locale == "ar" else MAX_AGE_HOURS
+    q = f"{query} when:{window_hours}h"
     enc = urllib.parse.quote(q, safe="")
     if locale == "ar":
         return f"https://news.google.com/rss/search?q={enc}&hl=ar&gl=JO&ceid=JO:ar"

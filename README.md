@@ -22,3 +22,10 @@ See `OUTBOX.md` for how the outbox delivery pipeline works.
   longer hard-blocked by source. Their items now pass through the same
   esports-relevance and freshness gates as any other source, so a general
   paper's esports article is posted if and only if it clears those gates.
+- 2026-10-19: Added PUBG Mobile + Arab/MENA-focused Google News queries
+  (teams, players, tournaments, roster announcements) to both the English
+  and Arabic query lists, and modestly widened the freshness windows
+  (`MAX_AGE_HOURS` 12→16, `MAX_AGE_HOURS_AR` 6→10, with the Google News
+  `when:` search window now tracking those constants) to raise overall
+  news volume without weakening the existing relevance/exclude/dedup
+  filters.
