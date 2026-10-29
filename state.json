@@ -1,456 +1,6 @@
 {
   "sent_items": [
     {
-      "normalized_title": "esports world cup announces new qualifier program for 2027 dot esports",
-      "title": "Esports World Cup announces new qualifier program for 2027 - Dot Esports",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNR19WT3hIT0l1ZXJ2WEVrYlhudmk0OWtLVmlDYVlVTTdMRG9iZWJ1cDFHbjhJRlQyVHdrY1JfaElMNU5LbDFsUTFqOGpSdVlBY21TN3lWempzNktRWmpNWThwRW1YZzJDcFprd01YUEJ2VG9wa3ZPSWVnbkd3REdPb05sNEQ1VUhqNmNneldJSldSUkNrVTJQWEVPRE5LdDFJcncwZDFfdw?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "الجامعة الأردنية فرع العقبة تستضيف بطولة zainesports للجامعات جريدة الدستور",
-      "title": "الجامعة الأردنية فرع العقبة تستضيف بطولة ZainEsports للجامعات - جريدة الدستور",
-      "url": "https://news.google.com/rss/articles/CBMixgNBVV95cUxNYVlQVXFOcEhKRjZ2MVRMbGZYcDJWRks2RmgxQUZBZmNtM1BVYlRmUFZaXzFOcHdCUHplMVY2Y2lwaGlhRUNWNVZlSWNMLVN4em1scGtfMTliRXZ5RndKdWZTVmxIVTBFbGREV3A5OXdwTEpqZUJEQUViaHJqb0lJeG9yUHZhUzZscGM3Nl81T1o4cFhLRmlCSDJsUHhkdkxUSndrMEE5aFBHcjBCRWFpRHg1eGFyYzEyRFQwRU5VaktyREJyUDA2ZGJsd3BJODd5eFZuOTNuRHlyWDB3NDQ4b1ZzWHg0czVVUGF1cTZWNTRubzVtUGpVa29pWl9ub0NuVjlnX0M5X2c3MDYxMGZhRnBmZGlhVjFzUEVWMEZyUzM0N2pkYVNjbUhpTDV1UEdRYUEzaEs1S0tWZnJKTFNSSTVuODFIT1hIMmNYdEZUemUtMUtYSkxwODcwZFJrWXg5MzRrTHhlZHBsb0trUm4wa2E5ODVhY0xXdTJoMlJlUzcwb1JDVkdjeHlNOE1GZDZVaWVqYUdzb1d3WURHR1FhUjFlampoZ0lISjBhQ0E5QVFCLUMxdi1GNmtJY3RodnFidndWTFBB?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "مدينة باك نينه مستعدة لاستضافة بطولات الرياضات الإلكترونية vietnamvn",
-      "title": "مدينة باك نينه مستعدة لاستضافة بطولات الرياضات الإلكترونية. - Vietnam.vn",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOdVYzNjh5djBxTlJ5RUdJRVI1Rk1jVDBPMUt5TVdnRzJ6Y000WHJ1Q2FvYzYxc3JNbnVwNXFXZFVVSDY4WnpvaDhhNzh0eEwtV0Zta05EeFpFTkcwTm1CZldwM3NzT0FEV2NQSHg1NDJWNkFXa05HNUJzcEdaSEdURVRqa1U3QUd4T2c?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "league of legends virtual kpop group kda reemerge with new music video ign",
-      "title": "League of Legends Virtual K-Pop Group K/DA Reemerge With New Music Video - IGN",
-      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQa2F5aGRQVXVDZjZSNHZTaE9JWkJjS1Z0OWlCaEtUTzczZ0pRbDROdHpoR0hLd2pzQXVwWDg2bXRDUXd4WE9YV2hNdU1qejFTanNscUJxMnhlUEdfUTZJQmJDVXlUeG04MDlaYnNCVmhaT3kza3pCNDlqTFNvX1A4QVptRDNScGRDa0J2enlIODFsVVdBX1hCQm9UMFNoRTdsZ1dkSDRUQV91OUVkS241Z0M2enFVT2ZGbG5KQnhtZFVoV0E0NWxBam1vRjc4WmVUSTRIdFctSHdDWk5rMzJDeHNSVHpHRy1adWJfSDRSaG9jMDhf?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "global esports ceo announce the end of their esports operation sheep esports",
-      "title": "Global Esports CEO announce the end of their esports operation - Sheep Esports",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRFUyeG0zX3V0cEFFZ2cxVmwwLTA0UWo5d3VPNlJKSl8zSWJFSEppeXhIdXBiU0oyc014SGZnR0tmNXItenlfZ0dpZW9yZHI3NVotTjl1NFlsUEFUem9vUUp2MURhcmlzNno5TkV3a3lJMmZYc2tPeS14NFBfcGFiWEVBYmlLRGZTN1lMamtPcVhRcEN5OHJjN3pzRFcyLVZCQXJqQndCTmcxUQ?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "karmine corp survive the worlds playins while mvk become the surprise of the bracket earlygame",
-      "title": "Karmine Corp Survive The Worlds Play-Ins – While MVK Become The Surprise Of The Bracket - EarlyGame",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNU3BmMTE2RXBTRWVVNzdSTjRJRXktRFlTQVJBU2xqQ2JvMG0ybXBadW9qdnZmWER3WjJzUTBvMk5FRG5vUnR1Ykc4T3lpZkZ2bGU1M1NjSmxKS25vTnNhVjJQb1A0enNWcFZaSnk5NDJJbHJxalZTUjBNeERKclBJNE0ydUI4N1dYTUtoRVVfQkZvWUFVQjh0bWNBM1RwdGFOYzVDZUthbUR0amZ0ZXJtMkE5ZWhScEk?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "sources 100 thieves have been selected as a vct americas partner team for the 20272028 cycle sheep esports",
-      "title": "Sources: 100 Thieves have been selected as a VCT Americas partner team for the 2027-2028 cycle - Sheep Esports",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNTG9TbGJVUDF6OEZGYjBWZFZnUVY4QU44ekwxV0pKZzN0NFB3UmFpQWJydXptYW9YeDF0dnNyTTA5ajlST05JRlg4Wmhid3ZORTBpMTZnRTY5SnRPTzlaYTMyVlR4dFQ0MGpMSVdsTWh6amQ4OGJjZGlDWmpfU1NtXzhhQ2hDaUNCNGhwWHhETEdvNUw4VGxoSUQ3WWg0YnpiLWg0OGlwc1lvanN0T1NSaVRQbmxCM3Z6QU8teTRMaDM2WWlRaTQteUk1Yloxcm5UT2p3?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "how to get brawl stars free vince box unlock new brawler sportsdunia",
-      "title": "How to Get Brawl Stars Free Vince Box: Unlock New Brawler - Sportsdunia",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE16UVFEeEtXbU5ncHVURlhpaWlITUJOcHFLWGJuUk9OaldlbllCcjN0WHREdlE0Z25vQ2R1YXJjdXNnRHFkQ21ickktdGRJMmlXYlpYNU9fMjhHd2xUY293Q3hLc1dpNUN0Zjd1cHFzcXhNa01vUGtlQU5FTHM?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "cs2 pro aleksib facing suspended prison sentence over alleged tax fraud dexerto",
-      "title": "CS2 pro Aleksib facing suspended prison sentence over alleged tax fraud - Dexerto",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQSnpFMktaWUNSNzRZR3ZnR2R3Qm9oMXlMcFNYdmpkRjRFMU5CZGtxSE45bk9TMmxCSldhZEpXdE5xcXZiOFlsTmlNWjltSnloajVOaE5xb0VTYTNlNnh2YS13TXZnbDZhZFd2eVdmb0sweW44ZFVCZldNYVZHb0NldzRpbjhmZ2lpWFo5WVJfa3FpU1pYMnNBNmt5c3hWcEtmQWN6LWdtblZERzBocFBSNnJaSUJTNnllMGNOT2pB?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "worlds 2026 playin peaks at 102 million esports charts",
-      "title": "Worlds 2026 Play-In peaks at 1.02 million - Esports Charts",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5xVzFqb09sMmhmdk40R2dNeGhrQkEyT2NJS0lVbmZ3cDk5UDlaZkFic2NkQU9NeU1mRGdmMlJPV3gtRmhlNlZVdnR0X3c4OGx1SDNMS0liNXowNkY2bDlPOU5wVjNMSTg?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "these gaming gauntlets have builtin heaters to keep your hands warm",
-      "title": "These “gaming gauntlets” have built-in heaters to keep your hands warm",
-      "url": "https://www.dexerto.com/gaming/these-gaming-gauntlets-have-built-in-heaters-to-keep-your-hands-warm-3419965/",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "zeta division have been selected as a vct pacific partner team for the 20272028 cycle sheep esports",
-      "title": "ZETA Division have been selected as a VCT Pacific partner team for the 2027–2028 cycle - Sheep Esports",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQeDJlNHhUU2ZDYTEzUnV6QXlkQktCbnZQUjVtVGxYTFVoZmJEclpLMkJCYzFCaFh4SkJ0a2g3bGRGV2tGb0JqdjU1UGh1X2k3VEY4TjlmWkEwV19BbTJOeGgzNW1TSEN2MWQ4b21kS0ljcXRTSk5OOENwRTkyQmtpX000RURQSTNtT2VZR0Q5ckRuVnZJUW93M1A3U2g3ZUZCZXNfTlVocFJfY0YwQmpGeVdRcVoyNjBuLUxrVWNOYnZjWEJlbVdTT3hn?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "how esports is opening doors for south africas next generation ewn",
-      "title": "How Esports is opening doors for South Africa's next generation - EWN",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNSDJRZTJEcUNrYW9vSzZFU3JwYzJfWnhnTWEwdC15U18wMnFxc3d4Ym5Ld0xEeXpLeEdGWTE2WnhLNVpPU00wVTJIajZwOHRaeE5yTGVmZG54U3NNRXdteUtfdDYyWkFrVEJmbXpJMUxlWjZHWlZfaWY0SF9uU0c4UFF5QklES3pGbHpseTNxQUh3TGduLU5FZTdQSQ?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "s8ul esports crowned champions of bmsd 2026 and kic india qualifier set to represent india at two global tournaments india education diary",
-      "title": "S8UL Esports crowned champions of BMSD 2026 and KIC India qualifier; set to represent India at two global tournaments - India Education Diary",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPZWowYVRNTTJkaHZVZFFZeVVZbjhWZ3FBNmlMRkk5RTZrLUt5Y0R4c1QyLVZxX0RyQWNXVzJrZjNHUzVLUXo2Z1JOMzRZdE0wUkdzTG4wNmF6Qm1XZThPVmJIbXFQVnFGakdMUHBFUFJydGZXX2l4c0NPZGY4NnlEMUNLX3d0YVhINnJMMDNpdVJqUk8yTS1ScnJnaFNwUUU3SHc3OVZhalJiZVNVNEFCamhNWjhQRkVSQ0JUaTY4d1p2TkoyZnJ3NmtjeVp3SW96Q2ZBeWI1QkF0aEQtZVNqOXlR?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "ffws 2026 global finals prize pool distribution and groups announced sportskeeda",
-      "title": "FFWS 2026 Global Finals: Prize pool distribution and groups announced - Sportskeeda",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOOGpfUnVqZjdJc2ZnOTBzRUg0UXVXMHNWVGdvdEk2MlNldklNYXFQM1p3ZjJ4dXQxN2pJMzB3eEVxQTJCaEtEcUtoMl9Xc3U4M2owWGRBSGpxZVVWOHdMMkY1VFNyeW15WVRnbVVSY0xHZnVRUXJEOWQ0MGRHQ251aEJBYnlSaXZSV3J4TE52ZGhjUWRvUDZwOGRDWkhxM0pHR0hpb0ZoMDd0RFU?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "furia captures retirement year trophy for fallen at thunderpick world championship 2026 insider gaming",
-      "title": "FURIA Captures Retirement Year Trophy for FalleN at Thunderpick World Championship 2026 - Insider Gaming",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOeWFweU5JSC03Z2pPa0hFUHNjNVQ2cUgya0JaZE0zTWF0UFVBMl92TXhFVW4wYVF3TmtXYVFhSmJqV2NhajdpSGNJOXNSR2R5dlN5Y2lsYklWQlhoa1pkai1TanozeEtKdkU1NEUwYjk1WVI2NEZoZHJhZmFDWDMwRTZpeUJGeF9wUzNuaU96R2hEY0xDSlJ2VFN5ZWJ5TjNFLS12bTZZVy1OMWhTb2gtelVrOVVpUQ?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "sources gentle mates have been selected as a vct emea partner team for the 20272028 cycle sheep esports",
-      "title": "Sources: Gentle Mates have been selected as a VCT EMEA partner team for the 2027-2028 cycle - Sheep Esports",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOUzVhaVJsTjl5a2o3MHB1ZnVJVjVNck1aZl9qWkJ6aUZBY1plOW5qdmY0UHVCazlfVUtXRTA4dks0cnJ1MzZuMDVxbFFyeF9rUnR5TnozTFp4MUtldVJYUEttcXpqVkR2aHozN2xSb215SWR4SWpuTWlGWHBqT0d4cXU4c21rZXRFMUhRYnl3TlZkMjZZZHl3Tk1ZRXhqcG9wUTc1TWxuVzdVaVRiLVVjbnYwUm11X1ZGdUEwcXpKMDE?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "cs2 pro aleksib facing suspended prison sentence over alleged tax fraud",
-      "title": "CS2 pro Aleksib facing suspended prison sentence over alleged tax fraud",
-      "url": "https://www.dexerto.com/counter-strike-2/cs2-pro-aleksib-facing-suspended-prison-sentence-over-alleged-tax-fraud-3419952/",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "call of duty modern warfare 4 players need to change this setting for a key advantage screenrant",
-      "title": "Call Of Duty: Modern Warfare 4 Players Need To Change This Setting For A Key Advantage - ScreenRant",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1vcm5zU1ZOMThfWlJxaURTNUNBREdRX0ZzaWNrTF9oWmVNZDRuVk12ZkozWFZ3dXVlU0RrRmM4bkJ5N21zaDBEdzdhX2ROM2daNmt5NlVlTWFOUkx1Mjh4dTB6aFZDV1ZoSVhTeXdBT1A1T0pENXRFeWNEanhRMDg?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "sources team liquid have been selected as a vct emea partner team for the 20272028 cycle sheep esports",
-      "title": "Sources: Team Liquid have been selected as a VCT EMEA partner team for the 2027-2028 cycle - Sheep Esports",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQenEyZER3ZUxheWRuSEFVdUo0SWx6bXZfdlE1bEtUWi1lWUx6Rk5TMU9yd0tfR0JacHltUUhDVWxOdHpLc0RXYnJiWFRCTmgwOE1CaVBneDUzYWhaYVVWQlZJMDB4UkZPNFB3LXdFcUdCaEVhbTl5VXdCelVwOEQ4UktVckpicXlJVElvRjZ4dnZSX1RPWURTSEFJWnZrRHZ1RzNQeXBkNlRBNXFYamd1bXdCX0tiazUzbVNtbzZteHAxcUR0YWc?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "all vct 2027 partner teams dot esports",
-      "title": "All VCT 2027 Partner teams - Dot Esports",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5CVXB5UHVpMVcwZVd0M0hadXlkeGNVd0g0dVhIeTR1U0YzTlZXUndPRkVDay0wX1Q2Zml1X21TaXlsTEFJWXhmWFFwT2swVXEwRGJnZzFQUkZpOURiaW4wTEhzZDh0eVhRcGp5ZENn?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "valorant champions 2026 loud win second title esports insider",
-      "title": "VALORANT Champions 2026: LOUD win second title - Esports Insider",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1qX3gyTjV4TjhDUlpyR1YzTUdyMkpLTDVSb3hJNHlVWFZ3UU5rLVlfVVFZdkNWSE5FODBQeUVNNjJYd3ZKOENxLUk5eW9ONE1aSUVWMjNmQ3FhYVhaRU1mMkNXdUlPZnNld24tUS1ROW5sckJ1Z3hmUQ?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "2026 project blender phase 2 schedule brackets results strafe strafe esports",
-      "title": "2026 Project Blender: Phase 2 — Schedule, Brackets & Results | Strafe - Strafe Esports",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9tclZZbWFOZU9xWWFHcXBwRjd5a1h4U3JMLW9HUjFzZFRGdmI2Mlo0UE5TQnBUZy1lMXZlM3FSelg4MVlpakd3STlSVHQxWWhqbVRYb3NfdGo5dlhrbmFyNVI2ZDFublVPY083a0d6M0oyUHc?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "2026 monster reloaded schedule brackets results strafe strafe esports",
-      "title": "2026 Monster Reloaded — Schedule, Brackets & Results | Strafe - Strafe Esports",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9ZNnFmLUItQU15TEwzVWtNVmdCY0tZc1lwSzYwLVB6alc3YW4yVHhsOVVKV1NnX21MNHV0aE8xS1B0RThUd3M0aVdtajVpSE5Jb2Z2M0pmaTE5NF9WUUx1Vm0tOHd2bzhOdnc?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "kda fans say firestarter was worth the sixyear wait as comeback racks up millions of views",
-      "title": "K/DA fans say ‘Firestarter’ was worth the six-year wait as comeback racks up millions of views",
-      "url": "https://www.dexerto.com/league-of-legends/k-da-fans-say-firestarter-was-worth-the-six-year-wait-as-comeback-racks-up-millions-of-views-3419932/",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "sources team vitality have been selected as a vct emea partner team for the 20272028 cycle sheep esports",
-      "title": "Sources: Team Vitality have been selected as a VCT EMEA partner team for the 2027-2028 cycle - Sheep Esports",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQVUU0RnJOVG5nZ0lLOFFVNXlnMG8taTZ6ZmJycjM3WUxuWHdvZC1lcFNETkNxZDFNbVoya1h4bHhYc2Q0bV9jZFYtMVV5OXBLMC0xbGlJSEpMX1FkZTZpTG9nM2thNmk3TkhxTXRZYUdRXzdONklXNDJPc3VEZHpXbVdMbWl2Tm1UMmJodTQ5TmgxYVpJaGI3Q3NrQ2ktZFQxODhJZVItbkdZX3NleHBIZTV1VW5RTW1Qam13M3BKbE5OYWJYdHZsVQ?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "worlds 2026 swiss stage draw confirmed after kc playins victory insider gaming",
-      "title": "Worlds 2026 Swiss Stage Draw Confirmed After KC Play-Ins Victory - Insider Gaming",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9YMi1SUlNDVzFqUXVjeHNvWkVvTUt0TEwtSUtuVUdSWi1lcHlJNElJU2pVTFRUUDJlUXRhQTA2R1M3bGlTTjhoQ2lLbGpKODlMMFNOdVJraTg1aEVYNGVqRmN3OXdvVjdpcWx3Z2hIN2VfbWNR?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "pgl cut 2028 calendar to six events as fissure head to georgia pleygg",
-      "title": "PGL cut 2028 calendar to six events as FISSURE head to Georgia - Pley.gg",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxObjc0VEdCNElrZEhwd3dvZUFpOS1ZQnVzc3YxdHpOLTItb0QyVGZWNW5FNW9EVkQ1NGVDZXJKRWNURzlaTDRwM3hPcHgzZG41QjBEUHVDb1BIbThmQTRsVklNdGhuRG5QZWxIOURUWWxRRENKREdKOU55bmNBZ1hvVF9sZXlPSmExOVhF?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "loud triumphs wins valorant champions 2026 with iqunix ev63 hall effect keyboards xiaomitodaycom",
-      "title": "LOUD Triumphs, Wins VALORANT Champions 2026 With IQUNIX EV63 Hall Effect Keyboards - xiaomitoday.com",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeVNucEZ6enlsY1BhdEZWN21QQnRWYVFRVFZxYkJreExrNnVCRWUwOEVCVEplMGltOXJpMi1WSkdQQ0lycFZHV1BGLXQyNlhNeVlDZG1YeDFVX2N4YVk2c1piWGtSOXc3M3BxRDByal9WNHpjTy1WUVpFQnhkMWVkN3BqeTdtbGJ4VlJfeFVWZlJpWlpRMFpXQ2xSNmY1VUs5bGw4ZFN3SDMyUQ?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "team vitality shuts vhive after paris looters take cs2 trophies the loadout",
-      "title": "Team Vitality Shuts V.Hive After Paris Looters Take CS2 Trophies - The Loadout",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQaW80Sll3SkxSN0t1NnY2QzlyQmNWVjF5dHRDakVocmoyUHIzZjh5aVFXNkUzMDNndUhyNHZRM3cyTl9xWVVBMmtPdmw4Rmw1N2R6YmlEV3dEVVl1bmZEZUF2VmpuMHlyYm5ieko0SUdCT1NsX1BncGVSOFIyVzFWWWVSYnBybHFZSEpFZlRhTTk?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "s8ul esports crowned champions of bmsd 2026 and kic india qualifier set to represent india at two global free press journal",
-      "title": "S8UL Esports Crowned Champions Of BMSD 2026 And KIC India Qualifier; Set To Represent India At Two Global - Free Press Journal",
-      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQTGhSOVlfcllvUG56cU9uX1lTeURkNFVXSXJTQWZLOWpzb0RkX004QXpmdHR4cW8zWmNRdGJPUUFaamJuNmlDN2tjbENqS3I2ZkFqd3o3Wi1TaVJ5LTMxSVRSREtKREltSUw4X2JQT29JQUhwNVdJdG92aXd3ZEZma2huUnJ1d0ViYTRLSGNQRFZNYXRZMm4yVFVkSEMtV0t6Zml0MjBVczBZZUV6LTI5aHVGTmIwVExJbjRmcXNVam5PUi1OcXpJYWZJMWxEMFdXV0w5ZWU2UVJTdFh3cmxCM2JNTlN6Tmt3WWRZ0gHwAUFVX3lxTE0yeVRkSUlLUEFqdExVV0hnck5xMG9CSlA2dTdheFdEQmt2bDFSVkRSUFZRN050Z3RoZHJKeWdXN3M2SFpQYVdKZTRrcFFUbXNLZmMxUkFJR0NsX2Q4V2VlSmNwcXpkSXZSQWZxTUlueURDTVNoaGx3T2swbXRHMU5vYnM2TjNCNFhjTE5WWEJ4OGxPckNDei1HRnFtemllWXZTMW9aeVU3TzY3TFJxbDRfa3FHZnZmaGh5a0M3RnFKYTNLVUdmNlhldGpnMHhaQlhaaEZud0Voc1RsQVkzRmhiTHQwOGUwX0d6T191RjdTdA?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "best swiss pickems for worlds 2026 predictions from pro players analysts and streamers escorenewscom",
-      "title": "Best Swiss Pickems for Worlds 2026. Predictions from pro players, analysts and streamers - escorenews.com",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQOFNENklldjF5Q2hsbURybHdSMlFuTXZkYndRZ1FWZU9ucUdKSHhVQlM1WkR3MXZpeUZkR1o1UjA4dGlCWWtOQmEtS05FaWhwSE1fQVRsZGJ4aGFxZ2dJQnFkLVFUWXNLdFZjWDZjQzNSYzk3WTBsZ3hnUjdqZVpBNERBeUZDbC03MXYxTEFyQTVmVlFIM0sxQnlsNUVMdUdOQ0Y4ekhnY0VlUGhDTXVvZm1zUGQ0UG9acWNJVXJnTFFFVDV3QkpwXzlR?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "pgl 2028 cs2 calendar six tier 1 events 11m a year dot esports",
-      "title": "PGL 2028 CS2 calendar: six Tier 1 events, $11M a year - Dot Esports",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9lWmlUZHU0U1VGVkM5SWRqSFk3TUpFNVQtVUtXX1A5NXVwX2tJQXRPU1JaN3I5NHJZbVNIemdHaWFfMXBrM2VWei14ZnNtQ1lPZDRKN19kVFFYS1J3bk9rMmZTUmNnemt1Ny1VbU81Ymd4bDNKTDBlenYzMA?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "global esports confirms surprise exit from valorant scene will pivot to ai studio sports tiger",
-      "title": "Global Esports confirms surprise exit from Valorant scene, will pivot to AI studio - Sports Tiger",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQnFhTDZDckZMMS1RSHlIdE5OOERyTU1HbDYtSnRkMmhPVzRuOGhMYzNVVEhXMFZWSE5nN3hsYUVDcEszMUVoVmxRYWpBN3lZNC0wVFNLRU15c0doLU9tZUd4WTNwVUhxUUltUXRtWXpDLU1ubFBTdEk2LXFNeUFRc1JZOWxISU42S1RQQVB6YTBvUndyc18wSUxZTGVwSnVkS3pQX0tnZ2J1NzhuTDdsQzZ0MkFNRTBwUWc?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "loud prevails over vitality in valorant champions 2026 triumph insider gaming",
-      "title": "LOUD Prevails Over Vitality in Valorant Champions 2026 Triumph - Insider Gaming",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNbk9yamFDWEFGdmxORC1JN0Iyd1BwVDZQVFd2RVJ3OUdTRy1iQVd4NUIyaGFhZmY0YktjTXdmbENiRHFKX0ZWVEkzVUZrZ2Y5S3JGTlBHSTZCWElzS2RpYzhsUmJiUXNFUWdBeTkzbzNwc0RYVE1DVmZULVR1SGpmbVdn?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "kda drops firestarter new artists join idle members for track esportsgg",
-      "title": "K/DA drops FIRESTARTER, new artists join i-dle members for track - Esports.gg",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBLekwxZDZvR0ZtSGVKeUpUb2ZaVzBKV1dKR0xmZUlSRDhjbTA4SEpyVTh3dVBqdzUwSFMyNVJVUExEaV9ldHFuOTlmb0pjcXhMRmFHZ3FMUlhsMmZ5emV4SkZpMGtvcDFaU3pKVHJ3?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "red bull partners with team apex gaming backs jonathans bgmi and free fire rosters talkesport",
-      "title": "Red Bull Partners With Team Apex Gaming, Backs Jonathan’s BGMI and Free Fire Rosters - TalkEsport",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNnN4X2xDazJIZV82dzlCVjdMT1ZKYnlQallPU3Nrbi1oM0stM2MyTXB1YTBEZUttMG52bDgyLTVxLXZzZHpCalhxMzRTNHpDazZzako4ZUZxRDhfS1FaeXNKV3FQdUZfWl9FcmFsZFhmOUd6dC12aVF1TTVBRFJETkNYaWNNNlVIb3dHcUNqRklIa0ZMMS1DTlEzVy03bmdGTGI5MFRpblJZYU9CWF8xNFFhcEp1Zw?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "بطولة iem cologne 2027 توسع الأدوار الإقصائية إلى ثمانية فرق في كولونيا وكالة عمون الاخبارية",
-      "title": "بطولة IEM Cologne 2027 توسع الأدوار الإقصائية إلى ثمانية فرق في كولونيا - وكالة عمون الاخبارية",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9ZOEU5U3c5YzVIMG40aUU2dGRVc1Z4TUx6c3JaLXIydjlxRjFINlNINEhyajlfVTZ3VUVNTDE5NGdrWV9UTkFNWnM3NG5Ib3BORzhB?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "report vct 20272028 lists eight partners per region esports insider",
-      "title": "Report: VCT 2027–2028 lists eight partners per region - Esports Insider",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5vdTVmUEVZMlZ2dm1KZThIZk4xZnBmd0gwVUtHUDBfQ0h0cTFTT2VmNVd1djB1SUNSTEY4V01YTFMxYjQtS0x1aGtxdF82Q2RlVzQtcTFVRFhzUzVCYnFxRUlSZ0NZMlpVbWhaMjBkMA?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "report vct 20272028 lists eight partners per region",
-      "title": "Report: VCT 2027–2028 lists eight partners per region",
-      "url": "https://esportsinsider.com/2026/10/vct-2027-2028-partner-teams",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "s8ul wins bmsd 2026 kic india qualifier secures two global spots indian broadcasting world",
-      "title": "S8UL wins BMSD 2026, KIC India qualifier, secures two global spots - Indian Broadcasting World",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9fWERPa0pOVmtxUjg3bnRQVHZ0NVpBTjhhcGFSVEdYQmxxV2x3a1c5MW1QcjhJZkxoblk5SlNJSzR2cE9qVC1tUTkxbnZPWUxlcVU3akpFeTVQbkhvR3ZrUm9RTTdzYk02S3IyOFJYQ0xZWURZVTdnTV8yX1otX0U?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "kda makes longawaited comeback with firestarter new ep and worlds 2026 performance gosugamers",
-      "title": "K/DA makes long-awaited comeback with FIRESTARTER, new EP and Worlds 2026 performance - GosuGamers",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNYnpaRHQ5M3lFUjBCTk5pTnpDLUNYRDJENHo1ZURWQW1WMmNrZm10U2RDZ3VEYWpDS3RuMVRleFRYam9kOTcwM2VvNkJmUlVBaXN4elBpUFl0UFRCU1MtbDVfQ0VqSHk5Qlo4RDU0S0NIYmQzaV9YTU82NDYwQVU4elZ4MjJ3MXl1NVc4WVBOQnlTS0pKd2JoQmpZMFJvS0o0ekJVT1ZoOU03Q3BzZ0lWLXhnWmtOZkd1MmF1XzdVaw?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "s8ul wins bmsd 2026 and kic india qualifier books spots at global events indian television dot com",
-      "title": "S8UL wins BMSD 2026 and KIC India qualifier, books spots at global events - Indian Television Dot Com",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQUhyeUJaUW5oNzNQN1VxbUVRZkNxTWZtU09GR2pab2Z3TGxCeTVFNEVGcFZXMlAyTWltV1Nmd2dvOHVHbi05M0s3WjFfek5sa0Uxb01WSVNJQjFvbzBvOURsMVVZaExXNVpFV1kzdTU1OEhiZlRHMWNKTTZEQjZzSjQtOFNjTE95RVdtN3VJblhZQ3A3dFZ1ejdqZkxUOWdoTHBFNWVZTE5NQkpZdGtWWA?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "lol worlds 2026 main stage bracket sheep esports",
-      "title": "LoL Worlds 2026 Main Stage Bracket - Sheep Esports",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQUHktUjgtUk9OQmgweHpzRW42R0lGeFJ0VzJZZkhLVGsxY2E4V2M1azlnY2JQTHRta2psZFJ6M19oeGZmSzg3MlptcmFhMnI4dnZUSEJUSHNNNUhwdGMybmczOXRxVUFCN0hJNFlPS2xjRnUwLV94eXkwLVlpWlZRU1FfaGE?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "mpl indonesia welcomes aims as official trading partner for season 18 finance magnates",
-      "title": "MPL Indonesia Welcomes AIMS as Official Trading Partner for Season 18 - Finance Magnates",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPa3JJcHZ1ZzVCMVFTZDRnRlg5aXhGbXY5VGVzdDJvUW12dWlfUkhwX25LSXpnd2xVV2lWSXpzWjFIU1FrNVU4Y2dpSW1ETjFhbDY2V1FabVBUdDR2c0ROLW5tVzZmWXhwUEpxQmdTaFZsMjhOTXRRQm1pZFV0ZVdtSjV5ZDZOejh3aUtROUVxWndQLXRJWXV0WWNyVk5ITVFoUlRVdk80YWFXZlpSUkhsb1lqSllXc3BGb205LWN3?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "valorant champions 2026 final sets new 2026 viewership peak pleygg",
-      "title": "Valorant Champions 2026 final sets new 2026 viewership peak - Pley.gg",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNWllGQXczdGNIdUFIWWhxUzZjZDRUS2VzcUoxelhEdzlxQ2N0d3JnclJ3NEZZOG9FQ2R6N2pzXzlrMWRqYVZFZVhqU1pYbWs5cmF2ZjU3bFgwUEI0Y3RTaTNFLWtfR3lndWhRNUpUb0Q1OHJibTZqTE83Skl5ajU4Qmw4cmZIWHQ1bjkzcmJR?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "loud become the first twotime valorant champions winners pleygg",
-      "title": "LOUD become the first two-time Valorant Champions winners - Pley.gg",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQWlZQU2ViZ3F5ZzJoR192UlJCVWZtcmt3VXl4eG1ZNldvLWpQWV9rcEM3UGFpa092R0U4S2hDMWZzMVFqVldTT042QUpUbEwtZVE4TlRpY0VZYUtDeTFaWGdNU0JzTF9rWUVQYW90X1NnQmhIcW5FYmdta254V3RPTjRYUGpLdEt6U2E0?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "thailand takes its next step toward the mct sea and the m8 as leon esports wins msl thailand season 2 moonton",
-      "title": "Thailand takes its next step toward the MCT SEA and the M8 as Leon Esports wins MSL Thailand Season 2 - Moonton",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBuTDkxQ3VDRGpqU2Z6VFcxQVpDNm1LSlB1ZnJSWnZ0WkpjRjBzZVJqQXdLbXo1OUJKMktpMGdfSmFkUjdOZTA2Ym41anM?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "champion teal knight fncs cup zero build in na west session 1 fortnite tracker",
-      "title": "Champion Teal Knight FNCS Cup Zero Build in NA West: Session 1 - Fortnite Tracker",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQaUFueHpjMy12VHYydElVdWg1dG1oQ1A1ZE1PSEVHREdrYnExNHhjZnBnbjdsQ3lWZTlLVUxzOVhZeGxWTEN4S0xQMExFZ0taSTBaVkJ2cldjenBNWHpzbHRYcWY0Y0ltdXJzTV9RNXg1UGo5WGs2cm1IZllxWnVYRnJSdWh0REw1?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "top gaming network eyes to expand esports viewership through indian gaming cup marketech apac",
-      "title": "Top Gaming Network eyes to expand esports viewership through Indian Gaming Cup - marketech apac",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUEhUSm9zVm5mdzRCNFJVMF9YYlRxNnh1QVh3ak9pT18zSmUzdVczY0lNMG5MOHJFcVJjTEdoeXBiUGVlYmE3d1VvcGZZWjhyeUVGMi13RmFVZ1dteVNTOVBkN0J5ZEUxd1RfdVdJS2Q4RUZYR1FZQ1FxdWdtN3FrM2NhM2F5di11VHJnOVBQQ2M0MWdxOGJOeVlFazV3Y0szblg4MFVMWUZQZw?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "sources crazy raccoon have been selected as a vct pacific partner team for the 20272028 cycle sheep esports",
-      "title": "Sources: Crazy Raccoon have been selected as a VCT Pacific partner team for the 2027-2028 cycle - Sheep Esports",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOLS1vVnhqcVdPTG5scmxvbDlUSFg3VWxBVWtJNnlIaEhUYXdjQmVtcXhHZFJScm00UmtTY0prNjNYZmdCRGdleWRJRE9HTHp5QjBzUEthQmxCT1MwaFBVLS14OTU4aHd5ejVDZS05STFxa19SLVdna3VfR0FmOUl5ZjVBX1p0a1BRN2RKYnlrcXRKcHd2cDVwTlVzWkFqVWlUUjE5X29wRW96SGc4eGhtN1pXanhyU0hKQUd6dEIzR0ZsOFJZRmc?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "mrbeast teases massive call of duty video to celebrate modern warfare 4 launch gameriv",
-      "title": "MrBeast Teases Massive Call of Duty Video to Celebrate Modern Warfare 4 Launch - GameRiv",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOWEgyVW40OUZKUWpucVk0alVLbkl3MzNrNlRWNVJWMzFieWpRUjNKSjhtNjB1a1Rvb3pBUVZ2VWZBUzNRUl9LYkZPRHF3VFFyREJQMXFOdkFXSkJWVExJUFh4NUYtSW51bHJnVDB5VDRWdVF2RkluV0k5M0toOE55QVVHUUhZNU8xLVV6TzF3eDRvNVBsb2hZQzJ1MGhjWFBn?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "esports market to hit usd 307 billion by 2036 at 211 cagr openprcom",
-      "title": "eSports Market to Hit USD 30.7 Billion by 2036 at 21.1% CAGR - openPR.com",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbmN1U2FpTGtSZ1ZhVGoxVkxBdW51VTZ6aXdYLWF4eUNUQ25aelRZRDROeVA3TUl3Q3FHeE1pODA4d0dFS0Z5TUpsN3ltaWFKYnVuOEppcFp5WkFtUVIyQS1vRnRjcGo1XzIyNWJubzlOcmp1LU5RRkYyMlNESlRpSGVSM1ljNUdmQmhVQjM1bkkwQ3RuQjlXaFNGWQ?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "global esports confirms surprise exit from valorant scene will pivot to ai studio sportskeeda",
-      "title": "Global Esports confirms surprise exit from Valorant scene, will pivot to AI studio - Sportskeeda",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZEl0YUFaSXlERjNVTVNHaXBaTmxHTXZyWVJXcHlRcndzYXhDY0ZFUlZfUm42NGstS2hld3RTUWZ1Si1lYktkZFhqQjZJV2Q1OUtQT2piTHZFMFp2b1lJY3ZsY2FsenU1cFhEbGhGWnJrdTFSTnNUcWNmRVZobm12eGpkaXowZV9WY3JVcDM2Ty1tSVc0QnJqcHE3c1lqbGlqTFNvb1dIR3NiY2xoSDlmOVhMaUljdw?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "kscerato leads furia to thunderpick world championship 2026 title over betboom egamersworld",
-      "title": "KSCERATO Leads FURIA to Thunderpick World Championship 2026 Title Over BetBoom - EGamersWorld",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZk1CRl85dTEtT0pEWTlNS1RHXzM5aHFudGxtMHU2R3JhTDZ5czdkb3dVUnlzN09oUWdab0ZIZ3VhWUZrYmdLbUFOLVJDZW1Ebk1POGJzNm04UmU2ZmFCZlB1VjIyWXcwZ3J2ZVJQelFkZ1dpYzhqZTFqT0JoSVZGS1RaWWNXOHp5QVRfa3lLdVk3WkUxaU1vRTFlS3gzajY1OXJuQ0c5dUVxSHJVMW5B?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "call of duty modern warfare 4 campaign early access opens for digital preorders ahead of october 23 launch ghacks",
-      "title": "Call of Duty: Modern Warfare 4 Campaign Early Access Opens for Digital Pre-Orders Ahead of October 23 Launch - gHacks",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNOE9GRmN1UXRva3VYQWFhSmZTRzR3VnA1bUFnbnA1ZHUyZEh2a2hia1ZBemh0enVmUUN4cDY3SUhPTUh2RnI3Vk5WLTRMazJVbDljZVFoZ2dvdUFLQ2xQbV96YzkzclE2RXk1TWpnZTJuZUZXQkF0WjRJY3NQZkc2d0UzbmJXRG9TbE1HZ21qWC10amdMa3FkcklCQnp4TzRxYkVrNjZ3STNDTnFUeWY5SnJqdDNycVRpMEE3NWUyUnJuU0VQWFRKSVRUREw2V29LeU9YbVJWb2NmQQ?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "fncs 2026 major 1 summit fortnite viewership overview prize pool esports charts",
-      "title": "FNCS 2026 Major 1 Summit - Fortnite - Viewership, Overview, Prize Pool - Esports Charts",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9tV2szVHMxa3lFdWpxcFhlOVVNTmdYY3dkd0pnY3o5aHVXTDNxbmtlWlRUNUdwcEVKdFEzNUR2eV9iOFdFdWxBbFpHNGpOaVJMU19WRXhCVzJMZlNtZGtBMi1EY3pWdDNOSkN6MVJxVWliY2ph?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "updated all 2027 vct partner teams americas emea pacific and china strafe esports",
-      "title": "[UPDATED] All 2027 VCT Partner Teams: Americas, EMEA, Pacific, and China - Strafe Esports",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBzQnFBRFh5VV9nWVFGNXNxTS1uZlhxSU53bHZ5c1N5TENOWDFzVlBtNTdkM1BsN2NNYmU2UkV6MEZfR2VwQ3NXUUFyVjdEWlJVZExTRFprQTJXdS0wZGVtOVVadWUyTXQ2WE40NA?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "bnk fearx wins demacia cup claiming international tournament summit for two consecutive years",
-      "title": "BNK FearX Wins Demacia Cup, Claiming International Tournament Summit for Two Consecutive Years - 게임메카",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5sWF9kMUVSMFdqcEVtdjE5YlFQM1RMMEdIM2dyRnNxZTRaWGdUc2JESlg3dlJHX0F4R25uaTJxdjYya0puQnBIM185VFVySFZRLVpHVFFMVEp6SElx?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "vietnam narrowly misses fc online world title prompting thai esports player to question fairness tuoi tre news the news gateway to vietnam",
-      "title": "Vietnam narrowly misses FC Online world title, prompting Thai esports player to question fairness - Tuoi Tre News | The News Gateway to Vietnam",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQLTNwOC1CU3NtVWdJWThUQ293eHExZjVTcUdCa1NySVlLVHRvNlpQMHFtNHJYMFJ3SVZjYzJ0NmpTaUx2UnVNNDdGbWhHY0tPTjdOX3FLUUlvM29HZWtpTXRQSFJKazEtQXpGajVYQldCd0c2TVoyVGpUblRHUF9EVlZFZTE1akJ0LUZJSDdrTm9hUTNtMEgzSjg2cTAwVmJTTHo3TWlBcW5JcW5ISk9iNzdGdUN3MEFYcDNkZUktc1ZNXzBmX3NLUWtGR0d3cThJQ1hmeml5djBKQjQ?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "vct pacific champion will not continue operations in 2027 strafe esports",
-      "title": "VCT Pacific Champion Will Not Continue Operations in 2027 - Strafe Esports",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdnRUZmhLeG04RHJEWGFpTVB1S0VYQnU2SVNsaWJHWXRJSDNHMXBTMGVRdmhzVTBfcFNCdUNlZWdxQVU5SWtmUFhoejd3OC1FUlpNNmxBYVYyMU5QTHhxSXpjQW5pMGd4RmZwbWZsUGowVVN6RE45aWNxRTF6cFBHdXd5eXB4eDNmQWxkVi1LLTZ6V2hYQ1RxcG5yLWgxRDBKUHV6WENYVEFEUQ?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "sources t1 have been selected as a vct pacific partner team for the 20272028 cycle sheep esports",
-      "title": "Sources: T1 have been selected as a VCT Pacific partner team for the 2027-2028 cycle - Sheep Esports",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNVEM5SDBaTjlnckFzM0doeExOMWdBaVNnbHRKVVJGS1JkbVM0OEt2SU1yT0U0T0ljVHZmd0pJTUg1T2o3TWZnYndtTGprd01EdEw2cVFpdGNDYm9zaHZ0X3V2ajgyejlYTlA5aE1HQ2Nsem16Z29fV2Y3ZzZGa1NCTklRd2otVHlWTUhGN3ZmRFBOMkk5WEVKazQ4N1VYVHpOSU5Ha1JSVURVQ2VtZUU2NFFLWXVrbTU3a3FpTHlPM1VnQjlQTlE?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "sources paper rex have been selected as a vct pacific partner team for the 20272028 cycle sheep esports",
-      "title": "Sources: Paper Rex have been selected as a VCT Pacific partner team for the 2027-2028 cycle - Sheep Esports",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNYkpBUG5MMTdjZDhKM2M0emdTUjZ2b1RkTENiRVMyQnk2X0J5N0gtMHFiRlB5OU9aWU1nU180dW1ObGRFUldGRWRLR0FQem5KQ0NRdkVlSl81ZHFpakdHaEhKNmkwcWxkUURZczZSZ2V3VUlYdjhzUFZSdVJxdXY2NkdnRWM3d01EYlNFNGp6aFJObkpfeUFwdGZGbmNMYmZFaUtPYlhKNnJOckR2enktUkh1THJ4aDNfNWRET1Jrdno1Tm9fNjdnc1ZTWXpHOEk?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "champion teal knight fncs cup battle royale in na west session 1 fortnite tracker",
-      "title": "Champion Teal Knight FNCS Cup Battle Royale in NA West: Session 1 - Fortnite Tracker",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOQm5JaHNDU2JDQ3dSejRkNHdoa0FNV2VuY0w3b0dIdnpIWE5KZHlDUE5YNkx5N0hlMVNrLWVacGhnNFhGZXRudmpobktIUWlSUHZXdnVZU2VobjVMblFRLTNON0JobkVpTnZEN2M3YVdFSzU0T3hTcGh4Y2lpSDlkaTdUUTV2U05kdGI3aVZidGUwT2hCd1dvTE1YWW9iZ3ZZaXdDU252bVRYUnhXYkpBTGhYd2R6U1ZYRWJF?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "worlds 2026 playins karmine corp qualifies for swiss stage yahoo sports",
-      "title": "Worlds 2026 Play-Ins: Karmine Corp Qualifies for Swiss Stage - Yahoo Sports",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNay1xVjFaaHd1ZFF1M2lHS3hVN0t1aENraFpBX2FuUFZvZHg2Yll3ZWZYY2kzYjF3aGloN2szenl0U3RsZ2FmVG1aYXM2Y0V4ZzRUbzdHWlk4elg4WHZmVlp2ZDFBdDlNRmNQZ2I0T3FJV24waHlPRXFYb0JwR01qbUVVdw?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "worlds 2026 playins karmine corp qualifies for swiss stage gamedaily",
-      "title": "Worlds 2026 Play-Ins: Karmine Corp Qualifies for Swiss Stage - GameDaily",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1fbWk4Mkkxam96UFJ2UUhaVjNOS2RLUzVMbTI3Vm0xa2VOZ3o3NEVrQzdKWmtnMU1ESFhza2FfU2trMmFsWS03TVY5cThOU2tQZnJTVGloSTNDWjBQMnc4UTIzS2hmSEZsMGlILVVB?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "mpl philippines season 18 mlbb viewership overview prize pool esports charts",
-      "title": "MPL Philippines Season 18 - MLBB - Viewership, Overview, Prize Pool - Esports Charts",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1sU2xvNmlxVWxZa0Vldm05YWRuaE42OWp0WXpTNmNKNHFrUmxxWmpaYWV5RV9neGtfM2lkYXQtMEVWSGFqTVBTam42Q3U5ck5PZkhhMHNOd0F1OHZnQ0Y4NnF6U2I4Y2FnOUp6dUtGT0NIU2JFdHNhVDdYMTFSQQ?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "these 8 league of legends teams are favored to reach the world championship 2026 knockout stage astigph",
-      "title": "These 8 League of Legends teams are favored to reach the World Championship 2026 Knockout Stage - astig.ph",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5yYXBmMVdqdF9qRU1OQzV1a3NsNjVwUUhNNWhGLWp1c09ORnU4cXFmVzc5dkoxTzJxaC1wUDNDWlAwM1pwS1dqSGRhNWJ6c0ZoNi02OW5KSkZtajctYnB0d2hGOEhmTnlfa0p0U09KQTZpR1gtOTVQVnkwaEFlWUU?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "champion teal knight fncs mobile cup in na west session 1 fortnite tracker",
-      "title": "Champion Teal Knight FNCS Mobile Cup in NA West: Session 1 - Fortnite Tracker",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMXlOQzBVUkNrV29Mb0tqd0djWHZkZHhsenJDc1dGSGZ6d1V5d0xSclZQZS1HR0Y5UXBHbTdLZHFHaGNCZmVzUVNBZFdDLWVRdmFiWmFuTmxIUHNZN0pZV1ZIMF9sd1IwUlhIV1FMcTRoZm5NSGduNHVaSWotR1NuYnNWczhHNXRZTHdMWUJn?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "global esports quits valorant weeks after first vct pacific title releases entire roster talkesport",
-      "title": "Global Esports Quits Valorant Weeks After First VCT Pacific Title, Releases Entire Roster - TalkEsport",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPc0FXQVhqM1k2UVpWSm9GQzk2NTJDdkktMzVGTlpJaHR3OGM2clpKOUdMZVFTTjJ2U3dYZjdwUjFiWVVkVUhqQWU1bWZ4bGVvaFQwb19DSzV6UFhHdXg0S05xNi15ZDJEcUtSQVl4VU1QWEpBX3ByRnBEZWRrY0lWbVRUNGlNdGMzSmt3MDBaVzY?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "krafton launches battlin app to revolutionize bgmi grassroots tournaments and esports discovery g2g news",
-      "title": "Krafton Launches 'Battlin' App to Revolutionize BGMI Grassroots Tournaments and Esports Discovery - G2G News",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQbVgwZXRiVzlXSVduWFhkSGZNNXNFQ3lCTUVlVVFNZnYtaUZDTy1SYklyWDRtSU9VTHprWXRVOHRnaWpNeXYxeERKelRaWDg4VnZSMzRva3pYWHo4YTVGWXh2QlRGVm52VjlNZEVGR2RUS0JBdmltTVdwbjRpanV0a2FDS3dLNDlzR01VT3NESk9FTkZCZDh2MVgtbjVac21leFd0WW92dUFVU0hMOXVaMXRKdHZpTktwRjZnNEp1TTZzaEE?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "bruno rodrigues page 48 strafe esports",
-      "title": "Bruno Rodrigues — Page 48 - Strafe Esports",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBsSDlGNVduWWx4Y0NaZUg4ZkY0V3A1WDhoLXNBMzlOU2J2Z2g4c1dKUVdwVkZMVTUwdVdxOEFzSVdJZXczMkVBX2lNekFXajV2RWhGY0tFZURuYjlnWXVOOWNkSGMydw?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "team liquid hand dallas fuel first loss of owcs na stage 3 big news networkcom",
-      "title": "Team Liquid hand Dallas Fuel first loss of OWCS NA Stage 3 - Big News Network.com",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPR2pkNHFXNXNrQUF6YXhuMTFwTEJVZDdlOTFZMkl6UzRHcUpoUXhhVGllOW40cElBeTVxcm9QdUdSMlVuSFZ2TkdPV2ZCa1Y2Z0dqaERZb2RWbFhCN1REOWJvaEVtN2VUVHc1RHQzTWM1Z1BDb0l0SXBlTFpuNkxTZGYxc3VuQ01SbGNURnpheWVlaHNINkwzeVFfUXhIQkFWUFF6YUdmVQ?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "best controller settings to use in modern warfare 4 sensitivity movement more esportsgg",
-      "title": "Best controller settings to use in Modern Warfare 4 – Sensitivity, movement, & more - Esports.gg",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSGZjSXFXUko1VkltNk1nMF9NcU1QSFZmSjJDQ1kzaVZOQ3hzT3dRUDNTU1doOEtDSDY4Unl6X3ZvNktEa0R3MTlvOE5oMF9NUnJnTG9jVVI1Z25yM1dySHVHVlBYQVNJSDktelZObVNwTkczWnBPRklvM2VsYk5tenYzdGN4RkhfR3RhTWFiNmJVUUd6bEZ6N3drRzhHanpFcTVmVg?oc=5",
-      "sent_at": "2026-10-19T12:25:56.691384Z"
-    },
-    {
-      "normalized_title": "man wins election after telling voters hes unqualified and has no idea what hes doing",
-      "title": "Man wins election after telling voters he’s “unqualified” and has no idea what he’s doing",
-      "url": "https://www.dexerto.com/entertainment/man-wins-election-after-telling-voters-hes-unqualified-and-has-no-idea-what-hes-doing-3420022/",
-      "sent_at": "2026-10-19T17:20:20.631640Z"
-    },
-    {
       "normalized_title": "400 بطولة تؤهل اللاعبين إلى مونديال الرياضات الإلكترونية 2027 الشرق الأوسط",
       "title": "400 بطولة تؤهل اللاعبين إلى مونديال الرياضات الإلكترونية 2027 - الشرق الأوسط",
       "url": "https://news.google.com/rss/articles/CBMi2ARBVV95cUxOQkFicFp4c2VyUVZPVlRwY2xMX3NiNXIyUGZjbmU0MmZNWDRsbjBSVzV2WGw4VnE5WHpjdFJsYThTRjk0bGFVUUE0T1NxZ0p5Y2JXa1c1X191NG04Z3lGZnNEQXY1clpLcDBnemFQMWJQcF9JMHhKSG44MTJSUDJMa0tfV0t3Q2N4LVBvNmVINGZKcmliaFlITXVzUzU5U09TN3gyVF9VSFZ6TlV4TVBGb0RBeWx6bDdnT1otekxqZExfYU9nLXNwb2d0UnYycDB3dl9jVTFBYlAxQ1g5eU5feDFzbGhkM3NnWUo3SEZQRE5nRWJmYllva2J1cFJZcEhwN1BqS2V6ZE83b2NnVHNBS3ZkUkFDMEdjMzhmSVJsamtXUjdLZ1BsNy01TmswN3dMaWIxcXpiUGcydXlJX3ljakpZaUowbU4xLUlxNGFUa0FzemVjVHlGREpsZXphUWhiaFdQbUhxOXdaZElld0dlZ1I0QWVrM2pxd2JEbmVtUDQ4TEFDYWRlaER0NkpHaHFGMnEzNGoxSXFKWEhWOHlGNkNtakp2VEV0MGNDM1RUQXZjTmNOWi04RzZnT0R6cWpNczhTamN5SFpZRnJuMGFPM0Q4VzRZRTdLeUg3N2h3M2lETWgzZWhIazBtTWhVby1WbHE3SUFLSHhnMjVDemVjVm5sOWRUbFJYVUVUWFMwQUY5TWZpdnJSbnVhRjFHVmpOSTE1X0k3emdMSHd5M0t4QkRrOHNYVDQ1UkczZm02U0hraGcwcEctR205VWNjTm1ybnRWSDU1UDU?oc=5",
@@ -10511,8 +10061,578 @@
       "title": "Apex Legends Global Series: 2026 Split 2 Playoffs returns to North America with a $2,000,000 prize pool - Players",
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPYnB6SDh0TnZna1Nqd2N4eVZickpPS0VmSEZveHllNDNIQVgwcGVwakhiMGdiUl9ueWpaZURRV19xZ2pOTGdXYi1fTDlNZFFpUkhObzlueXQybGh3MENENElFUTdzclo4UURPUzMtS2NMQm1WbExQaXd2RVYwQ1dqZnAyX0NsYTMyYWF0M1VYODBZdXJzdktWNnRoYU9TMC1XYnRweXZ3T3E0Nnd1QkdILXVMZ1EwNDM0TkVkMnc3aFc3TWQ2VDhoV1NxYUNxQdIB1gFBVV95cUxOZEhrbVBDaHd1UGU4c1A3eGczeGtmaVhFMVlfYWlfMVNvcjJzMG1HOFlOLURXbU1hZVNTZU9GQVdFaGM5QzhxSVh1LU9HOWlWaEVuS19qRDZPcjhvUjZPZnl5d3R6TVdzdGw0TEw3YW9aeG9TY09GX1dVaENHQzBTRm1GMlptQ2RiMW81RndIWGdhQTFvNXNkajFmd3RxWE1EZnJnUE5Ga3ZiTEIzbTRCcFZyaFRFY3JpdGJ2dFJ5eHlBSE04YnRnaUtrakF3OUVIYVNObEVB?oc=5",
       "sent_at": "2026-10-29T09:32:20.090579Z"
+    },
+    {
+      "normalized_title": "القدية السعودية تستضيف النهائيات الكبرى لدوري mpl mena جريدة الدستور",
+      "title": "القدية السعودية تستضيف النهائيات الكبرى لدوري MPL MENA - جريدة الدستور",
+      "url": "https://news.google.com/rss/articles/CBMiqANBVV95cUxPSkZSczJuOC1EeU9mQVYyaUdPRmVlSmRyRHh2MGg3S0JGMXplUWVvbnZ6aS1tZnhPUWwtY0pwbUhYQUJ4MGVIeHBIWVBmN3VnWDdEempPV0RKSjJmRUVzXzZXZUI4a09OcmUwUkhpbmZPVnFRbVVKNkg1UmJNZVVjd1Q2Y2xMN2xEWmI2U3F4TU9fVEJXdFI1Y3lwZU8wQ0kwd1lPUVB4U083R0ZKQmhUaDBheFQ2YUN6YTNtY0ZGeWJzam9MTlRQUlRIMEszdU1TNTF1eW41WF8yZHZBTVdkdjc5d1NrendHSDVnUDBhakZTQnlTZnpncUZ0RGZuMGZCTy1LYXpHZVlCbHRNQ2lKOVlFaHBhQ3kzVW9NZm9acTktSThuRHQ2TEkwVnlFbE1XSzUyaE13Y0FCbm12eEJnN0MzdjJHTjlSQ3MyUTd0WUd4Z1FLV0c5Y3lkeGJVbEVpenB1OThvZ0VDN25weFRYMFZDaE1NN0tOeW9KM2lPM0hTRXgwMVBSUGJCMW02ZXJoZmw2Z2VqTGw0cmNYVnZscTJCOTREaEt3?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "تصريح بسيط من مبابي قد يتسبب في حذفه من ألعاب كرة القدم مثل pes وea fc سعودي جيمر",
+      "title": "تصريح بسيط من مبابي قد يتسبب في حذفه من ألعاب كرة القدم مثل PES وEA FC - سعودي جيمر",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNX1RIUW12NUFFRTBBOExIOGkwZ1lrVDJvTXpRbTg0dTYyYkZrbTNWTG5pdHFDa3B2T0VwMDlkVGNfSEotdmdpdXRVcktvT1VFYlVnSWs2X0NXNTdJWXg2MnVPUEd2ZGxRSmYteDB1RHU4ZUJEYkdYS3FyRjhRX1pjN1B6MDY4NXV3VDBIV0Y2N1DSAZYBQVVfeXFMUG1OdndVYlo0aWdPRHRSb3Q0bmhaaWVXYndDVmgyUXpzSVhXMktFb0tyd0dIRU1mYzlBbHcybXNtcmlWQmkwczNIQjFTX3p3Z1Z3YVZiWVpfTWFib3BLLVpxY1NDRWx1RmVuRS1PSkx2WWtqVjZVN1VnWGcyQWRYRzE5VVh1VHpIWHh5SEN4RGNuSzcyTDh3?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "save the children raises concerns over child protection in esports sheep esports",
+      "title": "Save the Children raises concerns over child protection in esports - Sheep Esports",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbk12YWpobWc0S3lmdU1JT2F6cFNwVkxJWnQzdUpFa0JxeDJkWHlrclV6bVkzSWRpZ1ZFMkdHSmJ4OUdWcTA0eWJ5R1BheXZxbm83N0hDZFl6N2hUMGRaaEw3RnE3Z1hnT1hXLUVTN1Y1MmVCTTNGYm1oa2d2TE8wM2MxV2ItUVpWOGFHQ1c0MW1OZXBlbTBXLXVlUXhYVlk4QlZ0aDlEa2hheDB1Smlr?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "cr1t gave an honest answer about whether he misses the dota 2 pro scene hawk live",
+      "title": "Cr1t gave an honest answer about whether he misses the Dota 2 pro scene - Hawk Live",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOLXdxQXNlMEhVX3pKRzJ6NmxLNzRLaDRyRkFOclI5NE43RTZCRGMzb2JkY1hsQzRJVUpyX0lyQjBrdE1NZmNVNFktNzlVUEN0U1lWU2NiN3FjMVRzR013bTF5NzRWS1dWZ3BtU0tIWUR2Z0RLOWhVMUE4aEZTV0c0NDVJMVNhdw?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "this week in michigan tech esports michigantechhuskiescom",
+      "title": "This Week in Michigan Tech Esports - michigantechhuskies.com",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNZWg3YnQ1MWVTQ29keVk5ZHRkQml1TXQtOTZFdlV5MFk3RjVTM3pEUmJoajhTZnJDYU1GZlE2WjI3dWszWTFOVTMxbVhtcDlERG1Kb3dqbFNMRDAtNEx5QmdoaTlhd0V3d1J1UUY4NUdqVE5FZ2JBeHN6TFg3MVhURjhYUlRfamhMNmV3M2lJQ3M?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "teams invited to 2027 vct emea kickoff europe qualifier playoffs sheep esports",
+      "title": "Teams invited to 2027 VCT EMEA Kickoff Europe Qualifier Playoffs - Sheep Esports",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQY1ZhYW9CV0dlRVlVMEdYMFY5a3RCNWp3T0l6WFpJY19aRk9naUxsanQwallwTHNlelFLcUI2Q1VWaWktbnZ4VHQyZWxzVkpqUXFMN3FQMktzV0J4cHpHa1NxcjR1VXJjcTdzVldFeW5maFBuS1RSRmpvbGRrNWZSa0lSOW9XMVVROXA3eUY5b05CVVBpeHFKRDRqRVBoTVVteG14cWw1RWFJdWRO?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "leo team played one of the longest maps in cs2 history mr12 uanews",
+      "title": "Leo Team played one of the longest maps in CS2 history MR12 - UA.NEWS",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOa3ZmMk1ZMEpoRlJMNndCeDVYeVVmdkVwWkN3am00THpEVW5KRWNDUVl2REoxMEgyenlELThwcmxjOXZkbko0bU0wUkxSRTBuZkpyd3BzZEloU1NCZUduTlF1QXVwSXROVXQ0UnhpVHZoMHBFdG1lX0puSl90Mko0d2NLQXR3T3EzOTFYQg?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "cs2 lar weapon leak stats price damage revealed talkesport",
+      "title": "CS2 LAR Weapon Leak: Stats, Price & Damage Revealed - TalkEsport",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9mWC1PWlRULU9WSHBEeFM2VTJtbWZzVks1S3FHQXNsMzBydGFjbGU0ZHRLRVBHdnh0NFFLMWV1dmdrVjhhSWtNbFFnUEpDQjhVTEZxRTZwU25YV0c2SHhHTEJYMW5LXzcxTnozLS1oeGFOaHZxSHk0?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "dota 2 peak online drops 300k players after valve reportedly bans bots from arcade games escorenewscom",
+      "title": "Dota 2 peak online drops 300k players after Valve reportedly bans bots from Arcade games - escorenews.com",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPMGJBOEw0Q2ZJOGZic01Gd3VjNTNRT0pHR3JNczVjeG0wanpwTlJiRXpnVnZkcG5aNDBRSkZReUpHYkxPUzNDYktEc2JyWmdFUm10T3QtT1U4SzhNaHZEeEk2ZFIwZHNYN2JCbmJHMk8zQlpsckNQTGJ0OWluc1FNQ19nWGs4cldpVzd0dnZLVGhBQXN5Y0Y3YTJjbFFRNG5pMTAteE93NkExQllrb2hRMjBTRUtoNnRjNUhyejlaQVhRYUlQY0JDUVVGQS0?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "rblz wins the first ea fc showdown at the allianz arena geek vibes nation",
+      "title": "RBLZ Wins The First EA FC Showdown At The Allianz Arena - Geek Vibes Nation",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5KYTl4UlBsMXFVQTR5Vy1qbUlnV3Y1ZnhCcHktbzdLd21YMFlxRkV1djQxbWJEZXRFdVJfYjZESTNHa29tOHlWQ0V4ZWZrODNVUEFIa0JoVU53aDB2OGRiY3ljbXlkSE9lT0xhM3pocVh5QWhwelc0bWdBaElTZw?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "team rey srg reach mplmy upper bracket final nst online",
+      "title": "Team Rey, SRG reach MPLMY upper bracket final - NST Online",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNaWtoLVNmY0htVVF6bFBFdlM3V0tONXljZVpqS1VOa2d3dFQ5OXY3eWZpY3QyNkZkbGNhY2VOcWw2UTZMenA5VW40NVBINDQzN184aXcwYV80QXd3bjVlMHpvTUVodmNaS2tQT0M2Ri1zZ1pqYmJGMGlLWHBrb0tJN2dfZGpuR2lMMl96NXJ2MU1jaFYwMEdsc21SWHNiZ2ZnZWdjVNIBpAFBVV95cUxNaWtoLVNmY0htVVF6bFBFdlM3V0tONXljZVpqS1VOa2d3dFQ5OXY3eWZpY3QyNkZkbGNhY2VOcWw2UTZMenA5VW40NVBINDQzN184aXcwYV80QXd3bjVlMHpvTUVodmNaS2tQT0M2Ri1zZ1pqYmJGMGlLWHBrb0tJN2dfZGpuR2lMMl96NXJ2MU1jaFYwMEdsc21SWHNiZ2ZnZWdjVA?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "red bull wings cup fc viewership overview prize pool esports charts",
+      "title": "Red Bull Wings Cup - FC - Viewership, Overview, Prize Pool - Esports Charts",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5VOUhnblRsYnJXOXdzQ3llRnJULU14bU9TVzhWMjF5MzJUUXlyMVZoSVdPbGZMQ3ZmWUgxQ2Ztc18xTGRhSlQ5Sktnc1BhQkNlWjk2V054SUZGUDhnX0RDU081VUNYU00?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "top 4 locked at the game changers championship 2026 hotspawn",
+      "title": "Top 4 Locked At The Game Changers Championship 2026 - Hotspawn",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPOTF3Z1RGRm83RVhsZGdIbVZJbmtrZ01ZVFotQi1JUmU3RldiVjNycmdiU2puWFFpT1plcklIRVdpdThHdWd3WDdzT1QzWEN2ald3Q3BQZkFzTjRNVy1qZ3p1TXFBWkZCQnI3Z1N1WW5VWDgtcWQ1dXZCOV9xWkZRbmJ3?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "riot changes vct emea open qualifier format after backlash hotspawn",
+      "title": "Riot Changes VCT EMEA Open Qualifier Format After Backlash - Hotspawn",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOcy0yWUhWS3Zrd3JQeVh3WklDQ2FISkY5SXkxLWN4N2hpdFNTQmk4ZHVCVGVXNFJ3NTdCZEw5NU5iTmpRNk1ZZkliVDZVWEUxRW90QWVNX1JHY3BJREFobkdzTFh2V2ZnWkJVOUVtU3RDVDZQSjczWnZETDhZc2tSZ052TQ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "esl one officially announces munich event in 2027 hotspawn",
+      "title": "ESL One Officially Announces Munich Event In 2027 - Hotspawn",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1sSzk5UXJNb0l4VlhQLWJEay1BOGd2bm5jYzZFRjdfcnkzSkg0SWJ5aVZYOTJsT0djWFNvbnVDRE1LVE9zNDJjaGFPYm9CcUZfYV9mTGo0eHpGTEJvV2ViSC1vVnYxbFd4U19sTGJhbUpUaHMwX3BV?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "apex legends official cipher gameplay trailer ign",
+      "title": "Apex Legends - Official Cipher Gameplay Trailer - IGN",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5qNEZQSkxsMUlOMEFScjc2S2tSUjRDcndCcTRtV0JUbGdta2ZyckdNLTVwcHNZblJFNGlHM3JuTkpLZnZOZlJKYklxUEVPVWpKSU5wcGNjYjJfXzJEb0ZleWNzSEpsc3FpeGJWdFlOY0d2RHpDVXVtV3F3SVQ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "teslas new halloween mode lets you scare trickortreaters with your car",
+      "title": "Tesla’s new Halloween Mode lets you scare trick-or-treaters with your car",
+      "url": "https://www.dexerto.com/entertainment/teslas-new-halloween-mode-lets-you-scare-trick-or-treaters-with-your-car-3422751/",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "hack the fight in apex legends cipher ea",
+      "title": "HACK THE FIGHT IN APEX LEGENDS™: CIPHER - EA",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1teWhCbXFwZGllN19mWXFLeERkNmJKODJUbE1mX1FfQkh1X3RkS0wtSktCWVg3X21vbWF6RW5IWkxTQllsQ1Q5dnZlOW1RUndBM3FzM01pdVRiX1pWR3hlWVNDT25lT05kbGl5T0pMZGpibEU?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "esl one munich 2027 brings 16 dota 2 teams to bmw park for 1m inven global",
+      "title": "ESL One Munich 2027 brings 16 Dota 2 teams to BMW Park for $1M - Inven Global",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQY2JURmJaMmF3dWpHSVlnZFhrV0xDUkpYUmVzYkNubHV0YzZFNldqR3AzbDRCekczUWFRUDZEc3FDcjV0cTZzVDh0cFIxcElyUG1MaUJBSmswTTcyR0gwQzAxWjhSRW4tMGVnUVV2NHY3WFNSOV9ua2VJSTVhRGo2b2FoWlZscDNyY3lvb1I1X2UyUWY5VE8zS0k5VnBENGtNLW96SGFhNA?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "mcdonalds announces pokemon happy meal return with 15 toys and trading cards",
+      "title": "McDonald’s announces Pokemon Happy Meal return with 15 toys and trading cards",
+      "url": "https://www.dexerto.com/food/mcdonalds-announces-pokemon-happy-meal-return-with-15-toys-and-trading-cards-3422744/",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "crypto lifeline and revenant buffed for apex legends season 31 dot esports",
+      "title": "Crypto, Lifeline, and Revenant buffed for Apex Legends Season 31 - Dot Esports",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNSWptdko5amJzc2wwc1NxZnd1eko2ZWVvRFJrRC00Y2V3RmtYOVMtbGdqZEw1Z0lpcUN6SENXTFlOcmJ2dmN4N2gyQTZoa2xBaFpsTWFvdVhfQTBmOF9iczAtR1pyQXN1NUhEaVRFOEhJR3lLOVppMWtzUGdxYnhMcVA3QXNmaXZ4Qml6VTltSDNEQW9OeGxoag?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "apex legends adds loot strongholds new akimbo wingman in season 31 dot esports",
+      "title": "Apex Legends adds loot strongholds, new akimbo Wingman in Season 31 - Dot Esports",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNbUN0Z2l1WkhZZWNNNTNqT0FIcFozN3ZiMGxMMWJ6Z2dHcTBRX1VuQ3dlanFtZENRaWllcm9XbV9rUkp4eWhqN2cwak0tZ29iMmMxem9oTXNKbjdIYUx1MnRNQmNMMFdBVDR3Z2Zhb2w3eGRYNEthcTNnNkFKNVlHcVhUSDhma0ZUOVhTYjJDNE1hdlk?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "esl one munich 2027 brings dota 2s best to germany invision game community",
+      "title": "ESL One Munich 2027 Brings Dota 2’s Best to Germany - Invision Game Community",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUmdUQU1qQklLT3RuRUVYR3E1clJrY2lkdFNXbkVIRkRLV1Q0Ykd4TWZ6NVhubTdUQ0FnbkhlRElRb3ByQTd0a3pPdE1wM0tRMFB0UC02M0J1aDdkSDFQSDFxXzNIVU1ET19vdl9ZX0ZpUWMydU11OURZUkVRZU5CZEt1eHRhYThnajZJ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "from street sleeper to esports entrepreneur santanu basus journey to building indias gaming league dailyhunt",
+      "title": "From street sleeper to esports entrepreneur: Santanu Basu's journey to building India's gaming league - Dailyhunt",
+      "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPcEozTV91QXR0SmtSQXhmVGd0MXVQQ045cFFjQ3dadzFkY0dILUhnTFNMcEtKMENRZHRodlItNTJDY1pXY1pUV3dsTGNta01lOUYxYU5yS09UdURyYnMtTUw2Mi1RcllOMG1uT2Vrcmk0akNReURHakxqV3hHbXBubXpSSWJwaFJiYWJwbTR6Y3VwTnVIeDhPS1JWZEVTZ2JnbTVoWnlsbWx0WGtXbnBSbnFRczlSMlN3VWdNeHNubmFwU1Nzc0FBdTBkbmNVLTZNNUQ1YS1sS3d2MDBSMU0tcmZJZlc1OXhPNGpkZThRRkJqd1JtQm56Z0pxc08yNDc0Z1Btb0VDZFN2LXdCRTkwYzBB?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "call of duty modern warfare 4 review a few maps short of a classic",
+      "title": "Call of Duty: Modern Warfare 4 review – A few maps short of a classic",
+      "url": "https://www.dexerto.com/call-of-duty/call-of-duty-modern-warfare-4-review-3422664/",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "srg one step away from m8 world championship ticket newswav",
+      "title": "SRG one step away from M8 World Championship ticket - Newswav",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSUVFOVVrRElEWExvSVhEcTlSUDZndkktd251ZV9iSVp3cFo5UHBiV3dhNGl5SlJlQjN0YVFGU25aTXhyRXZaZDNTTHU5aEhMeTVjM0RhQ004djJkSkdKdGNRRERQaUVoUzVHb3lDWEJXaGlEMGlQQnA5N1FxV1o0UHFBZWprM3plaFpaTFdHYUFBS0ZoVGJn?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "masters seoul final rescheduled as vct pacific confirms 2027 dates sheep esports",
+      "title": "Masters Seoul final rescheduled as VCT Pacific confirms 2027 dates - Sheep Esports",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPelUwVHdHVEp6c3QxZXhNcHRmTGQ0Zk9vbFdwSHExaDVBR3VXd1ZVcTdCNDRSTTFtZFNPbmdHNXY5VURMc3JOcjEyRW9mQXJOZmJEcEthaklYWE5PZFJ5SVFEdHZkWUp3dVlXUEI1RUVwT2p1dlBsTlE3dUNuTFhQX1NkbXZ1aGFmelRBRkdkYm9NdzV1Vm5NVFVfN3ltMXZrYnlXQmQ5dEw2U3ZiVndZ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "brewers world series championship parade set for friday in milwaukee wxow",
+      "title": "Brewers World Series championship parade set for Friday in Milwaukee - WXOW",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPYVZfa3pjVVlMZmoxeWw1UDIzczc4c1JLTm5LcUlWSDVaTmVEd05VeWdFNU1nanhQUzJ1bVNaaDRlQVlvM1VVMFNRM0xrYnV2RDQzUnZDTEZCTGNuTnRFVDdOc1RQQ3lzOGxOT3RrS1k4d0lEa00xbGNqZDhRVktJWkVNQ1pFdG5VNjMtaTFieno3ZjI0SlljNTU2SlVTeVNJZkFtanpOekpZTlMyUFBBUkI0bm5zclZTaXV4eDluenJlbXVBcnRMQmhHRGsxTUJCRVJpeWhIeDhhV081d1ZNSUo4ZmpVTGxZWjNsMVN3Zng?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "asus releases new 720hz and 540hz gaming monitors including the first oled for a counterstrike major pc guide",
+      "title": "ASUS releases new 720Hz and 540Hz gaming monitors, including the first OLED for a Counter-Strike Major - PC Guide",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPQjlMWVlGdUNJRGs0TkVTZkZDellWNXh5dVM5VDhXZ012a2FsYXRRQUhOMXVWQUUtT3JCeEFLTWRHODN2NDNEYWYtUDJ5QTRsQWtHVEdWYWtYeWNoeUVSX09ZM0lFcTM4TkVEbVNUczhObkpoZ1RNbEZyWWt1WEo4Sy1qQnJFWWZmRkIzcjJoVmtIczBpS2hwODhVLU9Hd2VkS09FclhMd0FuVFV1T3RILV9qMWpldFlfSVVHTDlDYXVralFaQnJlamtMMA?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "from street sleeper to esports entrepreneur santanu basus journey to building indias gaming league livemint",
+      "title": "From street sleeper to esports entrepreneur: Santanu Basu’s journey to building India’s gaming league - Livemint",
+      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPQVphbG0xZDZlbzFpZEQtLTZDTFlnQmx1VlNQeWNvT0stR1F5a3ZOejhLWG1Fc0J1Tm5iVW1UMkNWa0xJTzQ2M01SMFBjcUFUNVVfQm8wbklRYjd3OUJaek1iWFNmRFFNdGl6U3hVUTdUWi1pbDlDTVhUMkw3enBieV9mLXhfbjN2cGJ3Z0RWTWI3b2xTYzVfbVNYZFQ1RGpIX2FpSHk3dmV0N3FtT3JWYWZXNnpDM0VUNDNZdWl5TzlVbVkxUHpEQkVIOEk3WXYwVmczSDJRWW9vcERSSUFyYV9SUHVtRzYwX29zVE5yZkczM0nSAfMBQVVfeXFMT0FaYWxtMWQ2ZW8xaWRELS02Q0xZZ0JsdVZTUHljb09LLUdReWt2Tno4S1htRXNCdU5uYlVtVDJDVmtMSU80NjNNUjBQY3FBVDVVX0JvMG5JUWI3dzlCWnpNYlhTZkRRTXRpelN4VVE3VFotaWw5Q01YVDJMN3pwYnlfZi14X24zdnBid2dEVk1iN29sU2M1X21TWGRUNURqSF9haUh5N3ZldDdxbU9yVmFmVzZ6QzNFVDQzWXVpeU85VW1ZMVB6REJFSDhJN1l2MFZnM0gyUVlvb3BEUklBcmFfUlB1bUc2MF9vc1ROcmZHMzNJ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "evo brazil 2027 unveils games lineup resurrects mortal kombat 1 esportsgg",
+      "title": "Evo Brazil 2027 unveils games lineup, resurrects Mortal Kombat 1 - Esports.gg",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA4WkJkT1Z4U191R29pVW5maGtuLVp6WlRRWUhtYndRT3F2TWNqTm1KOEpFTUk3ZklEZ1RKQmpfMTRvUm5uWENQR214bXlGOFp4b1prTWZORmpKTTNITGtsYjdNTExsc3pIZjN6MXhvaTliX08zWXc?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "prozy rocket league player profile strafe strafe esports",
+      "title": "prozy - Rocket League Player Profile | Strafe - Strafe Esports",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1Rcmp1N1NmVWpPSVdzTlphY1dkODl5Y2hIdGZSa25sMlZKX2tzdWVBQ1BnMTRSSldqZjVlX0dZMkhJNDVMVFpMNGc3YkRLcGgwRUdabDU1WVRxcFQxUHZWbUpESzA0dXdo?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "pic 2026 registration begins with open qualifiers ahead sportsdunia",
+      "title": "PIC 2026 Registration Begins With Open Qualifiers Ahead - Sportsdunia",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbXM0Qm12aEl4VVR6bUhSWTRySXA1cld1bXhkSnNtRWI2ZGhna01Sci0wa1dBUE1tNDVKNHpjdTNCSzgxcGFGRGVzNWNYc3NnVjY4d1A0VmtwbnExU2ItXy1ZaWJvRVh5aHF1eS1oWVVvWWJlMWJuamV5NEFwbmRhVkEzSFVhR1Vz?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "ee launches exclusive call of duty modern warfare 4 rewards and ps5 and xbox bundles verge magazine",
+      "title": "EE LAUNCHES EXCLUSIVE CALL OF DUTY: MODERN WARFARE 4 REWARDS AND PS5 AND XBOX BUNDLES! - Verge Magazine",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNLTREME13SVpPQUcwZ0ttTnpYYW15aW5ic0J6ZEJub3JjeHBVVXAwMnJ5UU14VDltX0ttdE1XMDFfV2ZyTVNWQXQyQmExQ1paS1JjX0hrN1JuWHVUai1SckJ4eUNhNlVpLXdRcVY2aFJxTndydE8yWHUzMW5zWlFmaDZ4ZGZwSE5PZ25DZlY0S3NEaXYyRWNSWkZqZWtQd1JSUXlfTlRaUmhSWFRPTmszb0JCTQ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "european kickoff qualifier playoffs format revamped after community backlash sheep esports",
+      "title": "European Kickoff Qualifier playoffs format revamped after community backlash - Sheep Esports",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNnlyTVZFOFZqd0pYakZnQWZZTmVISm9hRkxhRy1jWVNVci1VTWlBd1RDOFJuTU9PUHQ4ZEhwUWhOeHExLU5EOHIzY29nc21pQWZhR1VkbEwxOWxDTVg3NHpCZlBURWJlZ0lKbGpxbDRUNnRva1VSZHNxYTA1cFRQOEdNeHNDV2pyYVBlUmhFMVRiQ28xNTc0UExPTTFXaHFLZVdWRUViaDhQaW9zZ0cyTHVWNjZ6OExkQXhqbg?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "mkoi elyoya were only competing in game 1 which is honestly quite disgusting sheep esports",
+      "title": "MKOI Elyoya: \"We're only competing in Game 1, which is honestly quite disgusting\" - Sheep Esports",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTEJKdmFMX1hncHlEcVFGSHYyR3dSQUU0VXNxclAwMnkwZ3MtWl9PeWtvSEgwMjR6d0hwbXRreFZ2SWpiVGdMQ3k1RE5mU2pTVDBxeDRlWkVMSjJsXzBnMUJLeUJKWVQ3VnhiVGxqckRBZXU0VTAtazdXNkp4TDZmWUlHZS1Jdm9sWkhBd0dzRlZoWmp1eTl5U3QxaC1JRTV1Q19QWjF3Tk1fcXN3ZE00TkhucFZNNXdaQi1hbTNB?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "coach moodys team falcons qualify for m8 world championship thegameph",
+      "title": "Coach Moody's Team Falcons Qualify for M8 World Championship - thegame.ph",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNN05QcTNhdi1LaGhfcHg5aTEteGNhNjJxRXNIOE5uU2QzT21IV242aXNMR0xvWlBkOEZLUHNNM2VNbUJURXZRV1l1WUtxMkk3NGVZaEltd25VSXg1UFhiVFJjWWVxajE3b2tfOVNpUzhmcVdNeUJjNHVqOTRDNjliWnpSR08xcnJnNXVndk1mZHU2Ti05M1RQRnZOWEg5UlprR0t2dEJfUQ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "brawl stars world finals 2026 dates teams prize pool and format sportskeeda",
+      "title": "Brawl Stars World Finals 2026: Dates, teams, prize pool, and format - Sportskeeda",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPVy1BZURsdngtZk5hTEo2V2hXRjRaZjVVRGdXWGxYUkQ4SkdfdnVzV19jZkJaX3dpMUswVlQ0YzViUlY0RGJWZG95RUdpSzMxM2tWOGU5NWhmTVM0V0c1bTdfU1d5c1Q1YmxidnZGQ2Uzb3FueTFkOHV4a2EydkhnN1p1VU5MNUI5NzJwTGgxU1JJR0piQWdpXzhpaXY3TkN0TXc?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "esports is now geopolitics by other means asia times",
+      "title": "Esports is now geopolitics by other means - Asia Times",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1uUlFnR2pwY29nUkdVd3Qxa3lKcTU4aDN3R2VPeDBiZzdXcTBSSkVlZk9ydm8tdGxnb0g4eFVjYVFPVGdiMUZEVVdJUUJXUTdYSWRpSFZoaGdEVEVLd1VMX1FlbkUzNDA4VGVieWhJVWl1RWU4eXFmajNUbzk?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "fc mobile stellar scorpio tokens know where to collect them sportsdunia",
+      "title": "FC Mobile Stellar Scorpio Tokens: Know Where To Collect Them - Sportsdunia",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRklaeHVFTFA5NmlTcHdsM1AxZ3ItMnozb1F2aVNyam91WWpQV2QzUmRLM2tRXzU1blI1clZIWnlnVElQNWJxS25PYjBySGhqLVFEd0ZrYWF1Z2pkcWdqSGt6OTJqZkt4UHFLVVBsb3Z3YzJKOFQ0TmVUSEphZnR1QmU4SThnMHNP?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "gpa pro grand finals 2026 schedule games prize pool sportsdunia",
+      "title": "GPA Pro Grand Finals 2026 Schedule, Games & Prize Pool - Sportsdunia",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQakpzWERmNHFuTGhSb0h0NElFZ3lmSHhFbGE1LWdMRFZHOHJoOExjQ3J5WkpKbVFCNjdJX2tuamtuQ2x6anoxU2ZVZU9lQjdyMkJKOGwxUGRJNkNRR2Nzelp6VWFKdHhXWS1jS1hCNlBhSmZkZmhCSHFkM2pIdENzbmN0TVZVQXFXU2JQRFFoRERZNUE?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "level up finds its story between esports matches heyuguys",
+      "title": "Level Up Finds Its Story Between Esports Matches - HeyUGuys",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQc3N4ZDRSUVBnT0VYODZEX0dSeGY3YjZYYzVlTHNvXzg1MlFrTkJpTDk0SzQyWHNYOEhrcV9TbUJfRzVxTG16S0xaUi1tdDFUcmpoUkVvcVdhN2taRkI4ZUlEUHNPcVlXaTF4b09TUTFhZXFra2tDMHFzVjRSODhPc0xlZHLSAYQBQVVfeXFMUHNzeGQ0UlFQZ09FWDg2RF9HUnhmN2I2WGM1ZUxzb184NTJRa05CaUw5NEs0MlhzWDhIa3FfU21CX0c1cUxtektMWlItbXQxVHJqaFJFb3FXYTdrWkZCOGVJRFBzT3FZV2kxeG9PU1ExYWVxa2trQzBxc1Y0Ujg4T3NMZWRy?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "hightech atari hotel with esports venue and creator studios breaks ground in phoenix ign india",
+      "title": "'High-Tech' Atari Hotel With Esports Venue and Creator Studios Breaks Ground in Phoenix - IGN India",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQdE9FSmJ2V3BTSTJueUdVTHFWTzRBdlY0VW5BVngydW8tUUxNVF80c2UzWnhESl9Uano3anNwLUhjWTU4SFZTbTNxdl9DeTNOeW9tNnBlSHdWY252N3hFbTVFeVhVMVd4MlJ5M2NrLWNNbEw5SDJUVUR0RkI2QzczQUo5bUEyVGJxenRfcTkyOFlHNkxLUExMbDZzcjRBTW9va0M3MlIzQTBRbTRRQklONUxDcmt5ZU41OVUwYWxn?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "pubg esports 2027 india joins emea splits pgs changes dot esports",
+      "title": "PUBG Esports 2027: India joins, EMEA splits, PGS changes - Dot Esports",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBTTHRDMWFaLTNvS18waEt6V2RpWE9IdEwyTUZ2eXNOWF8tWUhrQUc0b09zNUtKWXg4WVJOMkF3U0hnQWxBZkFYS3RFXzZ1YjhyY1hhMnhBTlBQdFhPTVpsTldpT3JieFVEVlhoTVpCUndwQQ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "jl has explicitly stated that he may leave the cs2 pro scene hawk live",
+      "title": "jL has explicitly stated that he may leave the CS2 pro scene - Hawk Live",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE54WXdxRFFVRmRPTFhMRnpPM0hDZms3UkpBbEVqdXlnLXpwYVhuX0pobGl6VlVXRHV2Zkt1MGxjU29sSll4a0tvQ3VWUjRkbjZMdzkzU3lWRWxsaDVXcThjMTJ0TFQ3bmVEYTM2UjlZX09Cend2U1Jn?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "apex legends tier list by rank season 30 picks 2026 shatteredio",
+      "title": "Apex Legends Tier List by Rank: Season 30 Picks [2026] - shattered.io",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObXZFNTJzNXdhaXp6Yk5OaE9PTWlTUmh0NUUwTEJ1TWEzTDl6a0RjUDRpdjdoVHpTUEJqY3lSQ2JwZzZlWVNEcUl4RmVFbWx6d1dBMnA2YWtkYU5OUVhrZGZwVWJnMVVYOW1JVy1UaS1vcWpBckU5X1RNdmVXNU5Tb2diU0I2WTdpd25PVzZSS2FmTlE?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "capcoms firsthalf financial results receive a boost from the onimusha resident evil pragmata and monster hunter franchises wn hub",
+      "title": "Capcom's first-half financial results receive a boost from the Onimusha, Resident Evil, Pragmata, and Monster Hunter franchises - WN Hub",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1XUjNJODQyNWpHMG8yUTJGU0QyUG1Oa0xuVE5aMUJuZXRHTHJ6cE5jb0FSTlJfN0tXbjhkY0FHWWFzSm92NXJWSURZeVRWeHMwSVk2R2Vn?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "tl isaa after so paulo championship exit well keep looking forward to playing here again sheep esports",
+      "title": "TL isaa after São Paulo Championship exit: \"We'll keep looking forward to playing here again\" - Sheep Esports",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNeGxfNkQwYnRJNndUYWxLbWZhajZrcjlhbGoyUDU4T1pVUDNtR3NOY2UwS3NFcmZ6NTMwRTZZUGRSUlEya0xaTEJ1cW9NQ3dkQlBRUEZ4NHIyYWlvUThhRkFDcjlNQnlSdGxtamlBdkR5bUVwSzFPVXVmazdzdF9rVTlUaEg2VjgtLWQ4cF9WZEUzUjZVVlZQeWZmUkpHU1M2Z2d3eGdKQXI5eVRXVmZZVGRuWTFPZnJrazhtNzRFTEZQbVQ5QkNEZXl5S1BCRGc?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "worlds 2026 the vietnamese team concludes their journey with many memorable moments vietnamvn",
+      "title": "Worlds 2026: The Vietnamese team concludes their journey with many memorable moments. - Vietnam.vn",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQV2ptX3oxTkpUNWs2LUxIMUxub2tabE5nSFNBUkZUQ3RWVzdGdXY0bWRJVmJrbjVFOWZsdUdLT1FqYmU4cVpVeEpuNnQzTWc4YmZWWnloMFg0S2lzV1FDdjFnbmVZNDZZellkVVpRMWZONVNDOElNUXhEMUZvSHRybUpsZFBqNl9FZU1CQW84NThBLVQwRFE?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "cs2 oct 28 update introduces big head mode along with lar files talkesport",
+      "title": "CS2 Oct 28 Update Introduces Big Head Mode Along With LAR Files - TalkEsport",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE55b3pfTjlLMndJU19QTFF4Yk9qN1pURDBmdWhuQzR6OUl4TTdsY0UybTRHcG5RaVZ2TFBoNk9xdU93eVNJM3k0Zmg5ZUlGUmtkT2VIVk1fblBwX0QtZ1o2UmlQZ3Y3ZjhmbTlka0FqTVBkSFRHZzJNWFk1MWQ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "g2 gozen players report death and rape threats following game changers championship exit sheep esports",
+      "title": "G2 Gozen players report death and rape threats following Game Changers Championship exit - Sheep Esports",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPMTJ0eTV0ZHNiZElXc0RIRzE5MUl0aFNxWUlkSEdwWWJ3d1k4ZzZkcGtMQ082b3RNaGV0TFZpMUdUc3B3YTJMeS1TSkc1eWt5d2xCcmlxRS1leXRtd3lwRjhVektpTnR3eFdvbEx3aTRlem9ZVmo5ejNhcWZsbVNfdWRDdEtaRmtEamREeExCLVhMRXhFa05ZeGt1Y3R6U0tmaU1vbzk2Zmpta2g2Ul9rRjM4Q0hud0NnYXhqMGdlblRJZXJoRzZmX2dheC0?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "avatar legends the fighting game unveils patch 4 nintendo switch 2 release date and esports partnership console creatures",
+      "title": "Avatar Legends: The Fighting Game Unveils Patch 4, Nintendo Switch 2 Release Date And Esports Partnership - Console Creatures",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5RMmdaZHE0UjJFV1JHWGJielFKSnJKbzBmR1VMZWlOaHE2SWdZUFBJT3BmN1ZYTmRaRUptS1lTOVJCemdZRlY5RllLYW5mN1JwTnhSZFE1YUdoMXhfZXNMVDYwZEJ1Yjg?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "lol worlds 2026 swiss stage schedule results standings and more talkesport",
+      "title": "LoL Worlds 2026 Swiss Stage: Schedule, Results, Standings, and More - TalkEsport",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdVFycTdPR2Q1SkdSeEpuTWVoUTBFZHRwSkh5ZFZ0RFJicmRlcFZnRzVKN0YzMzV1SThEX2FUZnF6eFlVTzlvT2xGaUI2TGpHRzVEY1dpYnR4SWV2YUJQOTVhb3F1Mzg3UzExRGhxejBLbXNJLXVvMXZtQmZjczRIaHJrOWpmNjVwZDFtVmppaHNqcjNkYVZsQVljN1FpY0IzQmc?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "ig wei because were the fourth seed not many people have high expectations of us sheep esports",
+      "title": "iG Wei: \"Because we're the fourth seed, not many people have high expectations of us\" - Sheep Esports",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNVE3cHFmZDZiLXlpbkEweWJHQ3FPTkZ1czBrZTM1YWFfUS1IV01yVkZvUExNcHhwdGJ0TXFnSjhRNkRkX2piZkp6bl8wM2ZCR01zTUFoa2ItNkZ5TDJhTG1UdGJyV1hJMkdoUU9OZlJiMzZHVGw0U0p6VWNqTFpIQllGRTVERi1UQWJQT1JWT0JfcFE5YkI1b25XNVF1aWxDLXBHWURjLW9nVmhFVHNfWnBGa09MYjZUVU9uS1d0T2NmcWc?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "how online gaming communities are shaping the future of esports south west londoner",
+      "title": "How online gaming communities are shaping the future of esports - South West Londoner",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQclU0bFVNRWl4QkpIXzV1cjFrQ01aV2c5R2szRXJyYnBHYTFhVUpaREJCb244TDVWbC1RTGxSS09USGF1ckMwbWhaaF9tNVY3dXJIb0RCQXg3eHpNalh1MDJtQmlyQlU4bGozY25vNHk0S3BpUXZLdFNoUTIxOGx0OU5WSnBkcW9NRWZvYw?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "meet hush valorants newest agent on personal style horror films and growing up in guangdong nylon singapore",
+      "title": "Meet Hush: VALORANT's Newest Agent on Personal Style, Horror Films and Growing Up in Guangdong - NYLON SINGAPORE",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTVlwc2cwQkxmMDhMd1JLdlk0aHV2Mlo1QU5YUHVtNnNzVHduMGJRc3g4UmRUY2k1N0cwbVFyWHM0UnJsa3Bia05FQzl3eEhyOFYtZ2k2TGU1OEpkNWh1bUtlaHJ4alBYQW83Q1RNYmpMTlF4NFpkYkc2c3BfdzNweFZ5bGVOb2dldjdkRXFSM2RhODhzU2NfalJZYXV3QmJoTGxFT3RpOG44YmpyUzJ2Ylp1dw?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "sk thuy i didnt think we could get destroyed like this sheep esports",
+      "title": "SK Thuy: \"I didn’t think we could get destroyed like this\" - Sheep Esports",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOY0NJbU0yaEJ5Z2xCM3BzbDVWcEhjeUNPQjdPQTNZa1VMVUhuQlE4RDZXTE9lRXJwd29laTFqSkE1cU84dG5iOHpORF93SnhfWWhCeUc3SFZNOHZXU3FfYVhfYnh1NGgyeFdlWm5uRmJGRUUxR216UzhhTW8yaE1JTHhyZXV2cEJJOGxiakFDUGpZOWZybjJ6VnpSYkFINEo5?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "t1 and ig secure quarterfinal spots at worlds 2026 in round 4 players",
+      "title": "T1 and IG Secure Quarterfinal Spots at Worlds 2026 in Round 4 - Players",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPbFNOQ0FuY3pIQThoVmdJellsT3gzSUE1TFBjWWpCc0d4bHpRSEs0SXRMOXFjRi1WQndmVWkzVjF0S05TMExvTUMtcktlejJNbU9ONnFHSFYyY1JzU0dzRDFYSU9NbFhBZ1Jod29XbUJyRWRuaER6T1E1c0txb3BaX3ZJSWhnazNhZDdHU0NQa3dUOHZPbGhuatIBoAFBVV95cUxPb3JrTXVCdy1xdDA2N09pbkxmam5uZ1FpNGlwSkZIZkZuNEE1M0FGbVd3SjBpcHE0SnU3YnlDaHhNd3RKZWRRMG1iaFZ5QmJ5bUtpMUZPcW1uM2NqUTFsRE1vVGdFX0dZUHZ0Wng1TUl1Zjl5LWhjcUFIYUVXQ1dKaDhyVzB4MndVb0Nfc2huMmxPR0x2eWlFVzRyU0o4dEJJ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "invictus gaming t1 snag league of legends worlds playoff berths field level media",
+      "title": "Invictus Gaming, T1 snag League of Legends Worlds playoff berths - Field Level Media",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOaXpXRmU3U2ZlZUZmNVRkOUs5ZjktYlVUTFAySUtsQVNoTnBRVVRLVzNncXkwTTA4Z1BTbjllMXJrOFJuSU9JLUtkZlZCbUM2djAxMGNyZ01uVXFxdU81QXI4RWhtOThiRURvNkw2MEt5Qk5CZ294bFZnZVdfOGE2eS0wdnBueGtfaTJwQ3BVbFlSTnc0UGJYcVU3SG91VlpLV2c?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "t1 qualified for playoffs after koi win which peaked at 173m viewers esports charts",
+      "title": "T1 qualified for playoffs after KOI win, which peaked at 1.73M viewers - Esports Charts",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBySHVlSnVxbDkwNGZLdTBscFdCQ2J5cFYzYVVHTjFmMnZxMkpSSnVEMy1hNGlIWFVSMV92Zld2ajMzUzE1TEtfdXFmcm1VNjAtcTRSY1BDTTA5MXBnekhJVHc5V0pleFZja2c?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "mobile legends bang bang wins fifth mobile esports game of the year award at gamingonphone awards 2026 moonton",
+      "title": "Mobile Legends: Bang Bang wins fifth Mobile Esports Game of the Year award at GamingonPhone Awards 2026 - Moonton",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9FRGF1aEgwVVZwNzJPUEw5anN0WmlnUkdvcHZIcGJyS1BZQlpSN0doRWdWbnJUdHZicm9TSDhVSGtGbzUwRTBRclRLY2k?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "blinn picks up esports victories in overwatch valorant southtexasnewscom",
+      "title": "Blinn picks up esports victories in Overwatch, Valorant - SouthTexasNews.com",
+      "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNcGhSLTZoUExLcHRyemtvY184WjBMdVJtVFBaLW9FbHdiVk5fcVBid2VLLUFTYUx1SUF1QU1vWTlLVnV0LTd0cHh1dEtaNGZJeldBZmtpa2xvWlltV2IwWFg4NWZ6emJZNUlSUmZLYk1WSGxVODVCSlFMcFMwbEtBM2tYcmptR21yNjJEdVQ4M1V2V2xJSnctZWphSTBrTjVLQ01reGtGWE8zM0tveE5FbmJYUlNhd1drLWxuM1ZncEZhTjJMc1hRNzA4MmNiVEtsdjc3c0tpNVZrX1h4Tkd3Q2NxQTgxdWtNbENTM1NDTVRFOUZEaGN6aWk5STZXWkJGUWpSaG1pc0g?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "shopify rebellion secures two world champions for rocket league roster insider gaming",
+      "title": "Shopify Rebellion Secures Two World Champions for Rocket League Roster - Insider Gaming",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE0tVUJuYWo2bGtveXlscEZ5MEZYVElSQ25NNVVrLXpqd0kzdmhCTnRGZFVCTWlTWmhGTmpVaF9mc2RmMjFHRUVBeG9Gb3pmYnlKYzVKUTQ1SlI4U2VON0Z5VXBhbWY2Z3EzTzI1cTJ5NXFLVG81d19HX3lKYw?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "dentsuiwmbuzz india gaming awards season 5 complete list of winners iwmbuzz",
+      "title": "Dentsu-IWMBuzz India Gaming Awards Season 5: Complete List of Winners - IWMBuzz",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOakhJRndMRWYyNGhVWllpd2ZNNkd3RUxMX3c5R1JnZ2NBdmMzYjhmMVd0Q0YxS0lsS2d1NlN4RVUwQlpCWFVfNDIxNENzZkxzY3B0c0hkMzQ1RkozTTNSRThEd25CLXFjUGVVUmkzRVI3SVlTa0RUUDBJQjRhVzFldXl2WkZnY1F5UlZpbVQ2Z2RycmFlTnppM3lmbnI3ZHJrQmZnY0M5S19zRTZhQWtN?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "nemiga eliminate fut to reach semifinals at pgl masters bucharest 2026 skinclub community",
+      "title": "Nemiga eliminate FUT to reach semifinals at PGL Masters Bucharest 2026 - Skin.Club Community",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMHdaa2VMbWhxbnBHSHltYWM3YVlVRFd2SGR0cHFlZjVKUVFNZEdfYlRxRkhMWmkyN05LMm94dTNxTEJjRDBGTGp3NTBZbkR0d0REZWhWeXNxNjh3akJVam5ab1ptbE14NHI5aGZjNTFwbnZNNVVEeXM0ZG1icDZ6aWt5aHd5bTRnT2U5M0QweFpqaldnZGRMS3dPNFBKd0xyVXNNNmxOaHFzQQ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "sources persia set join nonghsim redforce coaching staff ahead of 2027 vct season sheep esports",
+      "title": "Sources: Persia set join Nonghsim RedForce coaching staff ahead of 2027 VCT Season - Sheep Esports",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRC1ndjZWdHlRUmNfZjBTNDZCY3R0MTdGbUhrY3ZQWUJYaHdMTmN5Q3RmTld6aUtqS1pncGpRUEo0WEQzcjZCRFdxSkJQMkpQR21sdktvSG11OGkwOGNnS0xGem54ZmdPa1pMNThIOEFseGlYMm9halVYalNHU0ZjWExuN0VZdzJNN20za01CX0dKUnBPMG1BR0FCNVRwYkZPRFVmWkdLOWlpMTNiR3FwY3JhcmZUSXMwYVlTYnZnNDJwRlk?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "hoody and al0rante will play for joblife in the 2027 vct season sheep esports",
+      "title": "hoody and al0rante will play for Joblife in the 2027 VCT season - Sheep Esports",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQd2c1a1hZRVkxRW45U3JfN1REalU0WGlGSVpPTDYxQndWdXFJbEpkQVBRdk5pSlhOVUJlWjJXbXpOVndHRmU5SDhJT1FsWks1aE1BVnBKb3R2TGhOZmdmdHoxckRnOGZHclZXNzUyQS1rU2o5S3FMQThyeUFzRGRoelVBY1NOREZ3bGM2bGsxODJ1S2dsM3l0eVdFc0c1SjZKeC1wZzZTWjFUZFk?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "fortnite admin panel codes october 2026 destructoid",
+      "title": "Fortnite Admin Panel codes (October 2026) - Destructoid",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBidnYxZXhoNG4zcnR3NzdDTmRuVWpSOW51dVRnVUE0MnZhM09nZVhCMmVma0t0VXB2Uk5EQkw1YWphWlBLU0xUYUItVEJmMVJsTFQ4a3pORFdPbktUcXEzRUZHWHhUUQ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "aurora gaming enters valorant with derke boo dot esports",
+      "title": "Aurora Gaming enters VALORANT with Derke & Boo - Dot Esports",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAzQ0t1eUpHdTRsLTRRaEZDbmNQUWF4UWhnRE4xeC02dlozYU45WlZaNWRMejYxcEFPb1g5dFZwN0dhcldrSjc4RUtEd25wSFBleDVaOE4tb1RJdTBZVlJYMURvbGxPNE5yWFV1aTZtaVQ3TDlaanBEag?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "how lower brackets give dota 2 teams another route to the final khel now",
+      "title": "How lower brackets give Dota 2 teams another route to the final - Khel Now",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOZXNfNVRsZE1KVVd0aVZVdklEMXZibExLZkVrN2NwZ1NoZW54TzgtQ215V1RoS1FYSXlIZFNnXzV4ZU0zMmJ1bXhrV011THR1WTg2MEE4LXhZb3JJY2lMZnNsY3FnNlYySHo4eFNFcF9hYUw2UVVNLXVsZnFJMktiQUpiYldKNUktTVEtLWVR?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "aurora enters valorant with derke and boo insider gaming",
+      "title": "Aurora Enters Valorant with derke and Boo - Insider Gaming",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE44RWx4SExuWWEweXNWeW1HbzNjMkJGRjE0MldJZ0hUSjkyZzQ2c1pEb1F3YXNpOFoyZ1pVY3JVQmlDZDF6MlpTdVBwVkZQYmNwOG9Va0F0S05jaHhxdDhMYngteHpoVVZKQ3hHdDR6b0swMExzSnRzeQ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "sources patmen set to return to paper rex for vct 2027 sheep esports",
+      "title": "Sources: PatMen set to return to Paper Rex for VCT 2027 - Sheep Esports",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTXZyYXc1Y0ZJU1lLN0RNS2Nmb3A2ZGxFTkp3aTFYbkxpdEZzSWxPSkRiTWxkVjVrRXV5ZUVaVUYxcjJvd0NHRGhqaDdyWktubi1ORmRKTnBRWkpHZkE3bVJoZ2VwVThnLVEybFdoa1JKb1RjN2VaYl9PaFlBa3R0QkttelBRcjl2cFgtc19RTW0tMFJNZi1obzJnME5tYmM?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "korea esports association riot games recruit 2027 lck msi host cities",
+      "title": "Korea e-Sports Association, Riot Games Recruit 2027 LCK MSI Host Cities - 조선일보",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQNEZ0SHNWOEV1NmhxSmdMODBFOFpIZlRVYjNfVUY1Ukl5N0l3MUtOVDNWV3NYZDhBc0J1SnU2bTJKRENIM0tvR013ZnhoZVk3WFdDb1R4UkZPWXc4ZDQyX0dhRUJ4QXpqM0N4aDZGMUR2bjNDUXZlcW1IVTk0bHBTM01xM1loUQ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "2027 pubg esports whats changing pubg battlegrounds",
+      "title": "2027 PUBG Esports: What’s Changing - PUBG: BATTLEGROUNDS",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE0xZkRyWUdPQVF1UnB2aUFuMkNyME5waW9yRlQtZ1BjNXRBeWxGXzJTQkxaU1hRem9EMm15NldFdFN0SDhUeXFWaXNB?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "ences young roster stays together after the bankruptcy pleygg",
+      "title": "ENCE’s young roster stays together after the bankruptcy - Pley.gg",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZml3LU9xQm5GX3JYRlA2a1NrUUJ5SjkyTjQ2MFA3blNuYW9UOXZmTUIxbi02NGZZcnNuUlVlU3M1MktOX1Nfa0pGUFJFZ1lfaFAteVljeTZMVGJiZHhsVFJMWW1qSTdrWUlPMjluTFh3Q196Tk1jbUc0UVFaaDZHMQ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "new call of duty game sparks outrage for including real footage of seoul crowd crush that killed 158 people daily mail",
+      "title": "New Call of Duty game sparks outrage for including real footage of Seoul crowd crush that killed 158 people - Daily Mail",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTFVmT0x3LWltR1ZXNTN5UHI1X2hKNDBRRTI0NkNHNGxPV3g4ZUU3S0Z2allvUkgtQ3Q5T1N5c1c4d00zX1RQdGh0Y3VWcWh6cUQ4TDhXcnJ6NTZwTEhIZHRhNTVRRkFiaDZMSmdMUHdTbGJZVmJXR2YwSUFkeHh3V1g0LW5XOEIyZ1ZWaUFBdzJJMVhrbEZ2Y3RyWXhKS0lINWRpbnR1d9IBpwFBVV95cUxPTFVmT0x3LWltR1ZXNTN5UHI1X2hKNDBRRTI0NkNHNGxPV3g4ZUU3S0Z2allvUkgtQ3Q5T1N5c1c4d00zX1RQdGh0Y3VWcWh6cUQ4TDhXcnJ6NTZwTEhIZHRhNTVRRkFiaDZMSmdMUHdTbGJZVmJXR2YwSUFkeHh3V1g0LW5XOEIyZ1ZWaUFBdzJJMVhrbEZ2Y3RyWXhKS0lINWRpbnR1dw?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "aurora sign derke boo and trexx as navi release their 2026 lineup pleygg",
+      "title": "Aurora sign Derke, Boo and trexx as NAVI release their 2026 lineup - Pley.gg",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPeFR6UGUtck5tM1lsanNuM0Z4V0phM040bFItLXhpQm1vbkNVSGZkMWdjZm11OXpLclhMZVlKVEVrakwzSFp3OHlLdnltaDlmTWdFVjNER2k5ZHJMLWEwdndUU1I2SEpMNk1NSlNOSjJQZC15Y0JWY2Y4Umt1N1BTZ3pCcTJUYm5wMmtZR1IzRkFMY2xQUnc?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "valve introduces big head mutators in counterstrike 2 alongside silent reload adjustments and leaked lar rifle files pleygg",
+      "title": "Valve introduces big head mutators in Counter-Strike 2 alongside silent reload adjustments and leaked LAR rifle files - Pley.gg",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOM0tHNk05aHFfRGZNVk1LSmgwQnpEMUZhNkE4V2puNzJ1Nm9wZHllX3c4ckRaYVozS0hJbHBOOG9GNWpBMklLV0p3VE85U3ZYcEMydEl6TDF3VWh5c2gtd2VrUGpwaGNnMHE1bURjNXdkU2lZb0xUcG5zX0hSOWVFbUNsWjZZdzlaZ1ZyWVU0MG9rOXA5V0ZJVlpoa2h2T3ZmRmZCRmZMTllNTGpOUG55SXJiVzBZSUhlejBHbmdIVHhYbFM4V1BXZFRScTNIR2tNUFA0Rw?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "final matches of cs2 pgl masters bucharest 2026 playoff bracket results esportsgg",
+      "title": "Final matches of CS2 PGL Masters Bucharest 2026: Playoff bracket, results - Esports.gg",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNejlrd1ZReVlOWG5hV29BclREZTc1X05rRVJKRVUzTWQ1THZQc1prZ3c5WENSeWVGeEg1MkRqaTBycG91dF9GWkt3eVh2SE01MUYwTzdrX1dHOTZoYW92dGdZNHR4dmhaMFl6dmhSVHZHUGtEMmRIcmFSOV9lekhJMUpfTktmZFVLVF9tVw?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "league of legends worlds 2026 hypebeast",
+      "title": "League of Legends Worlds 2026 - Hypebeast",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBpUWFsb2ZfbFVqa2kzSWZ6Tk91dk1RcnB5X0d1bzdlNmt6ZW0taGU1VFQtYThEOFJrS01wajNzaGdfUi1TOUJRa0c5MUZNb1h0MnV6QkFhSkgtUDF3ZUF0ay1ZVE12YU0?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "marvel rivals ignite grand finals 2026 schedule participants format and 1000000 prize pool players",
+      "title": "Marvel Rivals Ignite Grand Finals 2026: Schedule, Participants, Format, and $1,000,000 Prize Pool - Players",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPeXpkc0NPVjkzQ0sxejU3QV9vNE9vUHgyMS1IUW1yS0FKNVVJSVRoY3ZIRy1mRlR0aXdtbDVlc0dPNGZySHN1aUZlTWhSeW9MekczRkNJWjVzaThqbWNFZlJjNHBRT2ZPZWNGMDlqaDV0TEVNbm9hSnFSX2NRY0RMcWMtaFdYeDZUa0dISDc2VURUSndoamtxcG5nZ3hpdWJ4RHhrd0FWSDNtcnJrUGttdEZmdVp5N0MyUU9Kak51Ul91UdIBygFBVV95cUxOZlFUeTFEMThhR0xHZmIwNGFRM0ZpZTY1am1PRVNXdnlxMmZsUDRsUVp1eHpQRlhWVndFN2hqaWxBMDlnTlhMQ0d6OHBCLWNiaXlfaVZEU1RXRU5RdEwyVW5UNEtpMnhBZ2RMUVJ6RFZjZlVoUlhXb1BRUklUcDZqbkNza0hEdVVSTGc2REdYdjNyc0tjNmlzSncyc0dlLXlNY0VWcUdWQzRGSWx5MnVuclpxd096S19yX3Z1ZC1aeWxGMU9GUUVhQk1R?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "veltryn esports fortnite veltrynesports team overview and viewers statistics esports charts",
+      "title": "Veltryn Esports Fortnite (veltryn-esports) Team Overview and Viewers Statistics - Esports Charts",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBUY0lsNmZxRFJvZmZhejg1S1lkMW1IdTVGOTFDaHZSS25GUGNZQTVuR2FnNFdIU0xpTlllcDhRUkJjQzRnRkUtaXBmWnQzNklBOEtnZ0hiUGtOSEYzQ3g2Yg?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "save the children urges esports industry to prioritize young players wellbeing players",
+      "title": "Save the Children Urges Esports Industry to Prioritize Young Players' Wellbeing - Players",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOQnppZlVuV0hVdlZFdWg5d2FoNkRjMUswMVNYR2V0N1BhMm52eFFrNXBOUGhUN1ZSSnJUaGtOcWRLNWpzNVRrWFhwUjhRS21ZV3pRMUk3REpVeEh0eEIyNTBXVDR4cHdnQ1FyVGZZN2ZEc1Bnc2VhTWdFLUlxaktXRTBUdHhkTzI3UDVfWGVfcWwtMG8tU1Qta3J6bFpvTjdLMC1zVjNuTC15VnpXQ0Fn0gG3AUFVX3lxTE92dlp5eElNY3NPRVhzeEZZUjBDYVZPVDVNSGZEWlRtV1JucTgtOEpueFhUWDVJb0RNWmxxeEpTNnJnUTNtTmNpSFRtNlVsX2loY2lJcEVVVlR4NEFpakRkYTBnVVB0RGtFRlRsazl6TVd3UTBRRzM0R1lkOFpKTU1iNGVOb3l2dkJyODhBbmtpVVJMT0s2bGc5UWoyaFhQLU5lLVhYcnFUcHJzeldBeEJxX1Z0UE4tTQ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "free fire max redeem codes for october 29 2026 claim diamonds emotes more rewards analytics insight",
+      "title": "Free Fire MAX Redeem Codes for October 29, 2026: Claim Diamonds, Emotes, More Rewards! - Analytics Insight",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNVFVzdzRmZjNsSE13QW9JWTlqcndqU3NfN3F4RWRNM3ZnZ01kVzJLVk1kenVDSy14dFQxalktUUNkeG01Tm5oYTlXWTViaktvUzhEVHVSTTJsTjRvc2E1dnVxMXlQTWxhZjlMa2pvcHh3RmJkMXhVLVpibjJaX3BnT2dyZzBrT1lCNzlmaEhULTdYR2VSY3ZoVVJOTDg5eHdmU1NwMnNPdlRfZkVRQWY2VTVnV3hBVXFRUnZyU0NB0gHLAUFVX3lxTFBsdWdiY2k3Y0Z6UEsyekFFUDVKOVV5RlZWQlNFNTN3N0t2ekJENXJYQjZDOWEwaGZ2b3kzLWVJbXBFaHF4YlU4Q1Nscko0ZmVvOGNZUnFZMDVILUlmQXcwUjlYeEtCeVl3Z08tR2Z4OUUxRTU2MlZQbTJGWjBKQlo3RWtxbWY5cWItamtWVFB2NnhXMzg0dlQwWmF4X1lmODJ2YWhycGJSSGd4b1M4cnN6TEtseVcxQWtUUDBzRm9oWTRzTERFLWQ3bV80?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "call of duty sparks outrage for using real itaewon disaster footage in fictional war scenes digital news asiaonecom",
+      "title": "Call of Duty sparks outrage for using real Itaewon disaster footage in fictional war scenes, Digital News - AsiaOne.com",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWUhVcG9XeGtaaU9NdDZ3akxyLUV4dE4zYWZOY3F2VTVWaXlqYTY2Y3lGNUVrMThzU3EtV0l3cXFsS2kxcG5nRWd3YXNkZGVYMnVJVXMyVTNWSXlfN1dPT0RGb0ZmR1RlaDdiNE9OcVN2eFAzdDNkQ19UZ1JhVkhQUkRyamo0bldsaVRIM3RIZnlzV0dxSDRqeFloVTFvNDRBTkd4N1NUZWI1WHVWNmh0azIwbw?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "nlc 2026 summer lol schedule and results esports charts",
+      "title": "NLC 2026 Summer - LoL - Schedule and Results - Esports Charts",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5rV21TeURrSHhqUU96X0xSc0hRT0NSLW9GRnlnUzdac0RaUzRRb0drdUdrTEZFMzEwbFZQdFlJdkEwcUxib1gwY2V4TkQxdkNVQmFhbXBGQkhlcGx1bm4wSklIUUZrWjBNRUZNd3Rn?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "xse pro league 2026 cs2 schedule and results esports charts",
+      "title": "XSE Pro League 2026 - CS2 - Schedule and Results - Esports Charts",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5jcDVKSk9iVFY0OVlXRFRha0VzLWdQamtjMVRuZm9BV3Vlb1piNEJTeU9mcFdLZjdfU3Z6WG56a08yRnNKbHBGcTVabU5ES2Rta2YtY3duRkNvVnQ4OElQazRSUkE5NXBXZFBRR3JMU1VYYTZX?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "pubg mobile world cup 2026 ewc pubgm pubg mobile schedule and results esports charts",
+      "title": "PUBG Mobile World Cup 2026 - EWC PUBGM PUBG Mobile - Schedule and Results - Esports Charts",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNRXFkN2ZmTFU4bDZ6UkluWkZrUFV4Q1lkaTJsSFNyMEtxYmxDSlpIVEZSano5Zk5LMmtnREFIekZoU05uWTlTRTBKSDh4V2cwWHhyOGF5SUdxcXJuYmlCV01JQl9yR0hOdEo2ZGZSbFdvaUk5TUJrbGN2S0JJTXhLY0xGcFd3MXM?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "wow forever roadmap 2026 and 2027 esportsgg",
+      "title": "WoW Forever roadmap (2026 and 2027) - Esports.gg",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPVWtRU1RLUVpGWi1LN01UeDROUEU3eGpxZ2Z3a1MwTVhKNkpaZERhVWgwQWFMWkdWS1ZHb2J4bWxNWk4tQWxFRjFWNjdUM0lWUmt3bWdJUmI0X3p0YVBvbVh5NnF2RU9zRmRCbW5JVWhYNG5jX0h3MEs0SXF0Z0VqOXZ3?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "vct 2026 game changers north america stage 2 valorant schedule and results esports charts",
+      "title": "VCT 2026: Game Changers North America Stage 2 - Valorant - Schedule and Results - Esports Charts",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQdXRLdDBRRVFMaGNZNl9ZNDVSWXJuUXY5bGpWMG5lcFdqYkhNNW9VLUE3T0VLUVhGMkJFZDJ5UmtFN2ZkOUluWW9UdkI2THFscW9NZllNMUY1b04wVHFOcjdBYXRmb3NtUE80V3ljMWFWZk1WdHBJcHY5Wks0eG94OG40WFV1QXBRcHJsdlZNQ0MzUDhhSjVTbFNUQQ?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "mlbb continental championships season 8 mlbb viewership overview prize pool esports charts",
+      "title": "MLBB Continental Championships Season 8 - MLBB - Viewership, Overview, Prize Pool - Esports Charts",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQTm1GT3l4WWtJNmVwRDZnZnljYUlNb19mR1loTGZ2LS1aYTFRd3hkaWFndXpNWlVZQ0s2OXVHYURRN1BJX1B6ZWFtbXQxWHpBUVh5azV2a0FmRlpkV3p6SzFKLTQzMDRna1RuV2NSOFFEMnpPdUZ6dmJ3VGVqWGpKZUd4eXpTRFVHVHkxQzdac2Q?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "pubg mobile walee grind series s2 pubg mobile viewership overview prize pool esports charts",
+      "title": "PUBG Mobile Walee Grind Series S2 - PUBG Mobile - Viewership, Overview, Prize Pool - Esports Charts",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNNlBIb2FNVjBCSHdBOFo3Q3dJV0cwWVExN1g1NXVaYi14Qkh0ejJYMXFqZUZ2N01xeDlEeGJWNlp3Nk1XNm5vYUpRNjdTTkJ6RWxmQVV2ZF9jSlp5eXVUbE5NbTRFaTZqV3J5MjhMYjRYQWJYWU1pMHlZbWZmXzVXVVZPMlg?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "lck 2026 season lol schedule and results esports charts",
+      "title": "LCK 2026 Season - LoL - Schedule and Results - Esports Charts",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5ob2ZBSnZBbnNVN0VnSzdNWDI3RTU1ZHdFbU12N2hDeUl4QnA3OVZkSVVycnJOblhpTHYtQjZzWV9xVGdvLTB4aUQ4OERjeTRrX2lnN2tFcloxQUN0aXA5Y1lNb1k4UXRGbXl4S0ZR?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "mpl malaysia season 18 mlbb viewership overview prize pool esports charts",
+      "title": "MPL Malaysia Season 18 - MLBB - Viewership, Overview, Prize Pool - Esports Charts",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1VRGtHTUQzeVFra1pXcmprbmVKUlM4YmdZbFZnT0tsdjNZeGdJbk1OSXh1QVh3SWpFbWhOZ1lOUjhNX2xPWnp1ZnBLNlBtV2ZwS3lHTjBJVnNkRm9NZ285VTVaYnVPVmFWb1pEb3Z4VmJud2p0TVR6c25n?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
+    },
+    {
+      "normalized_title": "delta force rise series americas season 2 deltaforce viewership overview prize pool esports charts",
+      "title": "Delta Force RISE Series Americas Season 2 - DeltaForce - Viewership, Overview, Prize Pool - Esports Charts",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOUVFJUktYZlFRSzliYTFHbmVlX29CNFdzM0gtWkRFWUMybGFMNVVqbWx6QkduN196dE93a0tVVXhaYml4Z2w3WTZreml6eVR2Mm5HdklUdzVBLWtNSmtOQTJ3S3IxTFpmcGpIQVk2VDVfcGJUYUhwRk5PYi15dmlPVG1FMXVlaURJd1ZqZmtR?oc=5",
+      "sent_at": "2026-10-29T18:09:54.842975Z"
     }
   ],
-  "last_news_run": "2026-10-29T09:32:20.090579Z",
+  "last_news_run": "2026-10-29T18:09:54.842975Z",
   "last_deep_analysis": "2026-10-19T05:16:01+00:00"
 }
