@@ -241,6 +241,40 @@ class GeneralNewspaperSourceTest(unittest.TestCase):
         self.assertFalse(news.is_relevant(text))
 
 
+class IsGameUpdateTest(unittest.TestCase):
+    """Game-as-product/update/monetization content must be dropped, while
+    competitive/esports news (including roster "update" phrasing) must pass
+    through untouched."""
+
+    KEEP_SAMPLES = [
+        "PUBG Mobile PMGC 2026: Twisted Minds qualifies for the finals",
+        "Team Falcons update their VALORANT roster ahead of Champions",
+        "PUBG Mobile PMPL Arabia: فالكونز يتصدر الترتيب",
+        "تحديث التشكيلة: نيجما جالاكسي تضم لاعبًا",
+    ]
+
+    DROP_SAMPLES = [
+        "PUBG Mobile 3.5 update brings a new map and weapon",
+        "PUBG Mobile redeem codes for free UC today",
+        "تحديث ببجي موبايل الجديد يضيف خريطة جديدة",
+        "VALORANT patch notes 9.0: agent changes",
+    ]
+
+    def test_keep_samples_are_not_flagged_as_game_update(self):
+        for text in self.KEEP_SAMPLES:
+            with self.subTest(text=text):
+                self.assertFalse(news.is_game_update(text))
+
+    def test_drop_samples_are_flagged_as_game_update(self):
+        for text in self.DROP_SAMPLES:
+            with self.subTest(text=text):
+                self.assertTrue(news.is_game_update(text))
+
+    def test_bare_update_and_season_terms_are_not_in_exclude_list(self):
+        for bare_term in ("update", "تحديث", "season", "موسم", "new roster", "new lineup"):
+            self.assertNotIn(bare_term, news.GAME_UPDATE_EXCLUDE_TERMS)
+
+
 class ParseGtxTest(unittest.TestCase):
     def test_parses_single_segment(self):
         self.assertEqual(

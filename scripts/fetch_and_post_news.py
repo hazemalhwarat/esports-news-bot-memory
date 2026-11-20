@@ -85,6 +85,33 @@ def is_relevant(text):
     return any(term in t for term in COMPETITIVE_TERMS)
 
 
+# Game-as-product / patch / monetization phrases. These are deliberately
+# specific multi-word phrases, never bare words like "update" or "تحديث" or
+# "season"/"موسم", because those bare words also appear in wanted competitive
+# phrases such as "roster update" / "تحديث التشكيلة".
+GAME_UPDATE_EXCLUDE_TERMS = [
+    "patch notes", "patch note", "new update", "game update", "latest update",
+    "update is now", "update brings", "update adds", "update introduces",
+    "update rolls out", "update available", "version update", "new patch",
+    "maintenance", "apk", "download link", "how to download", "free download",
+    "redeem code", "redemption code", "redeem codes", "free uc", "free skins",
+    "free skin", "free rewards", "free crates", "free outfit", "new weapon",
+    "new vehicle", "new map added", "new game mode", "new character",
+    "new skin", "new outfit", "royale pass", "royal pass", "lucky spin",
+    "crate opening", "datamine", "data mine", "test server", "beta version",
+    "beta update",
+    "تحديث اللعبة", "التحديث الجديد", "تحديث جديد للعبة", "باتش", "تنزيل",
+    "تحميل اللعبة", "رابط التحميل", "أكواد", "رموز استبدال", "شدات مجانية",
+    "سكنات", "سكن جديد", "سلاح جديد", "مركبة جديدة", "خريطة جديدة", "وضع جديد",
+    "صيانة", "تسريبات", "الرويال باس", "باس ملكي", "عجلة الحظ",
+]
+
+
+def is_game_update(text):
+    t = text.lower()
+    return any(term in t for term in GAME_UPDATE_EXCLUDE_TERMS)
+
+
 REGION_TERMS_EN = [
     "jordan", "jordanian", "amman", "saudi", "arabia", "ksa", "riyadh", "jeddah", "gamers8", "uae",
     "emirati", "dubai", "abu dhabi", "qatar", "qatari", "doha", "kuwait", "kuwaiti", "iraq", "iraqi",
@@ -383,6 +410,9 @@ def collect_candidates(url, now_utc):
         regional = is_regional(text)
         if not is_relevant(text):
             print(f"SKIP_IRRELEVANT {title}")
+            continue
+        if is_game_update(text):
+            print(f"SKIP_GAME_UPDATE {title}")
             continue
         kept.append(
             {

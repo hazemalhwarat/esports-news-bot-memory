@@ -29,3 +29,10 @@ See `OUTBOX.md` for how the outbox delivery pipeline works.
   `when:` search window now tracking those constants) to raise overall
   news volume without weakening the existing relevance/exclude/dedup
   filters.
+- 2026-11-20: Added a precise game-as-product/update exclusion gate
+  (`GAME_UPDATE_EXCLUDE_TERMS` / `is_game_update`) so patch notes, new
+  maps/weapons/skins/modes, APK/download, redeem codes, royale pass,
+  maintenance and leak/datamine items are dropped (`SKIP_GAME_UPDATE`),
+  while competitive/esports news (teams, players, tournaments, rosters,
+  transfers, results) — including "roster update" / "تحديث التشكيلة"
+  phrasing — is still posted.
