@@ -11,6 +11,7 @@ import json
 import os
 import sys
 import unittest
+from datetime import datetime, timedelta, timezone
 from unittest import mock
 
 MODULE_PATH = os.path.join(
@@ -352,6 +353,52 @@ class TranslateToArabicTest(unittest.TestCase):
              ):
             result = news.translate_to_arabic("Team wins")
         self.assertEqual(result, "فريق يفوز")
+
+
+class PublishedTimeFromHtmlTest(unittest.TestCase):
+    def test_article_published_time_meta(self):
+        html_text = (
+            "<html><head>"
+            '<meta property="article:published_time" content="2026-11-27T10:00:00Z">'
+            "</head><body>Article body</body></html>"
+        )
+        result = news._published_time_from_html(html_text)
+        self.assertEqual(result, datetime(2026, 11, 27, 10, 0, 0, tzinfo=timezone.utc))
+
+    def test_json_ld_date_published(self):
+        html_text = (
+            "<html><head>"
+            '<script type="application/ld+json">'
+            '{"@context":"https://schema.org","@type":"NewsArticle",'
+            '"datePublished":"2026-11-26T08:30:00+00:00"}'
+            "</script></head><body>Article body</body></html>"
+        )
+        result = news._published_time_from_html(html_text)
+        self.assertEqual(result, datetime(2026, 11, 26, 8, 30, 0, tzinfo=timezone.utc))
+
+    def test_returns_none_when_absent(self):
+        html_text = "<html><head><title>No dates here</title></head><body>Nothing</body></html>"
+        self.assertIsNone(news._published_time_from_html(html_text))
+
+    def test_returns_none_on_empty_or_garbage(self):
+        self.assertIsNone(news._published_time_from_html(""))
+        self.assertIsNone(news._published_time_from_html(None))
+
+
+class IsStaleTest(unittest.TestCase):
+    def test_48h_old_real_date_is_stale(self):
+        now = datetime(2026, 11, 28, 12, 0, 0, tzinfo=timezone.utc)
+        published_dt = now - timedelta(hours=48)
+        self.assertTrue(news._is_stale(published_dt, now, news.MAX_AGE_HOURS))
+
+    def test_2h_old_real_date_is_fresh(self):
+        now = datetime(2026, 11, 28, 12, 0, 0, tzinfo=timezone.utc)
+        published_dt = now - timedelta(hours=2)
+        self.assertFalse(news._is_stale(published_dt, now, news.MAX_AGE_HOURS))
+
+    def test_none_is_never_stale(self):
+        now = datetime(2026, 11, 28, 12, 0, 0, tzinfo=timezone.utc)
+        self.assertFalse(news._is_stale(None, now, news.MAX_AGE_HOURS))
 
 
 if __name__ == "__main__":

@@ -40,8 +40,8 @@ CHUNK_SIZE = 10
 CHUNK_SLEEP_SECONDS = 1.2
 SENT_ITEMS_MAX_AGE_DAYS = 10
 MIN_AGE_HOURS = -1
-MAX_AGE_HOURS = 16
-MAX_AGE_HOURS_AR = 10
+MAX_AGE_HOURS = 12
+MAX_AGE_HOURS_AR = 6
 FOOTER_TEXT = "GG Esports Watch"
 IMAGE_FETCH_TIMEOUT = 6
 NETWORK_FETCH_MAX_PER_RUN = 50
@@ -994,8 +994,85 @@ def _truncate_at_word(text, limit):
     return truncated.rstrip()
 
 
+_ITEMPROP_DATE_PUBLISHED_TAG_PATTERN = re.compile(
+    r"""<[^>]*\bitemprop\s*=\s*["']datePublished["'][^>]*>""", re.IGNORECASE
+)
+_JSON_LD_DATE_PUBLISHED_PATTERN = re.compile(r'"datePublished"\s*:\s*"([^"]+)"')
+_TIME_DATETIME_PATTERN = re.compile(
+    r"""<time\b[^>]*\bdatetime\s*=\s*["']([^"']+)["']""", re.IGNORECASE
+)
+
+
+def _parse_iso8601_utc(value):
+    """Parse an ISO-8601 string (optionally with a trailing Z) into a UTC datetime."""
+    if not value:
+        return None
+    try:
+        text = value.strip().replace("Z", "+00:00")
+        dt = datetime.fromisoformat(text)
+    except (TypeError, ValueError):
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def _published_time_from_html(html_text):
+    """Best-effort real publish datetime straight from fetched article HTML.
+
+    Google News sometimes attaches a fake-recent pubDate to old re-indexed
+    articles, so the feed's own timestamp can't be trusted; this reads the
+    publisher page's own markup instead. Returns a UTC datetime or None,
+    never raises.
+    """
+    try:
+        if not html_text:
+            return None
+
+        content = _first_meta_content(
+            html_text, ["article:published_time", "og:article:published_time"]
+        )
+        if content:
+            dt = _parse_iso8601_utc(content)
+            if dt:
+                return dt
+
+        for tag in _ITEMPROP_DATE_PUBLISHED_TAG_PATTERN.findall(html_text):
+            content_match = _META_CONTENT_PATTERN.search(tag)
+            if content_match:
+                dt = _parse_iso8601_utc(html.unescape(content_match.group(1)))
+                if dt:
+                    return dt
+
+        match = _JSON_LD_DATE_PUBLISHED_PATTERN.search(html_text)
+        if match:
+            dt = _parse_iso8601_utc(html.unescape(match.group(1)))
+            if dt:
+                return dt
+
+        match = _TIME_DATETIME_PATTERN.search(html_text)
+        if match:
+            dt = _parse_iso8601_utc(html.unescape(match.group(1)))
+            if dt:
+                return dt
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
+
+def _is_stale(published_dt, now, max_age_hours, grace_hours=2):
+    """True only when a confidently-parsed real publish date is clearly old."""
+    if published_dt is None:
+        return False
+    try:
+        age_hours = (now - published_dt).total_seconds() / 3600.0
+    except (TypeError, OverflowError):
+        return False
+    return age_hours > (max_age_hours + grace_hours)
+
+
 def fetch_article_meta(url):
-    """Fetch a publisher page once and pull og:image/og:title/og:description."""
+    """Fetch a publisher page once and pull og:image/og:title/og:description/published_dt."""
     try:
         if not _reserve_network_fetch():
             return {}
@@ -1019,7 +1096,9 @@ def fetch_article_meta(url):
         if description:
             description = _truncate_at_word(description, 300)
 
-        return {"image": image, "title": title, "description": description}
+        published_dt = _published_time_from_html(html_text)
+
+        return {"image": image, "title": title, "description": description, "published_dt": published_dt}
     except Exception:  # noqa: BLE001
         return {}
 
@@ -1072,6 +1151,7 @@ def enrich_item(entry, link):
             "headline": cleaned_title,
             "summary": _truncate_at_word(feed_summary, 300) if feed_summary else "",
             "source_url": link,
+            "published_dt": None,
         }
 
     try:
@@ -1091,6 +1171,7 @@ def enrich_item(entry, link):
         "headline": headline,
         "summary": summary,
         "source_url": resolved,
+        "published_dt": meta.get("published_dt"),
     }
 
 
@@ -1324,8 +1405,13 @@ def main():
             break
         chunk = new_items[i : i + CHUNK_SIZE]
         embeds = []
+        chunk_candidates = []
         for c in chunk:
             enriched = enrich_item(c.get("entry"), c["link"])
+            published_dt = enriched.get("published_dt")
+            if _is_stale(published_dt, datetime.now(timezone.utc), MAX_AGE_HOURS):
+                print(f"SKIP_STALE {c['title']} real={published_dt.isoformat()}")
+                continue
             headline = enriched.get("headline")
             summary = enriched.get("summary")
             headline_ar = translate_to_arabic(headline)
@@ -1342,11 +1428,13 @@ def main():
             sum_ar_ok = 1 if summary_ar and _is_probably_arabic(summary_ar) else 0
             print(f"TR title_ar_ok={title_ar_ok} sum_ar_ok={sum_ar_ok} :: {(headline_ar or '')[:60]}")
             embeds.append(embed)
-        ok = post_chunk(webhook, embeds)
-        if ok:
-            posted_items.extend(chunk)
-        else:
-            stop_posting = True
+            chunk_candidates.append(c)
+        if embeds:
+            ok = post_chunk(webhook, embeds)
+            if ok:
+                posted_items.extend(chunk_candidates)
+            else:
+                stop_posting = True
         if i + CHUNK_SIZE < len(new_items):
             time.sleep(CHUNK_SLEEP_SECONDS)
 

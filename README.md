@@ -36,3 +36,13 @@ See `OUTBOX.md` for how the outbox delivery pipeline works.
   while competitive/esports news (teams, players, tournaments, rosters,
   transfers, results) — including "roster update" / "تحديث التشكيلة"
   phrasing — is still posted.
+- 2026-11-28: Fixed too many old items getting posted. Reverted the
+  2026-10-19 freshness widening back to strict values (`MAX_AGE_HOURS`
+  16→12, `MAX_AGE_HOURS_AR` 10→6; the Google News `when:` window still
+  tracks these constants), keeping all the added queries so volume stays
+  high. Also added a real-publish-date guard (`_published_time_from_html`
+  / `_is_stale`) that reads the publisher page's own `article:published_time`
+  / `datePublished` / `<time datetime>` markup (already fetched during
+  enrichment, no extra request) and drops (`SKIP_STALE`) any to-be-posted
+  item whose real date is more than `MAX_AGE_HOURS` + 2h old, since Google
+  News sometimes attaches a fake-recent pubDate to old re-indexed articles.
