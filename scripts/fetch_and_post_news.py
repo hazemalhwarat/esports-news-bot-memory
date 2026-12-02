@@ -45,6 +45,7 @@ MAX_AGE_HOURS_AR = 6
 FOOTER_TEXT = "GG Esports Watch"
 IMAGE_FETCH_TIMEOUT = 6
 NETWORK_FETCH_MAX_PER_RUN = 50
+MAX_POSTS_PER_RUN = 12
 
 COMPETITIVE_TERMS = [
     "esports", "valorant", "vct", "vcl", "counter-strike", "counter strike", "cs2", "csgo", "cs:go",
@@ -1452,6 +1453,71 @@ def build_embed(candidate, headline=None, summary=None):
 
 
 # ---------------------------------------------------------------------------
+# Importance ranking / per-run cap
+#
+# With dozens of feeds and queries a single run can produce far more fresh
+# items than are worth posting. importance_score() ranks candidates so that
+# only the most important ones (regional/Arab news, major tournaments,
+# transfers/business moves, championship titles) survive the per-run cap;
+# select_to_post() applies that cap. Both are pure and operate on the
+# ORIGINAL (pre-translation) title/summary so keyword matching is reliable.
+# ---------------------------------------------------------------------------
+
+MAJOR_EVENT_TERMS = [
+    "worlds", "world championship", "major", "pmgc", "pmsl", "pmwc",
+    "vct champions", "the international", "esports world cup", "ewc",
+    "gamers8", "blast", " iem ", "masters", "champions tour",
+    "league of legends worlds", "valorant champions",
+] + [f" ti{i}" for i in range(1, 21)] + ["ti 2026"]
+
+TRANSFER_BUSINESS_TERMS = [
+    "sign", "signs", "signing", "signed", "transfer", "joins", "roster",
+    "acquire", "acquisition", "partnership", "sponsor", "sponsorship",
+    "invest", "investment",
+    "يضم", "تضم", "صفقة", "انتقال", "رعاية", "شراكة", "استثمار",
+]
+
+CHAMPIONSHIP_TITLE_TERMS = [
+    "champion", "champions", "crowned", "title", "trophy",
+    "بطل", "تتويج", "لقب",
+]
+
+
+def importance_score(candidate):
+    """Pure importance score for ranking which candidates post this run.
+
+    Additive: a regional item about a major tournament AND a transfer can
+    stack all four tiers. Always uses the candidate's original (English or
+    Arabic) title/summary, never translated text.
+    """
+    title = candidate.get("title") or ""
+    summary = strip_html(candidate.get("summary_raw")) if candidate.get("summary_raw") else ""
+    text = f"{title} {summary}".lower()
+
+    score = 10
+    if candidate.get("is_regional"):
+        score += 100
+    if any(term in text for term in MAJOR_EVENT_TERMS):
+        score += 40
+    if any(term in text for term in TRANSFER_BUSINESS_TERMS):
+        score += 30
+    if any(term in text for term in CHAMPIONSHIP_TITLE_TERMS):
+        score += 25
+    return score
+
+
+def select_to_post(items, max_n):
+    """Rank `items` by (importance_score desc, published_dt desc) and split
+    into (to_post, shed): the top `max_n` to post, and the lower-priority
+    surplus to shed (but still mark as seen by the caller)."""
+    ranked = sorted(
+        items,
+        key=lambda c: (-importance_score(c), -c["published_dt"].timestamp()),
+    )
+    return ranked[:max_n], ranked[max_n:]
+
+
+# ---------------------------------------------------------------------------
 # Posting
 # ---------------------------------------------------------------------------
 
@@ -1533,11 +1599,13 @@ def main():
 
     print(f"TOTAL_FRESH={len(fresh)} NEW={len(new_items)}")
 
-    new_items.sort(key=lambda c: c["published_dt"], reverse=True)
-    new_items.sort(key=lambda c: not c.get("is_regional"))
+    to_post, shed = select_to_post(new_items, MAX_POSTS_PER_RUN)
+    for cand in shed:
+        print(f"SKIP_CAP {cand['title']}")
+    print(f"CAPPED={len(shed)}")
 
     posted_items = []
-    for idx, c in enumerate(new_items):
+    for idx, c in enumerate(to_post):
         enriched = enrich_item(c.get("entry"), c["link"])
         published_dt = enriched.get("published_dt")
         if _is_stale(published_dt, datetime.now(timezone.utc), MAX_AGE_HOURS):
@@ -1565,11 +1633,24 @@ def main():
         posted_items.append(c)
         print(f"SENT {c['title']}")
 
-        if idx + 1 < len(new_items):
+        if idx + 1 < len(to_post):
             time.sleep(POST_SLEEP_SECONDS)
 
     now_after = datetime.now(timezone.utc)
     for cand in posted_items:
+        sent_items.append(
+            {
+                "normalized_title": cand["normalized_title"],
+                "title": cand["title"],
+                "url": cand["link"],
+                "sent_at": now_after.isoformat().replace("+00:00", "Z"),
+            }
+        )
+        recent_signatures.append(cand["story_signature"])
+
+    # Surplus items shed by the per-run cap must still be marked as seen so
+    # they don't pile up / repeat on later runs, even though they never post.
+    for cand in shed:
         sent_items.append(
             {
                 "normalized_title": cand["normalized_title"],

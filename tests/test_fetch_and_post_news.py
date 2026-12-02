@@ -489,5 +489,100 @@ class SignatureJaccardTest(unittest.TestCase):
         self.assertEqual(news.signature_jaccard(tuple(), tuple()), 0.0)
 
 
+class ImportanceScoreTest(unittest.TestCase):
+    def _candidate(self, title, summary_raw="", is_regional=False, published_dt=None):
+        return {
+            "title": title,
+            "summary_raw": summary_raw,
+            "is_regional": is_regional,
+            "published_dt": published_dt or datetime(2026, 11, 28, 12, 0, 0, tzinfo=timezone.utc),
+        }
+
+    def test_regional_item_scores_higher_than_generic(self):
+        regional = self._candidate("Jordanian team announces new jersey", is_regional=True)
+        generic = self._candidate("Some team announces new jersey", is_regional=False)
+        self.assertGreater(news.importance_score(regional), news.importance_score(generic))
+
+    def test_worlds_item_scores_higher_than_base(self):
+        worlds = self._candidate("Team X advances to Worlds 2026")
+        base = self._candidate("A random esports blog post")
+        self.assertGreater(news.importance_score(worlds), news.importance_score(base))
+
+    def test_transfer_item_scores_higher_than_base(self):
+        transfer = self._candidate("Team Falcons sign a new VALORANT player")
+        base = self._candidate("A random esports blog post")
+        self.assertGreater(news.importance_score(transfer), news.importance_score(base))
+
+    def test_championship_item_scores_higher_than_base(self):
+        champ = self._candidate("T1 crowned champions of Worlds 2026")
+        base = self._candidate("A random esports blog post")
+        self.assertGreater(news.importance_score(champ), news.importance_score(base))
+
+    def test_scores_stack_additively(self):
+        base = self._candidate("A random esports blog post")
+        transfer = self._candidate("Team Falcons sign a new VALORANT player")
+        regional_transfer = self._candidate(
+            "Jordanian team Falcons sign a new VALORANT player", is_regional=True
+        )
+        worlds_regional_transfer = self._candidate(
+            "Jordanian team Falcons sign a new VALORANT player ahead of Worlds 2026",
+            is_regional=True,
+        )
+
+        base_score = news.importance_score(base)
+        transfer_score = news.importance_score(transfer)
+        regional_transfer_score = news.importance_score(regional_transfer)
+        stacked_score = news.importance_score(worlds_regional_transfer)
+
+        self.assertGreater(transfer_score, base_score)
+        self.assertGreater(regional_transfer_score, transfer_score)
+        self.assertGreater(stacked_score, regional_transfer_score)
+        # Exact additive check: base(10) + regional(100) + major(40) + transfer(30)
+        self.assertEqual(stacked_score, 10 + 100 + 40 + 30)
+
+    def test_summary_text_is_also_scored(self):
+        with_summary = self._candidate("Team update", summary_raw="They sign a new player today")
+        without_summary = self._candidate("Team update", summary_raw="Nothing special happened")
+        self.assertGreater(news.importance_score(with_summary), news.importance_score(without_summary))
+
+
+class SelectToPostTest(unittest.TestCase):
+    def _candidate(self, title, is_regional=False, minutes_ago=0):
+        return {
+            "title": title,
+            "summary_raw": "",
+            "is_regional": is_regional,
+            "published_dt": datetime(2026, 11, 28, 12, 0, 0, tzinfo=timezone.utc)
+            - timedelta(minutes=minutes_ago),
+        }
+
+    def test_keeps_highest_scored_and_sheds_the_rest(self):
+        high_1 = self._candidate("Jordanian team signs for Worlds 2026", is_regional=True)
+        high_2 = self._candidate("T1 crowned champions of Worlds 2026", is_regional=True)
+        low_items = [self._candidate(f"Generic esports story {i}") for i in range(5)]
+        items = [high_1, high_2] + low_items
+
+        to_post, shed = news.select_to_post(items, 2)
+
+        self.assertEqual(len(to_post), 2)
+        self.assertEqual(len(shed), 5)
+        self.assertEqual({id(x) for x in to_post}, {id(high_1), id(high_2)})
+        for item in shed:
+            self.assertIn(item, low_items)
+
+    def test_max_n_greater_than_item_count_sheds_nothing(self):
+        items = [self._candidate(f"Story {i}") for i in range(3)]
+        to_post, shed = news.select_to_post(items, 12)
+        self.assertEqual(len(to_post), 3)
+        self.assertEqual(shed, [])
+
+    def test_ties_broken_by_published_dt_desc(self):
+        older = self._candidate("Story A", minutes_ago=30)
+        newer = self._candidate("Story B", minutes_ago=0)
+        to_post, shed = news.select_to_post([older, newer], 1)
+        self.assertEqual(to_post, [newer])
+        self.assertEqual(shed, [older])
+
+
 if __name__ == "__main__":
     unittest.main()

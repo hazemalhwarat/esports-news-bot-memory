@@ -64,3 +64,13 @@ See `OUTBOX.md` for how the outbox delivery pipeline works.
   `SKIP_DUP_STORY`) so the same story reported by multiple outlets only
   posts once, both within a single run and against a persisted
   `recent_signatures` list in `state.json` (capped to the last ~800).
+- 2026-12-02: Reduced per-run noise with a per-run posting cap
+  (`MAX_POSTS_PER_RUN = 12`) and importance ranking (`importance_score`):
+  regional/Arab items, major-tournament items (Worlds, PMGC, Esports World
+  Cup, IEM, etc.), transfer/roster/business items, and championship/title
+  items score higher (additively) and are the ones that post when a run has
+  more fresh items than the cap. Surplus items below the cap are still
+  marked seen (`SKIP_CAP`) so they don't repeat on later runs, they just
+  never post. Also removed the redundant 15-minute `schedule:` trigger from
+  `deliver.yml` (its `push`/`outbox` and `workflow_dispatch` triggers already
+  cover delivery), saving Actions minutes.
