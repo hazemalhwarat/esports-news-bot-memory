@@ -46,3 +46,10 @@ See `OUTBOX.md` for how the outbox delivery pipeline works.
   enrichment, no extra request) and drops (`SKIP_STALE`) any to-be-posted
   item whose real date is more than `MAX_AGE_HOURS` + 2h old, since Google
   News sometimes attaches a fake-recent pubDate to old re-indexed articles.
+- 2026-12-02: News now posts one item per Discord message (single embed
+  per POST) instead of batching up to 10 embeds per message, so each item
+  arrives on its own; an item is only marked sent in `state.json` after its
+  own POST returns 2xx, with a short sleep between posts to respect
+  Discord's webhook rate limit. The fetch workflow now runs every 30
+  minutes (was every 3 hours) so items arrive sooner after publishing,
+  while staying within the private repo's free Actions-minutes budget.

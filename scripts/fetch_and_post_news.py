@@ -8,8 +8,9 @@ Deterministic pipeline:
   3. Dedup within this run by normalized title.
   4. Drop anything already recorded as sent in state.json (by normalized
      title or canonical URL).
-  5. Post the remaining items to Discord, newest first, in chunks of 10
-     embeds, only recording an item as sent once its chunk POST succeeds.
+  5. Post the remaining items to Discord one at a time, newest first, each
+     as its own single-embed message, only recording an item as sent once
+     its own POST succeeds.
 """
 
 import base64
@@ -36,8 +37,7 @@ USER_AGENT = (
 )
 FETCH_TIMEOUT = 25
 POST_TIMEOUT = 25
-CHUNK_SIZE = 10
-CHUNK_SLEEP_SECONDS = 1.2
+POST_SLEEP_SECONDS = 1.2
 SENT_ITEMS_MAX_AGE_DAYS = 10
 MIN_AGE_HOURS = -1
 MAX_AGE_HOURS = 12
@@ -1399,44 +1399,36 @@ def main():
     new_items.sort(key=lambda c: not c.get("is_regional"))
 
     posted_items = []
-    stop_posting = False
-    for i in range(0, len(new_items), CHUNK_SIZE):
-        if stop_posting:
+    for idx, c in enumerate(new_items):
+        enriched = enrich_item(c.get("entry"), c["link"])
+        published_dt = enriched.get("published_dt")
+        if _is_stale(published_dt, datetime.now(timezone.utc), MAX_AGE_HOURS):
+            print(f"SKIP_STALE {c['title']} real={published_dt.isoformat()}")
+            continue
+        headline = enriched.get("headline")
+        summary = enriched.get("summary")
+        headline_ar = translate_to_arabic(headline)
+        summary_ar = translate_to_arabic(summary)
+        embed = build_embed(c, headline=headline_ar, summary=summary_ar)
+        image = enriched.get("image")
+        if image:
+            embed["image"] = {"url": image}
+        img_domain = _url_domain(image) or "none"
+        src_domain = _url_domain(enriched.get("source_url")) or _url_domain(c["link"]) or "unknown"
+        sum_len = len(enriched.get("summary") or "")
+        print(f"ITEM img={img_domain} sum={sum_len} src={src_domain} :: {c['title']}")
+        title_ar_ok = 1 if _is_probably_arabic(headline_ar) else 0
+        sum_ar_ok = 1 if summary_ar and _is_probably_arabic(summary_ar) else 0
+        print(f"TR title_ar_ok={title_ar_ok} sum_ar_ok={sum_ar_ok} :: {(headline_ar or '')[:60]}")
+
+        ok = post_chunk(webhook, [embed])
+        if not ok:
             break
-        chunk = new_items[i : i + CHUNK_SIZE]
-        embeds = []
-        chunk_candidates = []
-        for c in chunk:
-            enriched = enrich_item(c.get("entry"), c["link"])
-            published_dt = enriched.get("published_dt")
-            if _is_stale(published_dt, datetime.now(timezone.utc), MAX_AGE_HOURS):
-                print(f"SKIP_STALE {c['title']} real={published_dt.isoformat()}")
-                continue
-            headline = enriched.get("headline")
-            summary = enriched.get("summary")
-            headline_ar = translate_to_arabic(headline)
-            summary_ar = translate_to_arabic(summary)
-            embed = build_embed(c, headline=headline_ar, summary=summary_ar)
-            image = enriched.get("image")
-            if image:
-                embed["image"] = {"url": image}
-            img_domain = _url_domain(image) or "none"
-            src_domain = _url_domain(enriched.get("source_url")) or _url_domain(c["link"]) or "unknown"
-            sum_len = len(enriched.get("summary") or "")
-            print(f"ITEM img={img_domain} sum={sum_len} src={src_domain} :: {c['title']}")
-            title_ar_ok = 1 if _is_probably_arabic(headline_ar) else 0
-            sum_ar_ok = 1 if summary_ar and _is_probably_arabic(summary_ar) else 0
-            print(f"TR title_ar_ok={title_ar_ok} sum_ar_ok={sum_ar_ok} :: {(headline_ar or '')[:60]}")
-            embeds.append(embed)
-            chunk_candidates.append(c)
-        if embeds:
-            ok = post_chunk(webhook, embeds)
-            if ok:
-                posted_items.extend(chunk_candidates)
-            else:
-                stop_posting = True
-        if i + CHUNK_SIZE < len(new_items):
-            time.sleep(CHUNK_SLEEP_SECONDS)
+        posted_items.append(c)
+        print(f"SENT {c['title']}")
+
+        if idx + 1 < len(new_items):
+            time.sleep(POST_SLEEP_SECONDS)
 
     now_after = datetime.now(timezone.utc)
     for cand in posted_items:
