@@ -53,3 +53,5 @@ See `OUTBOX.md` for how the outbox delivery pipeline works.
   Discord's webhook rate limit. The fetch workflow now runs every 30
   minutes (was every 3 hours) so items arrive sooner after publishing,
   while staying within the private repo's free Actions-minutes budget.
+- 2026-12-02: Fetch workflow schedule changed to every 60 minutes (was
+  every 30 minutes) to further reduce Actions-minutes usage.
