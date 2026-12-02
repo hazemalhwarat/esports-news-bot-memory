@@ -8,9 +8,8 @@ Deterministic pipeline:
   3. Dedup within this run by normalized title.
   4. Drop anything already recorded as sent in state.json (by normalized
      title or canonical URL).
-  5. Post the remaining items to Discord one at a time, newest first, each
-     as its own single-embed message, only recording an item as sent once
-     its own POST succeeds.
+  5. Post the remaining items to Discord, newest first, in chunks of 10
+     embeds, only recording an item as sent once its chunk POST succeeds.
 """
 
 import base64
@@ -37,7 +36,8 @@ USER_AGENT = (
 )
 FETCH_TIMEOUT = 25
 POST_TIMEOUT = 25
-POST_SLEEP_SECONDS = 1.2
+CHUNK_SIZE = 10
+CHUNK_SLEEP_SECONDS = 1.2
 SENT_ITEMS_MAX_AGE_DAYS = 10
 MIN_AGE_HOURS = -1
 MAX_AGE_HOURS = 12
@@ -45,7 +45,6 @@ MAX_AGE_HOURS_AR = 6
 FOOTER_TEXT = "GG Esports Watch"
 IMAGE_FETCH_TIMEOUT = 6
 NETWORK_FETCH_MAX_PER_RUN = 50
-MAX_POSTS_PER_RUN = 12
 
 COMPETITIVE_TERMS = [
     "esports", "valorant", "vct", "vcl", "counter-strike", "counter strike", "cs2", "csgo", "cs:go",
@@ -113,54 +112,6 @@ def is_game_update(text):
     return any(term in t for term in GAME_UPDATE_EXCLUDE_TERMS)
 
 
-# Player/team stats and profile pages (e.g. "Trymbi - Pro Stats - Sheep
-# Esports"), not news. Matched on a trailing " - <suffix>" so a bare mid-
-# sentence "stats" (e.g. "G2 breaks viewership stats record") is never
-# dropped, plus a few unambiguous multi-word phrases.
-STATS_PROFILE_SUFFIXES = (
-    " - pro stats", " - player stats", " - stats", " - profile", " - player profile",
-)
-STATS_PROFILE_CONTAINS_TERMS = ("pro stats", "player stats", "player profile")
-
-
-def is_stats_or_profile(title):
-    t = (title or "").lower().strip()
-    if any(t.endswith(suffix) for suffix in STATS_PROFILE_SUFFIXES):
-        return True
-    return any(term in t for term in STATS_PROFILE_CONTAINS_TERMS)
-
-
-# Game release/launch (product news), not esports news. Deliberately
-# specific multi-word phrases. A keep-override protects genuine esports
-# news that happens to mention a release in passing (e.g. "signs ahead of
-# the game's early access launch").
-GAME_RELEASE_TERMS = [
-    "launches on steam", "launches on pc", "launches on console", "launches on ios",
-    "launches on android", "out now on steam", "now available on steam",
-    "available now on steam", "released on steam", "steam release", "coming to steam",
-    "early access", "release date", "demo available", "playtest", "open beta",
-    "closed beta", "out now on",
-]
-
-GAME_RELEASE_KEEP_OVERRIDE_TERMS = [
-    "roster", "signs", "signing", "signed", "transfer", "qualifies", "qualified",
-    "champion", "champions", "tournament", "league", "playoffs", "grand final",
-    "grand finals", "acquires", "acquisition", "franchise",
-]
-
-
-def is_game_release(title, summary):
-    t = f"{title or ''} {summary or ''}".lower()
-    if not any(term in t for term in GAME_RELEASE_TERMS):
-        return False
-    title_lower = (title or "").lower()
-    if any(term in title_lower for term in GAME_RELEASE_KEEP_OVERRIDE_TERMS):
-        return False
-    if is_regional(title or ""):
-        return False
-    return True
-
-
 REGION_TERMS_EN = [
     "jordan", "jordanian", "amman", "saudi", "arabia", "ksa", "riyadh", "jeddah", "gamers8", "uae",
     "emirati", "dubai", "abu dhabi", "qatar", "qatari", "doha", "kuwait", "kuwaiti", "iraq", "iraqi",
@@ -220,55 +171,6 @@ def is_match_result(text):
     if MATCH_VS_PATTERN.search(t):
         return True
     if MATCH_SCORELINE_PATTERN.search(text):
-        return True
-    return False
-
-
-# Broader result/score/standings exclusion. These are specific multi-word
-# (or clearly-delimited) phrases, never bare words like "win"/"won"/"فاز",
-# since those also appear in wanted non-result news (e.g. "winner of a new
-# sponsorship deal").
-RESULT_EXCLUDE_TERMS_EN = [
-    "final score", "full results", "match results", "results and standings",
-    "day 1 results", "day 2 results", "day 3 results", "day 4 results",
-    "overall standings", "final standings", "group standings", "standings after",
-    "points table", "leaderboard", " beats ", " beat ", "defeated", "defeats",
-    " def. ", "edges out", "edge out", "takes down", "knocked out",
-    "eliminated from", "win over", "victory over", "sweeps", "swept",
-    "grand final recap", "overall ranking", "placement points", "wtt results",
-]
-
-RESULT_EXCLUDE_TERMS_AR = [
-    "الترتيب", "جدول الترتيب", "نتائج اليوم", "نتائج مباراة", "تغلّب", "يتغلّب",
-    "هزم", "يهزم", "فاز على", "يفوز على", "اكتسح", "يكتسح", "أقصى", "إقصاء",
-    "الوصيف", "نقاط الترتيب",
-]
-
-# Major-announcement / non-repetitive signals that must always keep an item
-# even if a result phrase is also present (championship titles, signings,
-# transfers, sponsorships, announcements, qualifications).
-RESULT_KEEP_OVERRIDE_TERMS = [
-    "sign", "signs", "signing", "signed", "acquire", "acquires", "acquisition",
-    "transfer", "joins", "roster", "partnership", "sponsor", "sponsorship",
-    "invests", "investment", "champion", "champions", "crowned",
-    "lifts the trophy", "wins the title", "world champion", "qualifies",
-    "qualified", "announces", "announcement", "preview",
-    "يضم", "تضم", "صفقة", "انتقال", "رعاية", "شراكة", "بطل", "تتويج", "يتوّج",
-    "يعلن", "إعلان", "تأهّل",
-]
-
-
-def is_result(text):
-    """True for a clearly result/score/standings item (SKIP_RESULT), unless a
-    major-announcement keep-override signal is present. Pure substring match
-    on the lowercased text; Arabic has no case so lowering doesn't affect it.
-    """
-    t = text.lower()
-    if any(term in t for term in RESULT_KEEP_OVERRIDE_TERMS):
-        return False
-    if any(term in t for term in RESULT_EXCLUDE_TERMS_EN):
-        return True
-    if any(term in t for term in RESULT_EXCLUDE_TERMS_AR):
         return True
     return False
 
@@ -446,69 +348,6 @@ def normalize_title(title):
     return t
 
 
-# Cross-source story dedup: a lightweight normalized "fingerprint" of a
-# headline's significant words, used to catch the same story worded
-# differently by different outlets.
-STORY_SIGNATURE_STOPWORDS = {
-    "the", "a", "an", "to", "of", "in", "on", "for", "and", "or", "with",
-    "at", "by", "as", "is", "are", "new", "this", "that", "it", "its", "be",
-    "was", "were", "will", "has", "have", "had", "after", "before", "vs",
-    "their", "his", "her", "our", "your", "my", "not", "no", "but", "so",
-    "if", "than", "then", "into", "out", "up", "down", "from", "over",
-    "في", "من", "على", "إلى", "عن", "مع", "و", "أو", "ال", "بعد", "قبل",
-    "هذا", "هذه", "ذلك", "تلك", "هو", "هي", "كان", "كانت", "قد", "لم", "لن",
-    "ما", "حتى", "منذ", "ضد", "مثل",
-}
-
-STORY_SIGNATURE_JACCARD_THRESHOLD = 0.8
-
-_SIGNATURE_URL_PATTERN = re.compile(r"https?://\S+")
-_SIGNATURE_PUNCT_PATTERN = re.compile(r"[^\w\s]", re.UNICODE)
-
-
-def story_signature(title):
-    """Pure, testable fingerprint of a headline's significant tokens.
-
-    Lowercases, strips a trailing ' - <source>'/' | <source>' suffix and any
-    URLs, removes punctuation, tokenizes on whitespace, and drops stopwords
-    and tokens shorter than 3 chars. Returns a sorted tuple (hashable, so it
-    doubles as a frozenset-equivalent for equality/membership checks).
-    """
-    if not title:
-        return tuple()
-    stripped = strip_title_suffix(title)
-    t = stripped.lower()
-    t = _SIGNATURE_URL_PATTERN.sub(" ", t)
-    t = _SIGNATURE_PUNCT_PATTERN.sub(" ", t)
-    tokens = [
-        tok for tok in t.split()
-        if tok not in STORY_SIGNATURE_STOPWORDS and len(tok) >= 3
-    ]
-    return tuple(sorted(set(tokens)))
-
-
-def signature_jaccard(sig_a, sig_b):
-    """Pure Jaccard overlap of two token signatures (sets, tuples or lists)."""
-    a, b = set(sig_a), set(sig_b)
-    union = a | b
-    if not union:
-        return 0.0
-    return len(a & b) / len(union)
-
-
-def is_duplicate_story(signature, other_signatures):
-    """True if `signature` equals, or has >=0.8 Jaccard overlap with, any
-    signature in `other_signatures`."""
-    sig_set = set(signature)
-    for other in other_signatures:
-        other_set = set(other)
-        if sig_set == other_set:
-            return True
-        if signature_jaccard(sig_set, other_set) >= STORY_SIGNATURE_JACCARD_THRESHOLD:
-            return True
-    return False
-
-
 def canonical_url(url):
     parts = urllib.parse.urlsplit(url)
     path = parts.path.rstrip("/")
@@ -565,9 +404,6 @@ def collect_candidates(url, now_utc):
         if is_match_result(text):
             print(f"SKIP_MATCH {title}")
             continue
-        if is_result(text):
-            print(f"SKIP_RESULT {title}")
-            continue
         if any(term in text.lower() for term in EXCLUDE_TERMS):
             print(f"SKIP_IRRELEVANT {title}")
             continue
@@ -577,12 +413,6 @@ def collect_candidates(url, now_utc):
             continue
         if is_game_update(text):
             print(f"SKIP_GAME_UPDATE {title}")
-            continue
-        if is_stats_or_profile(title):
-            print(f"SKIP_STATS {title}")
-            continue
-        if is_game_release(title, summary_text):
-            print(f"SKIP_RELEASE {title}")
             continue
         kept.append(
             {
@@ -606,21 +436,16 @@ def collect_candidates(url, now_utc):
 # State
 # ---------------------------------------------------------------------------
 
-RECENT_SIGNATURES_MAX = 800
-
-
 def load_state():
     if not os.path.exists(STATE_PATH):
-        return {"sent_items": [], "recent_signatures": []}
+        return {"sent_items": []}
     try:
         with open(STATE_PATH, "r", encoding="utf-8") as fh:
             data = json.load(fh)
     except (json.JSONDecodeError, OSError):
-        return {"sent_items": [], "recent_signatures": []}
+        return {"sent_items": []}
     if "sent_items" not in data or not isinstance(data["sent_items"], list):
         data["sent_items"] = []
-    if "recent_signatures" not in data or not isinstance(data["recent_signatures"], list):
-        data["recent_signatures"] = []
     return data
 
 
@@ -1278,26 +1103,6 @@ def fetch_article_meta(url):
         return {}
 
 
-_LOW_QUALITY_MIN_SUMMARY_CHARS = 25
-
-
-def is_low_quality_card(headline, summary, source_url, link):
-    """True for an empty 'no-content' card: no real summary, and the
-    resolved source_url (or, failing that, the raw link) never got past the
-    Google News redirect to a real publisher page. Pure, no network calls.
-    """
-    non_space_summary_len = len(re.sub(r"\s+", "", summary or ""))
-    if non_space_summary_len >= _LOW_QUALITY_MIN_SUMMARY_CHARS:
-        return False
-    check_url = source_url or link or ""
-    host = _url_domain(check_url) or ""
-    if "news.google.com" in host:
-        return True
-    if "/rss/articles/" in check_url or "/articles/CB" in check_url:
-        return True
-    return False
-
-
 def _entry_get(entry, key):
     if entry is None:
         return None
@@ -1527,71 +1332,6 @@ def build_embed(candidate, headline=None, summary=None):
 
 
 # ---------------------------------------------------------------------------
-# Importance ranking / per-run cap
-#
-# With dozens of feeds and queries a single run can produce far more fresh
-# items than are worth posting. importance_score() ranks candidates so that
-# only the most important ones (regional/Arab news, major tournaments,
-# transfers/business moves, championship titles) survive the per-run cap;
-# select_to_post() applies that cap. Both are pure and operate on the
-# ORIGINAL (pre-translation) title/summary so keyword matching is reliable.
-# ---------------------------------------------------------------------------
-
-MAJOR_EVENT_TERMS = [
-    "worlds", "world championship", "major", "pmgc", "pmsl", "pmwc",
-    "vct champions", "the international", "esports world cup", "ewc",
-    "gamers8", "blast", " iem ", "masters", "champions tour",
-    "league of legends worlds", "valorant champions",
-] + [f" ti{i}" for i in range(1, 21)] + ["ti 2026"]
-
-TRANSFER_BUSINESS_TERMS = [
-    "sign", "signs", "signing", "signed", "transfer", "joins", "roster",
-    "acquire", "acquisition", "partnership", "sponsor", "sponsorship",
-    "invest", "investment",
-    "يضم", "تضم", "صفقة", "انتقال", "رعاية", "شراكة", "استثمار",
-]
-
-CHAMPIONSHIP_TITLE_TERMS = [
-    "champion", "champions", "crowned", "title", "trophy",
-    "بطل", "تتويج", "لقب",
-]
-
-
-def importance_score(candidate):
-    """Pure importance score for ranking which candidates post this run.
-
-    Additive: a regional item about a major tournament AND a transfer can
-    stack all four tiers. Always uses the candidate's original (English or
-    Arabic) title/summary, never translated text.
-    """
-    title = candidate.get("title") or ""
-    summary = strip_html(candidate.get("summary_raw")) if candidate.get("summary_raw") else ""
-    text = f"{title} {summary}".lower()
-
-    score = 10
-    if candidate.get("is_regional"):
-        score += 100
-    if any(term in text for term in MAJOR_EVENT_TERMS):
-        score += 40
-    if any(term in text for term in TRANSFER_BUSINESS_TERMS):
-        score += 30
-    if any(term in text for term in CHAMPIONSHIP_TITLE_TERMS):
-        score += 25
-    return score
-
-
-def select_to_post(items, max_n):
-    """Rank `items` by (importance_score desc, published_dt desc) and split
-    into (to_post, shed): the top `max_n` to post, and the lower-priority
-    surplus to shed (but still mark as seen by the caller)."""
-    ranked = sorted(
-        items,
-        key=lambda c: (-importance_score(c), -c["published_dt"].timestamp()),
-    )
-    return ranked[:max_n], ranked[max_n:]
-
-
-# ---------------------------------------------------------------------------
 # Posting
 # ---------------------------------------------------------------------------
 
@@ -1642,76 +1382,61 @@ def main():
         seen_titles.add(cand["normalized_title"])
         fresh.append(cand)
 
-    # Additional cross-source story dedup within this run: the same story
-    # worded differently by different outlets. Keep the first occurrence.
-    seen_signatures = []
-    story_deduped = []
-    for cand in fresh:
-        sig = story_signature(cand["title"])
-        cand["story_signature"] = sig
-        if is_duplicate_story(sig, seen_signatures):
-            print(f"SKIP_DUP_STORY {cand['title']}")
-            continue
-        seen_signatures.append(sig)
-        story_deduped.append(cand)
-    fresh = story_deduped
-
     state = load_state()
     sent_items = state.get("sent_items", [])
-    recent_signatures = [tuple(sig) for sig in state.get("recent_signatures", []) if isinstance(sig, list)]
     sent_titles = {item.get("normalized_title") for item in sent_items if item.get("normalized_title")}
     sent_urls = {canonical_url(item.get("url", "")) for item in sent_items if item.get("url")}
 
-    new_items = []
-    for cand in fresh:
-        if cand["normalized_title"] in sent_titles or cand["canonical_url"] in sent_urls:
-            continue
-        if is_duplicate_story(cand["story_signature"], recent_signatures):
-            print(f"SKIP_DUP_STORY {cand['title']}")
-            continue
-        new_items.append(cand)
+    new_items = [
+        cand
+        for cand in fresh
+        if cand["normalized_title"] not in sent_titles and cand["canonical_url"] not in sent_urls
+    ]
 
     print(f"TOTAL_FRESH={len(fresh)} NEW={len(new_items)}")
 
-    to_post, shed = select_to_post(new_items, MAX_POSTS_PER_RUN)
-    for cand in shed:
-        print(f"SKIP_CAP {cand['title']}")
-    print(f"CAPPED={len(shed)}")
+    new_items.sort(key=lambda c: c["published_dt"], reverse=True)
+    new_items.sort(key=lambda c: not c.get("is_regional"))
 
     posted_items = []
-    for idx, c in enumerate(to_post):
-        enriched = enrich_item(c.get("entry"), c["link"])
-        published_dt = enriched.get("published_dt")
-        if _is_stale(published_dt, datetime.now(timezone.utc), MAX_AGE_HOURS):
-            print(f"SKIP_STALE {c['title']} real={published_dt.isoformat()}")
-            continue
-        headline = enriched.get("headline")
-        summary = enriched.get("summary")
-        if is_low_quality_card(headline, summary, enriched.get("source_url"), c["link"]):
-            print(f"SKIP_NOCONTENT {c['title'] or c['link']}")
-            continue
-        headline_ar = translate_to_arabic(headline)
-        summary_ar = translate_to_arabic(summary)
-        embed = build_embed(c, headline=headline_ar, summary=summary_ar)
-        image = enriched.get("image")
-        if image:
-            embed["image"] = {"url": image}
-        img_domain = _url_domain(image) or "none"
-        src_domain = _url_domain(enriched.get("source_url")) or _url_domain(c["link"]) or "unknown"
-        sum_len = len(enriched.get("summary") or "")
-        print(f"ITEM img={img_domain} sum={sum_len} src={src_domain} :: {c['title']}")
-        title_ar_ok = 1 if _is_probably_arabic(headline_ar) else 0
-        sum_ar_ok = 1 if summary_ar and _is_probably_arabic(summary_ar) else 0
-        print(f"TR title_ar_ok={title_ar_ok} sum_ar_ok={sum_ar_ok} :: {(headline_ar or '')[:60]}")
-
-        ok = post_chunk(webhook, [embed])
-        if not ok:
+    stop_posting = False
+    for i in range(0, len(new_items), CHUNK_SIZE):
+        if stop_posting:
             break
-        posted_items.append(c)
-        print(f"SENT {c['title']}")
-
-        if idx + 1 < len(to_post):
-            time.sleep(POST_SLEEP_SECONDS)
+        chunk = new_items[i : i + CHUNK_SIZE]
+        embeds = []
+        chunk_candidates = []
+        for c in chunk:
+            enriched = enrich_item(c.get("entry"), c["link"])
+            published_dt = enriched.get("published_dt")
+            if _is_stale(published_dt, datetime.now(timezone.utc), MAX_AGE_HOURS):
+                print(f"SKIP_STALE {c['title']} real={published_dt.isoformat()}")
+                continue
+            headline = enriched.get("headline")
+            summary = enriched.get("summary")
+            headline_ar = translate_to_arabic(headline)
+            summary_ar = translate_to_arabic(summary)
+            embed = build_embed(c, headline=headline_ar, summary=summary_ar)
+            image = enriched.get("image")
+            if image:
+                embed["image"] = {"url": image}
+            img_domain = _url_domain(image) or "none"
+            src_domain = _url_domain(enriched.get("source_url")) or _url_domain(c["link"]) or "unknown"
+            sum_len = len(enriched.get("summary") or "")
+            print(f"ITEM img={img_domain} sum={sum_len} src={src_domain} :: {c['title']}")
+            title_ar_ok = 1 if _is_probably_arabic(headline_ar) else 0
+            sum_ar_ok = 1 if summary_ar and _is_probably_arabic(summary_ar) else 0
+            print(f"TR title_ar_ok={title_ar_ok} sum_ar_ok={sum_ar_ok} :: {(headline_ar or '')[:60]}")
+            embeds.append(embed)
+            chunk_candidates.append(c)
+        if embeds:
+            ok = post_chunk(webhook, embeds)
+            if ok:
+                posted_items.extend(chunk_candidates)
+            else:
+                stop_posting = True
+        if i + CHUNK_SIZE < len(new_items):
+            time.sleep(CHUNK_SLEEP_SECONDS)
 
     now_after = datetime.now(timezone.utc)
     for cand in posted_items:
@@ -1723,27 +1448,10 @@ def main():
                 "sent_at": now_after.isoformat().replace("+00:00", "Z"),
             }
         )
-        recent_signatures.append(cand["story_signature"])
-
-    # Surplus items shed by the per-run cap must still be marked as seen so
-    # they don't pile up / repeat on later runs, even though they never post.
-    for cand in shed:
-        sent_items.append(
-            {
-                "normalized_title": cand["normalized_title"],
-                "title": cand["title"],
-                "url": cand["link"],
-                "sent_at": now_after.isoformat().replace("+00:00", "Z"),
-            }
-        )
-        recent_signatures.append(cand["story_signature"])
 
     sent_items = prune_sent_items(sent_items, now_after)
-    if len(recent_signatures) > RECENT_SIGNATURES_MAX:
-        recent_signatures = recent_signatures[-RECENT_SIGNATURES_MAX:]
 
     state["sent_items"] = sent_items
-    state["recent_signatures"] = [sorted(sig) for sig in recent_signatures]
     state["last_news_run"] = now_after.isoformat().replace("+00:00", "Z")
 
     save_state(state)
