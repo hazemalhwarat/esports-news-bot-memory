@@ -175,6 +175,55 @@ def is_match_result(text):
     return False
 
 
+# Broader result/score/standings exclusion. These are specific multi-word
+# (or clearly-delimited) phrases, never bare words like "win"/"won"/"فاز",
+# since those also appear in wanted non-result news (e.g. "winner of a new
+# sponsorship deal").
+RESULT_EXCLUDE_TERMS_EN = [
+    "final score", "full results", "match results", "results and standings",
+    "day 1 results", "day 2 results", "day 3 results", "day 4 results",
+    "overall standings", "final standings", "group standings", "standings after",
+    "points table", "leaderboard", " beats ", " beat ", "defeated", "defeats",
+    " def. ", "edges out", "edge out", "takes down", "knocked out",
+    "eliminated from", "win over", "victory over", "sweeps", "swept",
+    "grand final recap", "overall ranking", "placement points", "wtt results",
+]
+
+RESULT_EXCLUDE_TERMS_AR = [
+    "الترتيب", "جدول الترتيب", "نتائج اليوم", "نتائج مباراة", "تغلّب", "يتغلّب",
+    "هزم", "يهزم", "فاز على", "يفوز على", "اكتسح", "يكتسح", "أقصى", "إقصاء",
+    "الوصيف", "نقاط الترتيب",
+]
+
+# Major-announcement / non-repetitive signals that must always keep an item
+# even if a result phrase is also present (championship titles, signings,
+# transfers, sponsorships, announcements, qualifications).
+RESULT_KEEP_OVERRIDE_TERMS = [
+    "sign", "signs", "signing", "signed", "acquire", "acquires", "acquisition",
+    "transfer", "joins", "roster", "partnership", "sponsor", "sponsorship",
+    "invests", "investment", "champion", "champions", "crowned",
+    "lifts the trophy", "wins the title", "world champion", "qualifies",
+    "qualified", "announces", "announcement", "preview",
+    "يضم", "تضم", "صفقة", "انتقال", "رعاية", "شراكة", "بطل", "تتويج", "يتوّج",
+    "يعلن", "إعلان", "تأهّل",
+]
+
+
+def is_result(text):
+    """True for a clearly result/score/standings item (SKIP_RESULT), unless a
+    major-announcement keep-override signal is present. Pure substring match
+    on the lowercased text; Arabic has no case so lowering doesn't affect it.
+    """
+    t = text.lower()
+    if any(term in t for term in RESULT_KEEP_OVERRIDE_TERMS):
+        return False
+    if any(term in t for term in RESULT_EXCLUDE_TERMS_EN):
+        return True
+    if any(term in t for term in RESULT_EXCLUDE_TERMS_AR):
+        return True
+    return False
+
+
 QUERIES = [
     "esports roster OR transfer OR signing",
     "esports tournament OR championship results",
@@ -348,6 +397,69 @@ def normalize_title(title):
     return t
 
 
+# Cross-source story dedup: a lightweight normalized "fingerprint" of a
+# headline's significant words, used to catch the same story worded
+# differently by different outlets.
+STORY_SIGNATURE_STOPWORDS = {
+    "the", "a", "an", "to", "of", "in", "on", "for", "and", "or", "with",
+    "at", "by", "as", "is", "are", "new", "this", "that", "it", "its", "be",
+    "was", "were", "will", "has", "have", "had", "after", "before", "vs",
+    "their", "his", "her", "our", "your", "my", "not", "no", "but", "so",
+    "if", "than", "then", "into", "out", "up", "down", "from", "over",
+    "في", "من", "على", "إلى", "عن", "مع", "و", "أو", "ال", "بعد", "قبل",
+    "هذا", "هذه", "ذلك", "تلك", "هو", "هي", "كان", "كانت", "قد", "لم", "لن",
+    "ما", "حتى", "منذ", "ضد", "مثل",
+}
+
+STORY_SIGNATURE_JACCARD_THRESHOLD = 0.8
+
+_SIGNATURE_URL_PATTERN = re.compile(r"https?://\S+")
+_SIGNATURE_PUNCT_PATTERN = re.compile(r"[^\w\s]", re.UNICODE)
+
+
+def story_signature(title):
+    """Pure, testable fingerprint of a headline's significant tokens.
+
+    Lowercases, strips a trailing ' - <source>'/' | <source>' suffix and any
+    URLs, removes punctuation, tokenizes on whitespace, and drops stopwords
+    and tokens shorter than 3 chars. Returns a sorted tuple (hashable, so it
+    doubles as a frozenset-equivalent for equality/membership checks).
+    """
+    if not title:
+        return tuple()
+    stripped = strip_title_suffix(title)
+    t = stripped.lower()
+    t = _SIGNATURE_URL_PATTERN.sub(" ", t)
+    t = _SIGNATURE_PUNCT_PATTERN.sub(" ", t)
+    tokens = [
+        tok for tok in t.split()
+        if tok not in STORY_SIGNATURE_STOPWORDS and len(tok) >= 3
+    ]
+    return tuple(sorted(set(tokens)))
+
+
+def signature_jaccard(sig_a, sig_b):
+    """Pure Jaccard overlap of two token signatures (sets, tuples or lists)."""
+    a, b = set(sig_a), set(sig_b)
+    union = a | b
+    if not union:
+        return 0.0
+    return len(a & b) / len(union)
+
+
+def is_duplicate_story(signature, other_signatures):
+    """True if `signature` equals, or has >=0.8 Jaccard overlap with, any
+    signature in `other_signatures`."""
+    sig_set = set(signature)
+    for other in other_signatures:
+        other_set = set(other)
+        if sig_set == other_set:
+            return True
+        if signature_jaccard(sig_set, other_set) >= STORY_SIGNATURE_JACCARD_THRESHOLD:
+            return True
+    return False
+
+
 def canonical_url(url):
     parts = urllib.parse.urlsplit(url)
     path = parts.path.rstrip("/")
@@ -404,6 +516,9 @@ def collect_candidates(url, now_utc):
         if is_match_result(text):
             print(f"SKIP_MATCH {title}")
             continue
+        if is_result(text):
+            print(f"SKIP_RESULT {title}")
+            continue
         if any(term in text.lower() for term in EXCLUDE_TERMS):
             print(f"SKIP_IRRELEVANT {title}")
             continue
@@ -436,16 +551,21 @@ def collect_candidates(url, now_utc):
 # State
 # ---------------------------------------------------------------------------
 
+RECENT_SIGNATURES_MAX = 800
+
+
 def load_state():
     if not os.path.exists(STATE_PATH):
-        return {"sent_items": []}
+        return {"sent_items": [], "recent_signatures": []}
     try:
         with open(STATE_PATH, "r", encoding="utf-8") as fh:
             data = json.load(fh)
     except (json.JSONDecodeError, OSError):
-        return {"sent_items": []}
+        return {"sent_items": [], "recent_signatures": []}
     if "sent_items" not in data or not isinstance(data["sent_items"], list):
         data["sent_items"] = []
+    if "recent_signatures" not in data or not isinstance(data["recent_signatures"], list):
+        data["recent_signatures"] = []
     return data
 
 
@@ -1382,16 +1502,34 @@ def main():
         seen_titles.add(cand["normalized_title"])
         fresh.append(cand)
 
+    # Additional cross-source story dedup within this run: the same story
+    # worded differently by different outlets. Keep the first occurrence.
+    seen_signatures = []
+    story_deduped = []
+    for cand in fresh:
+        sig = story_signature(cand["title"])
+        cand["story_signature"] = sig
+        if is_duplicate_story(sig, seen_signatures):
+            print(f"SKIP_DUP_STORY {cand['title']}")
+            continue
+        seen_signatures.append(sig)
+        story_deduped.append(cand)
+    fresh = story_deduped
+
     state = load_state()
     sent_items = state.get("sent_items", [])
+    recent_signatures = [tuple(sig) for sig in state.get("recent_signatures", []) if isinstance(sig, list)]
     sent_titles = {item.get("normalized_title") for item in sent_items if item.get("normalized_title")}
     sent_urls = {canonical_url(item.get("url", "")) for item in sent_items if item.get("url")}
 
-    new_items = [
-        cand
-        for cand in fresh
-        if cand["normalized_title"] not in sent_titles and cand["canonical_url"] not in sent_urls
-    ]
+    new_items = []
+    for cand in fresh:
+        if cand["normalized_title"] in sent_titles or cand["canonical_url"] in sent_urls:
+            continue
+        if is_duplicate_story(cand["story_signature"], recent_signatures):
+            print(f"SKIP_DUP_STORY {cand['title']}")
+            continue
+        new_items.append(cand)
 
     print(f"TOTAL_FRESH={len(fresh)} NEW={len(new_items)}")
 
@@ -1440,10 +1578,14 @@ def main():
                 "sent_at": now_after.isoformat().replace("+00:00", "Z"),
             }
         )
+        recent_signatures.append(cand["story_signature"])
 
     sent_items = prune_sent_items(sent_items, now_after)
+    if len(recent_signatures) > RECENT_SIGNATURES_MAX:
+        recent_signatures = recent_signatures[-RECENT_SIGNATURES_MAX:]
 
     state["sent_items"] = sent_items
+    state["recent_signatures"] = [sorted(sig) for sig in recent_signatures]
     state["last_news_run"] = now_after.isoformat().replace("+00:00", "Z")
 
     save_state(state)

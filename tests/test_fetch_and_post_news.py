@@ -401,5 +401,93 @@ class IsStaleTest(unittest.TestCase):
         self.assertFalse(news._is_stale(None, now, news.MAX_AGE_HOURS))
 
 
+class IsResultTest(unittest.TestCase):
+    """Broadened result/score/standings exclusion, with a keep-override for
+    major-announcement signals (signings, transfers, sponsorships,
+    announcements, qualifications, championship titles)."""
+
+    DROP_SAMPLES = [
+        "Team A beats Team B 2-1",
+        "PMGC Day 2 results and standings",
+        "Gen.G defeated T1 in the final",
+        "ببجي موبايل: نتائج اليوم الثاني والترتيب",
+        "فالكونز يتغلّب على الخصم",
+    ]
+
+    KEEP_SAMPLES = [
+        "Team Falcons sign a new VALORANT player",
+        "Twisted Minds announce their PUBG Mobile roster",
+        "Nigma Galaxy qualifies for Worlds",
+        "T1 crowned champions of Worlds 2026",
+        "فالكونز يضم لاعبًا جديدًا",
+        "تتويج نيجما جالاكسي بطلاً",
+    ]
+
+    def test_drop_samples_are_flagged_as_result(self):
+        for text in self.DROP_SAMPLES:
+            with self.subTest(text=text):
+                self.assertTrue(news.is_result(text))
+
+    def test_keep_samples_are_not_flagged_as_result(self):
+        for text in self.KEEP_SAMPLES:
+            with self.subTest(text=text):
+                self.assertFalse(news.is_result(text))
+
+    def test_bare_win_terms_are_not_in_exclude_lists(self):
+        for bare_term in ("win", "won", "فاز"):
+            self.assertNotIn(bare_term, news.RESULT_EXCLUDE_TERMS_EN)
+            self.assertNotIn(bare_term, news.RESULT_EXCLUDE_TERMS_AR)
+
+
+class StorySignatureTest(unittest.TestCase):
+    def test_same_event_different_wording_shares_signature_or_high_overlap(self):
+        title_a = "Team Falcons defeat Nigma Galaxy to win PUBG Mobile PMGC 2026 crown - Dot Esports"
+        title_b = "Team Falcons defeat Nigma Galaxy to win PUBG Mobile PMGC 2026 title | Esports Insider"
+
+        sig_a = news.story_signature(title_a)
+        sig_b = news.story_signature(title_b)
+
+        self.assertGreaterEqual(news.signature_jaccard(sig_a, sig_b), 0.8)
+        self.assertTrue(news.is_duplicate_story(sig_a, [sig_b]))
+
+    def test_unrelated_titles_are_not_duplicates(self):
+        title_a = "Team Falcons sign a new VALORANT player ahead of Champions"
+        title_b = "Nigma Galaxy qualifies for the PUBG Mobile World Championship"
+
+        sig_a = news.story_signature(title_a)
+        sig_b = news.story_signature(title_b)
+
+        self.assertLess(news.signature_jaccard(sig_a, sig_b), 0.8)
+        self.assertFalse(news.is_duplicate_story(sig_a, [sig_b]))
+
+    def test_strips_trailing_source_suffix(self):
+        sig_with_source = news.story_signature("Some Headline About A Team - ExampleSource")
+        sig_without_source = news.story_signature("Some Headline About A Team")
+        self.assertEqual(sig_with_source, sig_without_source)
+
+    def test_drops_stopwords_and_short_tokens(self):
+        sig = news.story_signature("The a an of in on it as is to")
+        self.assertEqual(sig, tuple())
+
+    def test_empty_title_returns_empty_tuple(self):
+        self.assertEqual(news.story_signature(""), tuple())
+        self.assertEqual(news.story_signature(None), tuple())
+
+
+class SignatureJaccardTest(unittest.TestCase):
+    def test_identical_sets_are_1(self):
+        sig = ("falcons", "pubg", "title")
+        self.assertEqual(news.signature_jaccard(sig, sig), 1.0)
+
+    def test_disjoint_sets_are_0(self):
+        self.assertEqual(
+            news.signature_jaccard(("falcons", "pubg"), ("nigma", "valorant")),
+            0.0,
+        )
+
+    def test_both_empty_is_0(self):
+        self.assertEqual(news.signature_jaccard(tuple(), tuple()), 0.0)
+
+
 if __name__ == "__main__":
     unittest.main()

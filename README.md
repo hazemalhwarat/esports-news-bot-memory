@@ -55,3 +55,12 @@ See `OUTBOX.md` for how the outbox delivery pipeline works.
   while staying within the private repo's free Actions-minutes budget.
 - 2026-12-02: Fetch workflow schedule changed to every 60 minutes (was
   every 30 minutes) to further reduce Actions-minutes usage.
+- 2026-12-02: Added a broader result/score/standings exclusion gate
+  (`is_result`, `SKIP_RESULT`) covering battle-royale standings, "Team A
+  beats Team B", "Day 2 results", and Arabic الترتيب/نتائج/تغلّب phrasing,
+  with a keep-override so signings, transfers, sponsorships, announcements,
+  qualifications and championship titles are never dropped. Also added
+  cross-source story dedup (`story_signature` + Jaccard overlap >= 0.8,
+  `SKIP_DUP_STORY`) so the same story reported by multiple outlets only
+  posts once, both within a single run and against a persisted
+  `recent_signatures` list in `state.json` (capped to the last ~800).
