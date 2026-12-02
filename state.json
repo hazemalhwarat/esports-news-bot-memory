@@ -9755,9 +9755,39 @@
       "title": "CH - Liquid, December 2, 2026 - match stream, live broadcast - DL S30 - Dota 2 - escorenews.com",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZ29UMlBWTzhCSkVsbFNZNHhSYThkRUxJd2tCLUxXdHJlWXpoa1hpX2g4LXk3aWl2NmszWU9sYm11ZWFUZndHOE1vME96ZkpucHByNmN3Tk1pczdaY0Nkenp1T3hNeEJoUVhiaGZRQ2ZKTGhHZGRxbUJKTFRKSHVKS2U2UzFBeHBzSUIwcWp2NU1vVEh4NEp5Vw?oc=5",
       "sent_at": "2026-12-02T17:19:31.528735Z"
+    },
+    {
+      "normalized_title": "swedish investors buy ence brand from bankruptcy wisevoter",
+      "title": "Swedish Investors Buy ENCE Brand From Bankruptcy - Wisevoter",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNa3F0WnZ5Ynl4QVk3cHVBdG1aRHRmVFhJdVFTd2d3Wl9QQnJFZk5Iemp0cHFKYjdyWXpiMk9wZk4ycHpjbjB1Y29YRGZMbWtUbkJEdXFPdVhPcXE0dy1VY1pSM1RiY1I4RE9YMGdGZnlJa19TbFU5TmJTUzRwVDBNNkY1OHFxcmJ0V3I3eHAyM1BHeFY5?oc=5",
+      "sent_at": "2026-12-02T17:30:25.410085Z"
+    },
+    {
+      "normalized_title": "esports federation expands efootball coaching training khmer times",
+      "title": "Esports federation expands e-Football coaching training - Khmer Times",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQ0JwaVZWaGhGT1RZaGhuWjdrbUoteEdrN3ZqTjlCUURaTFZYSjVWbGM0NUNPc0pTdFRrbG9DYjB2NjZGQ2RIX1BjSEhNUnNJbVZDWVhnZ3V1eWdoV3ZSRUpTQ05oQVQ0X09WWElZVGZjdTZUN0RUWTdnbzBteWlMTE1Sb2RuZ19wV0N5QXlFRlR0SFVPZ0w0TXR4SQ?oc=5",
+      "sent_at": "2026-12-02T17:30:25.410085Z"
+    },
+    {
+      "normalized_title": "trymbi pro stats sheep esports",
+      "title": "Trymbi - Pro Stats - Sheep Esports",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hc2trZ1o0NHNsZzd3ZktNUFVmVHJpNjR3Ny0yaGVNbVZpVG1wbzJET1BJeU9wLU9xM3EtMHdTd2V2MzBNZXZfUXQ3djllUW50VEZkS0VlMTBtbFRodzBXREQ4VVh5S0xidGFGaQ?oc=5",
+      "sent_at": "2026-12-02T17:30:25.410085Z"
+    },
+    {
+      "normalized_title": "bsd city basketball tournament 2026 strengthening collaboration through sports independent observer",
+      "title": "BSD City Basketball Tournament 2026: Strengthening Collaboration Through Sports - Independent Observer",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPVnd5YmRtOWtHLVhEQWlraENSanhWTGpXZ0tnV2xaTlNoNEs2LS1Gb1duS01Nb1dqcjR0ZTk5U1NpMVZLaElpVUsxcXVkWmdMaV85VWR5TEVpQVhXQ0ZhUGRVdlEtVm9TcXZLVVk5dkpLYUY2aURDV0tycHVqY1doNUNDUElyaTU5NXBod2V0LVlWRXJLNF90b19YVVJxSTZFMmVnSVh4NWdUckVIOVVhLUVmek5EQTB4R3JKeVAzdDh0UEUwRFY4dkt3d1RIaDdBZVJVeFpId21lUzJmUGc?oc=5",
+      "sent_at": "2026-12-02T17:30:25.410085Z"
+    },
+    {
+      "normalized_title": "wiloft sheep esports",
+      "title": "Wiloft - Sheep Esports",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBPVC1uWklQX1RZRjBiczkzRkEyeEMxa3dEN0ptSWhlZGlvZ3p0MnlPZXJiUEJjVmRKUHdYSG5vUFpZTVpnRVkzUllzc2hJT0ZhaDlmVjBPY0JQbE5p?oc=5",
+      "sent_at": "2026-12-02T17:30:25.410085Z"
     }
   ],
-  "last_news_run": "2026-12-02T17:19:31.528735Z",
+  "last_news_run": "2026-12-02T17:30:25.410085Z",
   "last_deep_analysis": "2026-10-19T05:16:01+00:00",
   "recent_signatures": [
     [
@@ -9844,6 +9874,41 @@
       "match",
       "s30",
       "stream"
+    ],
+    [
+      "bankruptcy",
+      "brand",
+      "buy",
+      "ence",
+      "investors",
+      "swedish"
+    ],
+    [
+      "coaching",
+      "esports",
+      "expands",
+      "federation",
+      "football",
+      "training"
+    ],
+    [
+      "pro",
+      "stats",
+      "trymbi"
+    ],
+    [
+      "2026",
+      "basketball",
+      "bsd",
+      "city",
+      "collaboration",
+      "sports",
+      "strengthening",
+      "through",
+      "tournament"
+    ],
+    [
+      "wiloft"
     ]
   ]
 }
