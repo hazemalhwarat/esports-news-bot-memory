@@ -113,6 +113,54 @@ def is_game_update(text):
     return any(term in t for term in GAME_UPDATE_EXCLUDE_TERMS)
 
 
+# Player/team stats and profile pages (e.g. "Trymbi - Pro Stats - Sheep
+# Esports"), not news. Matched on a trailing " - <suffix>" so a bare mid-
+# sentence "stats" (e.g. "G2 breaks viewership stats record") is never
+# dropped, plus a few unambiguous multi-word phrases.
+STATS_PROFILE_SUFFIXES = (
+    " - pro stats", " - player stats", " - stats", " - profile", " - player profile",
+)
+STATS_PROFILE_CONTAINS_TERMS = ("pro stats", "player stats", "player profile")
+
+
+def is_stats_or_profile(title):
+    t = (title or "").lower().strip()
+    if any(t.endswith(suffix) for suffix in STATS_PROFILE_SUFFIXES):
+        return True
+    return any(term in t for term in STATS_PROFILE_CONTAINS_TERMS)
+
+
+# Game release/launch (product news), not esports news. Deliberately
+# specific multi-word phrases. A keep-override protects genuine esports
+# news that happens to mention a release in passing (e.g. "signs ahead of
+# the game's early access launch").
+GAME_RELEASE_TERMS = [
+    "launches on steam", "launches on pc", "launches on console", "launches on ios",
+    "launches on android", "out now on steam", "now available on steam",
+    "available now on steam", "released on steam", "steam release", "coming to steam",
+    "early access", "release date", "demo available", "playtest", "open beta",
+    "closed beta", "out now on",
+]
+
+GAME_RELEASE_KEEP_OVERRIDE_TERMS = [
+    "roster", "signs", "signing", "signed", "transfer", "qualifies", "qualified",
+    "champion", "champions", "tournament", "league", "playoffs", "grand final",
+    "grand finals", "acquires", "acquisition", "franchise",
+]
+
+
+def is_game_release(title, summary):
+    t = f"{title or ''} {summary or ''}".lower()
+    if not any(term in t for term in GAME_RELEASE_TERMS):
+        return False
+    title_lower = (title or "").lower()
+    if any(term in title_lower for term in GAME_RELEASE_KEEP_OVERRIDE_TERMS):
+        return False
+    if is_regional(title or ""):
+        return False
+    return True
+
+
 REGION_TERMS_EN = [
     "jordan", "jordanian", "amman", "saudi", "arabia", "ksa", "riyadh", "jeddah", "gamers8", "uae",
     "emirati", "dubai", "abu dhabi", "qatar", "qatari", "doha", "kuwait", "kuwaiti", "iraq", "iraqi",
@@ -529,6 +577,12 @@ def collect_candidates(url, now_utc):
             continue
         if is_game_update(text):
             print(f"SKIP_GAME_UPDATE {title}")
+            continue
+        if is_stats_or_profile(title):
+            print(f"SKIP_STATS {title}")
+            continue
+        if is_game_release(title, summary_text):
+            print(f"SKIP_RELEASE {title}")
             continue
         kept.append(
             {
@@ -1224,6 +1278,26 @@ def fetch_article_meta(url):
         return {}
 
 
+_LOW_QUALITY_MIN_SUMMARY_CHARS = 25
+
+
+def is_low_quality_card(headline, summary, source_url, link):
+    """True for an empty 'no-content' card: no real summary, and the
+    resolved source_url (or, failing that, the raw link) never got past the
+    Google News redirect to a real publisher page. Pure, no network calls.
+    """
+    non_space_summary_len = len(re.sub(r"\s+", "", summary or ""))
+    if non_space_summary_len >= _LOW_QUALITY_MIN_SUMMARY_CHARS:
+        return False
+    check_url = source_url or link or ""
+    host = _url_domain(check_url) or ""
+    if "news.google.com" in host:
+        return True
+    if "/rss/articles/" in check_url or "/articles/CB" in check_url:
+        return True
+    return False
+
+
 def _entry_get(entry, key):
     if entry is None:
         return None
@@ -1613,6 +1687,9 @@ def main():
             continue
         headline = enriched.get("headline")
         summary = enriched.get("summary")
+        if is_low_quality_card(headline, summary, enriched.get("source_url"), c["link"]):
+            print(f"SKIP_NOCONTENT {c['title'] or c['link']}")
+            continue
         headline_ar = translate_to_arabic(headline)
         summary_ar = translate_to_arabic(summary)
         embed = build_embed(c, headline=headline_ar, summary=summary_ar)

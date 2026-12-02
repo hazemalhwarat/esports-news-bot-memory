@@ -74,3 +74,15 @@ See `OUTBOX.md` for how the outbox delivery pipeline works.
   never post. Also removed the redundant 15-minute `schedule:` trigger from
   `deliver.yml` (its `push`/`outbox` and `workflow_dispatch` triggers already
   cover delivery), saving Actions minutes.
+- 2026-12-02: Added three precision filters to drop remaining low-quality
+  cards. `is_stats_or_profile` (`SKIP_STATS`) drops player/team stats and
+  profile pages (e.g. "Trymbi - Pro Stats - Sheep Esports") without
+  touching legitimate mid-sentence "stats" mentions. `is_game_release`
+  (`SKIP_RELEASE`) drops game-as-product release/launch news (Steam
+  launches, early access, release dates) with a keep-override for genuine
+  esports signals (roster, signs, qualifies, champion, tournament, etc.) so
+  real esports news is never dropped. `is_low_quality_card`
+  (`SKIP_NOCONTENT`) drops empty "no-content" cards whose summary is under
+  ~25 characters and whose link never resolved past the Google News
+  redirect to a real publisher URL; such items are left unmarked in
+  `state.json` so a later run can still post them if enrichment succeeds.

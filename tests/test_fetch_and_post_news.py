@@ -276,6 +276,83 @@ class IsGameUpdateTest(unittest.TestCase):
             self.assertNotIn(bare_term, news.GAME_UPDATE_EXCLUDE_TERMS)
 
 
+class IsStatsOrProfileTest(unittest.TestCase):
+    TRUE_SAMPLES = [
+        "Trymbi - Pro Stats - Sheep Esports",
+        "VAEII - Pro Stats",
+        "Faker - Player Stats",
+    ]
+
+    FALSE_SAMPLES = [
+        "Team Falcons sign new IGL",
+        "G2 breaks viewership stats record",
+    ]
+
+    def test_true_samples_are_flagged(self):
+        for title in self.TRUE_SAMPLES:
+            with self.subTest(title=title):
+                self.assertTrue(news.is_stats_or_profile(title))
+
+    def test_false_samples_are_not_flagged(self):
+        for title in self.FALSE_SAMPLES:
+            with self.subTest(title=title):
+                self.assertFalse(news.is_stats_or_profile(title))
+
+
+class IsGameReleaseTest(unittest.TestCase):
+    TRUE_SAMPLES = [
+        "Food Devils Launches on Steam After Review Delay",
+        "New shooter now available on Steam",
+        "Roguelike enters early access",
+        "RPG release date revealed",
+    ]
+
+    FALSE_SAMPLES = [
+        "Team Vitality signs roster for new season",
+        "Navi qualifies for the grand final",
+    ]
+
+    def test_true_samples_are_flagged(self):
+        for title in self.TRUE_SAMPLES:
+            with self.subTest(title=title):
+                self.assertTrue(news.is_game_release(title, ""))
+
+    def test_false_samples_are_not_flagged(self):
+        for title in self.FALSE_SAMPLES:
+            with self.subTest(title=title):
+                self.assertFalse(news.is_game_release(title, ""))
+
+    def test_keep_override_protects_esports_news_mentioning_release(self):
+        title = "Team Falcons signs roster ahead of game's early access launch"
+        self.assertFalse(news.is_game_release(title, ""))
+
+
+class IsLowQualityCardTest(unittest.TestCase):
+    def test_empty_summary_and_google_redirect_url_is_low_quality(self):
+        self.assertTrue(
+            news.is_low_quality_card(
+                "Xzz", "", "https://news.google.com/rss/articles/CBMabc", "https://news.google.com/rss/articles/CBMabc"
+            )
+        )
+
+    def test_real_summary_is_not_low_quality(self):
+        self.assertFalse(
+            news.is_low_quality_card(
+                "Xzz",
+                "This is a real, substantive summary sentence about the story.",
+                "https://news.google.com/rss/articles/CBMabc",
+                "https://news.google.com/rss/articles/CBMabc",
+            )
+        )
+
+    def test_resolved_publisher_url_is_not_low_quality_even_with_short_summary(self):
+        self.assertFalse(
+            news.is_low_quality_card(
+                "Headline", "short", "https://example-publisher.com/real/article", "https://news.google.com/rss/articles/CBMabc"
+            )
+        )
+
+
 class ParseGtxTest(unittest.TestCase):
     def test_parses_single_segment(self):
         self.assertEqual(
