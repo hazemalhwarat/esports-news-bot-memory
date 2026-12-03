@@ -21,7 +21,7 @@ jobs:
 
       - name: Post pending items to Discord
         env:
-          DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1543753167576236116/0mLZMoHgYPyFZ7TuqOb9_jPFQsQXBYzzJmPqK3fNVqLEaVhMqZa3C2vc0hdCliTCOZHT"
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: |
           set -e
           shopt -s nullglob
