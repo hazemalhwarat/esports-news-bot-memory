@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: news-fetch
@@ -15,6 +16,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
 
@@ -26,7 +28,7 @@ jobs:
 
       - name: Fetch and post
         env:
-          DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1543753167576236116/0mLZMoHgYPyFZ7TuqOb9_jPFQsQXBYzzJmPqK3fNVqLEaVhMqZa3C2vc0hdCliTCOZHT"
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: python scripts/fetch_and_post_news.py
 
       - name: Commit state
@@ -40,3 +42,13 @@ jobs:
             git pull --rebase origin master || true
             git push origin HEAD:master
           fi
+
+      - name: Wait 3 hours
+        if: success() || failure()
+        run: sleep 10500
+
+      - name: Start next run
+        if: success() || failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run news.yml --ref master -R ${{ github.repository }}
